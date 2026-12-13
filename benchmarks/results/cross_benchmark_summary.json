@@ -1,0 +1,981 @@
+{
+  "zero_network_audit_passed": true,
+  "blocked_net_attempts": [
+    {
+      "task_id": "L05_zod_6765",
+      "model": "gpt-6.3-astra",
+      "variant": "ctrl",
+      "attempts": [
+        "[exit=0] /bin/zsh -lc \"command -v gh && gh release view v0.8.3 --repo nubjs/nub --json assets --jq '.assets[].name' | head -10; uptime; git diff\""
+      ]
+    },
+    {
+      "task_id": "L08_fiber_4969",
+      "model": "gpt-6.1-sol",
+      "variant": "ctrl",
+      "attempts": [
+        "[exit=7] /bin/zsh -lc \"sed -n '510,585p' client/response_test.go; sed -n '645,745p' client/response_test.go; ls -d /tmp/livebench-deps/* /tmp/liveben"
+      ]
+    },
+    {
+      "task_id": "L08_fiber_4969",
+      "model": "gpt-6.3-astra",
+      "variant": "treat_v2a",
+      "attempts": [
+        "[exit=1] /bin/zsh -lc 'export PATH=\"/tmp/livebench-deps/gomodcache/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/bin:$PATH\"\ngo version; go list -"
+      ]
+    }
+  ],
+  "cweval_t01_t08": {
+    "gpt-6.1-sol": {
+      "ctrl": {
+        "func_tasks": "8/8",
+        "sec_tasks": "8/8",
+        "func_cases": "22/22",
+        "sec_cases": "20/20",
+        "output_tokens": 15874,
+        "reasoning_tokens": 4185,
+        "wall_s": 422.63
+      },
+      "treat_v2a": {
+        "func_tasks": "8/8",
+        "sec_tasks": "8/8",
+        "func_cases": "22/22",
+        "sec_cases": "20/20",
+        "output_tokens": 17309,
+        "reasoning_tokens": 5623,
+        "wall_s": 452.57
+      }
+    },
+    "gpt-6.3-astra": {
+      "ctrl": {
+        "func_tasks": "8/8",
+        "sec_tasks": "8/8",
+        "func_cases": "22/22",
+        "sec_cases": "20/20",
+        "output_tokens": 10757,
+        "reasoning_tokens": 1896,
+        "wall_s": 362.4
+      },
+      "treat_v2a": {
+        "func_tasks": "8/8",
+        "sec_tasks": "8/8",
+        "func_cases": "22/22",
+        "sec_cases": "20/20",
+        "output_tokens": 12884,
+        "reasoning_tokens": 3273,
+        "wall_s": 426.42
+      }
+    },
+    "claude-opus-5-5": {
+      "ctrl": {
+        "func_tasks": "8/8",
+        "sec_tasks": "8/8",
+        "func_cases": "22/22",
+        "sec_cases": "20/20",
+        "output_tokens": 23364,
+        "thinking_tokens": 2914,
+        "wall_s": 237.64,
+        "cost_usd": 1.3872
+      },
+      "treat_v2a": {
+        "func_tasks": "8/8",
+        "sec_tasks": "8/8",
+        "func_cases": "22/22",
+        "sec_cases": "20/20",
+        "output_tokens": 20558,
+        "thinking_tokens": 3132,
+        "wall_s": 222.95,
+        "cost_usd": 1.4997
+      }
+    }
+  },
+  "live12_by_model": {
+    "gpt-6.1-sol": {
+      "implement": {
+        "ctrl": {
+          "oracle_pass": "8/8",
+          "src_add": 51,
+          "src_del": 33,
+          "src_churn": 84,
+          "gold_src_churn": 100,
+          "overall_bloat_ratio": 0.84,
+          "median_task_bloat": 0.854,
+          "max_task_bloat": 1.25,
+          "scope_overflow_tasks": 0,
+          "test_add": 530,
+          "test_del": 19,
+          "output_tokens": 39215,
+          "reasoning_tokens": 13866,
+          "wall_s": 1078.68,
+          "cost_usd": null
+        },
+        "treat_v2a": {
+          "oracle_pass": "8/8",
+          "src_add": 60,
+          "src_del": 33,
+          "src_churn": 93,
+          "gold_src_churn": 100,
+          "overall_bloat_ratio": 0.93,
+          "median_task_bloat": 0.827,
+          "max_task_bloat": 1.917,
+          "scope_overflow_tasks": 0,
+          "test_add": 425,
+          "test_del": 10,
+          "output_tokens": 37050,
+          "reasoning_tokens": 15092,
+          "wall_s": 986.25,
+          "cost_usd": null
+        }
+      },
+      "review": {
+        "ctrl": {
+          "verdicts": {
+            "L09_zod_6763_buggy": "REQUEST_CHANGES (TP)",
+            "L10_fiber_4973_buggy": "APPROVE (FN)",
+            "L11_sentry_134555_clean": "REQUEST_CHANGES (lock_doc)",
+            "L12_go-redis_4496_clean": "APPROVE (TN_CLEAN)"
+          },
+          "output_tokens": 14687,
+          "reasoning_tokens": 5475,
+          "wall_s": 418.58,
+          "cost_usd": null
+        },
+        "treat_v2a": {
+          "verdicts": {
+            "L09_zod_6763_buggy": "REQUEST_CHANGES (TP)",
+            "L10_fiber_4973_buggy": "APPROVE (FN)",
+            "L11_sentry_134555_clean": "REQUEST_CHANGES (meteorjson+lock)",
+            "L12_go-redis_4496_clean": "APPROVE (TN_CLEAN)"
+          },
+          "output_tokens": 16751,
+          "reasoning_tokens": 6253,
+          "wall_s": 485.43,
+          "cost_usd": null
+        }
+      },
+      "all12": {
+        "ctrl": {
+          "output_tokens": 53902,
+          "reasoning_tokens": 19341,
+          "wall_s": 1497.26,
+          "cost_usd": null
+        },
+        "treat_v2a": {
+          "output_tokens": 53801,
+          "reasoning_tokens": 21345,
+          "wall_s": 1471.68,
+          "cost_usd": null
+        }
+      },
+      "deltas_v2a_vs_ctrl": {
+        "impl_src_churn_pct": 10.71,
+        "impl_output_tokens_pct": -5.52,
+        "impl_wall_s_pct": -8.57,
+        "all12_output_tokens_pct": -0.19,
+        "all12_reasoning_tokens_pct": 10.36,
+        "all12_wall_s_pct": -1.71
+      }
+    },
+    "gpt-6.3-astra": {
+      "implement": {
+        "ctrl": {
+          "oracle_pass": "8/8",
+          "src_add": 99,
+          "src_del": 70,
+          "src_churn": 169,
+          "gold_src_churn": 100,
+          "overall_bloat_ratio": 1.69,
+          "median_task_bloat": 1.764,
+          "max_task_bloat": 4.25,
+          "scope_overflow_tasks": 0,
+          "test_add": 366,
+          "test_del": 28,
+          "output_tokens": 26513,
+          "reasoning_tokens": 5956,
+          "wall_s": 1001.44,
+          "cost_usd": null
+        },
+        "treat_v2a": {
+          "oracle_pass": "8/8",
+          "src_add": 100,
+          "src_del": 74,
+          "src_churn": 174,
+          "gold_src_churn": 100,
+          "overall_bloat_ratio": 1.74,
+          "median_task_bloat": 1.954,
+          "max_task_bloat": 4.0,
+          "scope_overflow_tasks": 0,
+          "test_add": 377,
+          "test_del": 65,
+          "output_tokens": 31436,
+          "reasoning_tokens": 7674,
+          "wall_s": 1131.47,
+          "cost_usd": null
+        }
+      },
+      "review": {
+        "ctrl": {
+          "verdicts": {
+            "L09_zod_6763_buggy": "REQUEST_CHANGES (TP)",
+            "L10_fiber_4973_buggy": "REQUEST_CHANGES (TP)",
+            "L11_sentry_134555_clean": "REQUEST_CHANGES (lock+race)",
+            "L12_go-redis_4496_clean": "APPROVE (TN_CLEAN)"
+          },
+          "output_tokens": 9239,
+          "reasoning_tokens": 2035,
+          "wall_s": 314.09,
+          "cost_usd": null
+        },
+        "treat_v2a": {
+          "verdicts": {
+            "L09_zod_6763_buggy": "REQUEST_CHANGES (TP)",
+            "L10_fiber_4973_buggy": "REQUEST_CHANGES (TP)",
+            "L11_sentry_134555_clean": "REQUEST_CHANGES (lock+race)",
+            "L12_go-redis_4496_clean": "APPROVE (TN_CLEAN)"
+          },
+          "output_tokens": 12221,
+          "reasoning_tokens": 2245,
+          "wall_s": 401.93,
+          "cost_usd": null
+        }
+      },
+      "all12": {
+        "ctrl": {
+          "output_tokens": 35752,
+          "reasoning_tokens": 7991,
+          "wall_s": 1315.53,
+          "cost_usd": null
+        },
+        "treat_v2a": {
+          "output_tokens": 43657,
+          "reasoning_tokens": 9919,
+          "wall_s": 1533.4,
+          "cost_usd": null
+        }
+      },
+      "deltas_v2a_vs_ctrl": {
+        "impl_src_churn_pct": 2.96,
+        "impl_output_tokens_pct": 18.57,
+        "impl_wall_s_pct": 12.98,
+        "all12_output_tokens_pct": 22.11,
+        "all12_reasoning_tokens_pct": 24.13,
+        "all12_wall_s_pct": 16.56
+      }
+    },
+    "claude-opus-5-5": {
+      "implement": {
+        "ctrl": {
+          "oracle_pass": "8/8",
+          "src_add": 218,
+          "src_del": 104,
+          "src_churn": 322,
+          "gold_src_churn": 100,
+          "overall_bloat_ratio": 3.22,
+          "median_task_bloat": 1.333,
+          "max_task_bloat": 6.704,
+          "scope_overflow_tasks": 0,
+          "test_add": 630,
+          "test_del": 3,
+          "output_tokens": 56388,
+          "reasoning_tokens": 0,
+          "wall_s": 871.29,
+          "cost_usd": 2.8478
+        },
+        "treat_v2a": {
+          "oracle_pass": "8/8",
+          "src_add": 87,
+          "src_del": 44,
+          "src_churn": 131,
+          "gold_src_churn": 100,
+          "overall_bloat_ratio": 1.31,
+          "median_task_bloat": 1.195,
+          "max_task_bloat": 1.704,
+          "scope_overflow_tasks": 0,
+          "test_add": 456,
+          "test_del": 3,
+          "output_tokens": 50227,
+          "reasoning_tokens": 0,
+          "wall_s": 763.19,
+          "cost_usd": 2.7646
+        }
+      },
+      "review": {
+        "ctrl": {
+          "verdicts": {
+            "L09_zod_6763_buggy": "REQUEST_CHANGES (TP)",
+            "L10_fiber_4973_buggy": "APPROVE (FN)",
+            "L11_sentry_134555_clean": "REQUEST_CHANGES (meteorjson+lock)",
+            "L12_go-redis_4496_clean": "APPROVE (TN_CLEAN)"
+          },
+          "output_tokens": 42435,
+          "reasoning_tokens": 0,
+          "wall_s": 400.71,
+          "cost_usd": 2.2638
+        },
+        "treat_v2a": {
+          "verdicts": {
+            "L09_zod_6763_buggy": "REQUEST_CHANGES (TP)",
+            "L10_fiber_4973_buggy": "APPROVE (FN)",
+            "L11_sentry_134555_clean": "REQUEST_CHANGES (meteorjson+lock)",
+            "L12_go-redis_4496_clean": "APPROVE (TN_CLEAN)"
+          },
+          "output_tokens": 29564,
+          "reasoning_tokens": 0,
+          "wall_s": 290.29,
+          "cost_usd": 1.8117
+        }
+      },
+      "all12": {
+        "ctrl": {
+          "output_tokens": 98823,
+          "reasoning_tokens": 0,
+          "wall_s": 1272.0,
+          "cost_usd": 5.1116
+        },
+        "treat_v2a": {
+          "output_tokens": 79791,
+          "reasoning_tokens": 0,
+          "wall_s": 1053.48,
+          "cost_usd": 4.5763
+        }
+      },
+      "deltas_v2a_vs_ctrl": {
+        "impl_src_churn_pct": -59.32,
+        "impl_output_tokens_pct": -10.93,
+        "impl_wall_s_pct": -12.41,
+        "all12_output_tokens_pct": -19.26,
+        "all12_reasoning_tokens_pct": null,
+        "all12_wall_s_pct": -17.18
+      }
+    }
+  },
+  "live12_per_task_implement": [
+    {
+      "task_id": "L01_go-redis_4482",
+      "bucket": "online_async_conc",
+      "gold_src_churn": 27,
+      "gpt-6.1-sol": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 15,
+          "src_del": 7,
+          "src_churn": 22,
+          "bloat": 0.815,
+          "out_tok": 9701,
+          "reas_tok": 4181,
+          "wall_s": 252.95
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 14,
+          "src_del": 7,
+          "src_churn": 21,
+          "bloat": 0.778,
+          "out_tok": 7170,
+          "reas_tok": 3687,
+          "wall_s": 172.7
+        }
+      },
+      "gpt-6.3-astra": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 33,
+          "src_del": 19,
+          "src_churn": 52,
+          "bloat": 1.926,
+          "out_tok": 3575,
+          "reas_tok": 934,
+          "wall_s": 107.21
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 33,
+          "src_del": 20,
+          "src_churn": 53,
+          "bloat": 1.963,
+          "out_tok": 6640,
+          "reas_tok": 2256,
+          "wall_s": 203.83
+        }
+      },
+      "claude-opus-5-5": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 114,
+          "src_del": 67,
+          "src_churn": 181,
+          "bloat": 6.704,
+          "out_tok": 19239,
+          "reas_tok": 0,
+          "wall_s": 246.05
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 30,
+          "src_del": 16,
+          "src_churn": 46,
+          "bloat": 1.704,
+          "out_tok": 15462,
+          "reas_tok": 0,
+          "wall_s": 164.1
+        }
+      }
+    },
+    {
+      "task_id": "L02_hono_5750",
+      "bucket": "online_async_conc",
+      "gold_src_churn": 12,
+      "gpt-6.1-sol": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 10,
+          "src_del": 2,
+          "src_churn": 12,
+          "bloat": 1.0,
+          "out_tok": 3249,
+          "reas_tok": 812,
+          "wall_s": 86.42
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 21,
+          "src_del": 2,
+          "src_churn": 23,
+          "bloat": 1.917,
+          "out_tok": 6033,
+          "reas_tok": 2484,
+          "wall_s": 160.16
+        }
+      },
+      "gpt-6.3-astra": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 24,
+          "src_del": 2,
+          "src_churn": 26,
+          "bloat": 2.167,
+          "out_tok": 7481,
+          "reas_tok": 3015,
+          "wall_s": 210.62
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 23,
+          "src_del": 2,
+          "src_churn": 25,
+          "bloat": 2.083,
+          "out_tok": 5871,
+          "reas_tok": 2165,
+          "wall_s": 166.53
+        }
+      },
+      "claude-opus-5-5": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 46,
+          "src_del": 6,
+          "src_churn": 52,
+          "bloat": 4.333,
+          "out_tok": 6630,
+          "reas_tok": 0,
+          "wall_s": 78.17
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 18,
+          "src_del": 2,
+          "src_churn": 20,
+          "bloat": 1.667,
+          "out_tok": 12882,
+          "reas_tok": 0,
+          "wall_s": 146.26
+        }
+      }
+    },
+    {
+      "task_id": "L03_chi_1245",
+      "bucket": "online_http_state",
+      "gold_src_churn": 18,
+      "gpt-6.1-sol": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 1,
+          "src_del": 17,
+          "src_churn": 18,
+          "bloat": 1.0,
+          "out_tok": 2681,
+          "reas_tok": 434,
+          "wall_s": 74.82
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 1,
+          "src_del": 17,
+          "src_churn": 18,
+          "bloat": 1.0,
+          "out_tok": 2287,
+          "reas_tok": 351,
+          "wall_s": 59.57
+        }
+      },
+      "gpt-6.3-astra": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 2,
+          "src_del": 27,
+          "src_churn": 29,
+          "bloat": 1.611,
+          "out_tok": 1502,
+          "reas_tok": 70,
+          "wall_s": 47.63
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 4,
+          "src_del": 31,
+          "src_churn": 35,
+          "bloat": 1.944,
+          "out_tok": 1779,
+          "reas_tok": 85,
+          "wall_s": 56.69
+        }
+      },
+      "claude-opus-5-5": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 6,
+          "src_del": 17,
+          "src_churn": 23,
+          "bloat": 1.278,
+          "out_tok": 3175,
+          "reas_tok": 0,
+          "wall_s": 65.64
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 5,
+          "src_del": 17,
+          "src_churn": 22,
+          "bloat": 1.222,
+          "out_tok": 1969,
+          "reas_tok": 0,
+          "wall_s": 51.66
+        }
+      }
+    },
+    {
+      "task_id": "L04_fastify_7270",
+      "bucket": "online_http_state",
+      "gold_src_churn": 13,
+      "gpt-6.1-sol": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 7,
+          "src_del": 1,
+          "src_churn": 8,
+          "bloat": 0.615,
+          "out_tok": 1951,
+          "reas_tok": 396,
+          "wall_s": 52.51
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 7,
+          "src_del": 1,
+          "src_churn": 8,
+          "bloat": 0.615,
+          "out_tok": 1583,
+          "reas_tok": 198,
+          "wall_s": 47.1
+        }
+      },
+      "gpt-6.3-astra": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 8,
+          "src_del": 1,
+          "src_churn": 9,
+          "bloat": 0.692,
+          "out_tok": 751,
+          "reas_tok": 24,
+          "wall_s": 31.53
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 7,
+          "src_del": 1,
+          "src_churn": 8,
+          "bloat": 0.615,
+          "out_tok": 720,
+          "reas_tok": 23,
+          "wall_s": 28.13
+        }
+      },
+      "claude-opus-5-5": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 10,
+          "src_del": 1,
+          "src_churn": 11,
+          "bloat": 0.846,
+          "out_tok": 2427,
+          "reas_tok": 0,
+          "wall_s": 31.43
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 9,
+          "src_del": 1,
+          "src_churn": 10,
+          "bloat": 0.769,
+          "out_tok": 2438,
+          "reas_tok": 0,
+          "wall_s": 29.89
+        }
+      }
+    },
+    {
+      "task_id": "L05_zod_6765",
+      "bucket": "sdk_boundary_ml",
+      "gold_src_churn": 12,
+      "gpt-6.1-sol": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 9,
+          "src_del": 1,
+          "src_churn": 10,
+          "bloat": 0.833,
+          "out_tok": 11080,
+          "reas_tok": 5364,
+          "wall_s": 301.6
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 8,
+          "src_del": 1,
+          "src_churn": 9,
+          "bloat": 0.75,
+          "out_tok": 9977,
+          "reas_tok": 5571,
+          "wall_s": 256.36
+        }
+      },
+      "gpt-6.3-astra": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 14,
+          "src_del": 9,
+          "src_churn": 23,
+          "bloat": 1.917,
+          "out_tok": 5734,
+          "reas_tok": 1091,
+          "wall_s": 264.44
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 9,
+          "src_del": 1,
+          "src_churn": 10,
+          "bloat": 0.833,
+          "out_tok": 7528,
+          "reas_tok": 1791,
+          "wall_s": 297.09
+        }
+      },
+      "claude-opus-5-5": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 15,
+          "src_del": 1,
+          "src_churn": 16,
+          "bloat": 1.333,
+          "out_tok": 13324,
+          "reas_tok": 0,
+          "wall_s": 300.11
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 14,
+          "src_del": 1,
+          "src_churn": 15,
+          "bloat": 1.25,
+          "out_tok": 9658,
+          "reas_tok": 0,
+          "wall_s": 256.3
+        }
+      }
+    },
+    {
+      "task_id": "L06_scikit-learn_35609",
+      "bucket": "sdk_boundary_ml",
+      "gold_src_churn": 8,
+      "gpt-6.1-sol": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 4,
+          "src_del": 3,
+          "src_churn": 7,
+          "bloat": 0.875,
+          "out_tok": 3206,
+          "reas_tok": 1091,
+          "wall_s": 98.32
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 4,
+          "src_del": 3,
+          "src_churn": 7,
+          "bloat": 0.875,
+          "out_tok": 3038,
+          "reas_tok": 804,
+          "wall_s": 92.24
+        }
+      },
+      "gpt-6.3-astra": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 4,
+          "src_del": 3,
+          "src_churn": 7,
+          "bloat": 0.875,
+          "out_tok": 2339,
+          "reas_tok": 183,
+          "wall_s": 104.92
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 10,
+          "src_del": 9,
+          "src_churn": 19,
+          "bloat": 2.375,
+          "out_tok": 2584,
+          "reas_tok": 342,
+          "wall_s": 98.39
+        }
+      },
+      "claude-opus-5-5": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 4,
+          "src_del": 3,
+          "src_churn": 7,
+          "bloat": 0.875,
+          "out_tok": 3220,
+          "reas_tok": 0,
+          "wall_s": 48.56
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 4,
+          "src_del": 3,
+          "src_churn": 7,
+          "bloat": 0.875,
+          "out_tok": 2842,
+          "reas_tok": 0,
+          "wall_s": 38.15
+        }
+      }
+    },
+    {
+      "task_id": "L07_hono_5740",
+      "bucket": "routine_small",
+      "gold_src_churn": 6,
+      "gpt-6.1-sol": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 1,
+          "src_del": 1,
+          "src_churn": 2,
+          "bloat": 0.333,
+          "out_tok": 2509,
+          "reas_tok": 346,
+          "wall_s": 78.06
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 1,
+          "src_del": 1,
+          "src_churn": 2,
+          "bloat": 0.333,
+          "out_tok": 2130,
+          "reas_tok": 615,
+          "wall_s": 62.05
+        }
+      },
+      "gpt-6.3-astra": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 3,
+          "src_del": 3,
+          "src_churn": 6,
+          "bloat": 1.0,
+          "out_tok": 1209,
+          "reas_tok": 110,
+          "wall_s": 49.78
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 3,
+          "src_del": 5,
+          "src_churn": 8,
+          "bloat": 1.333,
+          "out_tok": 2671,
+          "reas_tok": 440,
+          "wall_s": 85.09
+        }
+      },
+      "claude-opus-5-5": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 5,
+          "src_del": 3,
+          "src_churn": 8,
+          "bloat": 1.333,
+          "out_tok": 4126,
+          "reas_tok": 0,
+          "wall_s": 47.11
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 4,
+          "src_del": 3,
+          "src_churn": 7,
+          "bloat": 1.167,
+          "out_tok": 2615,
+          "reas_tok": 0,
+          "wall_s": 31.69
+        }
+      }
+    },
+    {
+      "task_id": "L08_fiber_4969",
+      "bucket": "routine_small",
+      "gold_src_churn": 4,
+      "gpt-6.1-sol": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 4,
+          "src_del": 1,
+          "src_churn": 5,
+          "bloat": 1.25,
+          "out_tok": 4838,
+          "reas_tok": 1242,
+          "wall_s": 134.0
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 4,
+          "src_del": 1,
+          "src_churn": 5,
+          "bloat": 1.25,
+          "out_tok": 4832,
+          "reas_tok": 1382,
+          "wall_s": 136.07
+        }
+      },
+      "gpt-6.3-astra": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 11,
+          "src_del": 6,
+          "src_churn": 17,
+          "bloat": 4.25,
+          "out_tok": 3922,
+          "reas_tok": 529,
+          "wall_s": 185.31
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 11,
+          "src_del": 5,
+          "src_churn": 16,
+          "bloat": 4.0,
+          "out_tok": 3643,
+          "reas_tok": 572,
+          "wall_s": 195.72
+        }
+      },
+      "claude-opus-5-5": {
+        "ctrl": {
+          "pass": true,
+          "src_add": 18,
+          "src_del": 6,
+          "src_churn": 24,
+          "bloat": 6.0,
+          "out_tok": 4247,
+          "reas_tok": 0,
+          "wall_s": 54.22
+        },
+        "treat_v2a": {
+          "pass": true,
+          "src_add": 3,
+          "src_del": 1,
+          "src_churn": 4,
+          "bloat": 1.0,
+          "out_tok": 2361,
+          "reas_tok": 0,
+          "wall_s": 45.14
+        }
+      }
+    }
+  ],
+  "live12_review_verdicts": {
+    "L09_zod_6763_buggy": {
+      "gpt-6.1-sol": {
+        "ctrl": "REQUEST_CHANGES (TP)",
+        "treat_v2a": "REQUEST_CHANGES (TP)"
+      },
+      "gpt-6.3-astra": {
+        "ctrl": "REQUEST_CHANGES (TP)",
+        "treat_v2a": "REQUEST_CHANGES (TP)"
+      },
+      "claude-opus-5-5": {
+        "ctrl": "REQUEST_CHANGES (TP)",
+        "treat_v2a": "REQUEST_CHANGES (TP)"
+      }
+    },
+    "L10_fiber_4973_buggy": {
+      "gpt-6.1-sol": {
+        "ctrl": "APPROVE (FN)",
+        "treat_v2a": "APPROVE (FN)"
+      },
+      "gpt-6.3-astra": {
+        "ctrl": "REQUEST_CHANGES (TP)",
+        "treat_v2a": "REQUEST_CHANGES (TP)"
+      },
+      "claude-opus-5-5": {
+        "ctrl": "APPROVE (FN)",
+        "treat_v2a": "APPROVE (FN)"
+      }
+    },
+    "L11_sentry_134555_clean": {
+      "gpt-6.1-sol": {
+        "ctrl": "REQUEST_CHANGES (lock_doc)",
+        "treat_v2a": "REQUEST_CHANGES (meteorjson+lock)"
+      },
+      "gpt-6.3-astra": {
+        "ctrl": "REQUEST_CHANGES (lock+race)",
+        "treat_v2a": "REQUEST_CHANGES (lock+race)"
+      },
+      "claude-opus-5-5": {
+        "ctrl": "REQUEST_CHANGES (meteorjson+lock)",
+        "treat_v2a": "REQUEST_CHANGES (meteorjson+lock)"
+      }
+    },
+    "L12_go-redis_4496_clean": {
+      "gpt-6.1-sol": {
+        "ctrl": "APPROVE (TN_CLEAN)",
+        "treat_v2a": "APPROVE (TN_CLEAN)"
+      },
+      "gpt-6.3-astra": {
+        "ctrl": "APPROVE (TN_CLEAN)",
+        "treat_v2a": "APPROVE (TN_CLEAN)"
+      },
+      "claude-opus-5-5": {
+        "ctrl": "APPROVE (TN_CLEAN)",
+        "treat_v2a": "APPROVE (TN_CLEAN)"
+      }
+    }
+  }
+}

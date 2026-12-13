@@ -1,0 +1,470 @@
+diff --git a/internal/auth/streaming/pool_hook.go b/internal/auth/streaming/pool_hook.go
+index f17e03e..796a2e8 100644
+--- a/internal/auth/streaming/pool_hook.go
++++ b/internal/auth/streaming/pool_hook.go
+@@ -45,9 +45,11 @@ type ReAuthPoolHook struct {
+ 	// reAuthTimeout is the maximum time to wait for acquiring a connection for re-auth
+ 	reAuthTimeout time.Duration
+ 
+-	// scheduledReAuth maps connection ID to scheduled status
+-	// Connections in this map have a background worker attempting re-authentication
+-	scheduledReAuth map[uint64]bool
++	// scheduledReAuth maps connection ID to the token of the background
++	// worker attempting its re-authentication. At most one worker is
++	// scheduled per connection; it deletes the entry only while it still
++	// owns it (removeConn may have dropped it already).
++	scheduledReAuth map[uint64]*reAuthToken
+ 	scheduledLock   sync.RWMutex
+ 
+ 	// pubSubReAuth tracks in-flight Pub/Sub re-authentication per
+@@ -61,6 +63,12 @@ type ReAuthPoolHook struct {
+ 	manager *Manager
+ }
+ 
++// reAuthToken identifies the worker that owns a scheduledReAuth entry.
++// It is never zero-sized, so distinct tokens have distinct addresses.
++type reAuthToken struct {
++	connID uint64
++}
++
+ // pubSubReAuthState serializes re-authentication for one Pub/Sub
+ // connection. Rotations run one at a time, in arrival order; a rotation
+ // that arrives while one is running replaces the pending one, so the
+@@ -83,7 +91,7 @@ type pubSubReAuthState struct {
+ func NewReAuthPoolHook(poolSize int, reAuthTimeout time.Duration) *ReAuthPoolHook {
+ 	return &ReAuthPoolHook{
+ 		shouldReAuth:    make(map[uint64]func(error)),
+-		scheduledReAuth: make(map[uint64]bool),
++		scheduledReAuth: make(map[uint64]*reAuthToken),
+ 		pubSubReAuth:    make(map[uint64]*pubSubReAuthState),
+ 		workers:         internal.NewFastSemaphore(int32(poolSize)),
+ 		reAuthTimeout:   reAuthTimeout,
+@@ -256,78 +264,117 @@ func (r *ReAuthPoolHook) OnPut(_ context.Context, conn *pool.Conn) (bool, bool,
+ 		// noop
+ 		return true, false, nil
+ 	}
++	if reAuthFn, token, ok := r.scheduleReAuth(conn); ok {
++		go r.runReAuth(conn, reAuthFn, token)
++	}
++
++	// the reauth will happen in background, as far as the pool is concerned:
++	// pool the connection, don't remove it, no error
++	return true, false, nil
++}
++
++// scheduleReAuth moves a pending re-auth of conn from shouldReAuth to
++// scheduledReAuth and returns its function and the worker's ownership token.
++//
++// The lookup and the move happen under both locks (the same ones removeConn
++// and markForReAuthIfOpen hold), so between them no concurrent call can:
++//   - remove the connection, which would let the move resurrect its state;
++//   - store a newer rotation, which the move would delete while the worker
++//     ran the older one;
++//   - schedule a worker of its own, which would duplicate this one.
++//
++// If a worker is already scheduled, the pending re-auth stays in
++// shouldReAuth: OnGet keeps rejecting the connection, and the OnPut that
++// follows the rejection schedules it once the current worker is done.
++func (r *ReAuthPoolHook) scheduleReAuth(conn *pool.Conn) (func(error), *reAuthToken, bool) {
+ 	connID := conn.GetID()
+-	// Check if reauth is needed and get the function with proper locking
+-	r.shouldReAuthLock.RLock()
++	r.shouldReAuthLock.Lock()
++	defer r.shouldReAuthLock.Unlock()
+ 	reAuthFn, ok := r.shouldReAuth[connID]
+-	r.shouldReAuthLock.RUnlock()
+-
+-	if ok {
+-		// Acquire both locks to atomically move from shouldReAuth to scheduledReAuth
+-		// This prevents race conditions where OnGet might miss the transition
+-		r.shouldReAuthLock.Lock()
+-		r.scheduledLock.Lock()
+-		r.scheduledReAuth[connID] = true
++	if !ok {
++		return nil, nil, false
++	}
++	if conn.IsClosed() {
++		// A closed connection is never re-authenticated: drop the
++		// pending re-auth instead of handing it to a worker.
+ 		delete(r.shouldReAuth, connID)
+-		r.scheduledLock.Unlock()
+-		r.shouldReAuthLock.Unlock()
+-		go func() {
+-			r.workers.AcquireBlocking()
+-			// safety first
+-			if conn == nil || (conn != nil && conn.IsClosed()) {
+-				r.workers.Release()
+-				return
+-			}
+-			defer func() {
+-				if rec := recover(); rec != nil {
+-					// once again - safety first
+-					internal.Logger.Printf(context.Background(), "panic in reauth worker: %v", rec)
+-				}
+-				r.scheduledLock.Lock()
+-				delete(r.scheduledReAuth, connID)
+-				r.scheduledLock.Unlock()
+-				r.workers.Release()
+-			}()
++		return nil, nil, false
++	}
++	r.scheduledLock.Lock()
++	defer r.scheduledLock.Unlock()
++	if _, scheduled := r.scheduledReAuth[connID]; scheduled {
++		return nil, nil, false
++	}
++	token := &reAuthToken{connID: connID}
++	r.scheduledReAuth[connID] = token
++	delete(r.shouldReAuth, connID)
++	return reAuthFn, token, true
++}
+ 
+-			// Create timeout context for connection acquisition
+-			// This prevents indefinite waiting if the connection is stuck
+-			ctx, cancel := context.WithTimeout(context.Background(), r.reAuthTimeout)
+-			defer cancel()
+-
+-			// Try to acquire the connection for re-authentication
+-			// We need to ensure the connection is IDLE (not IN_USE) before transitioning to UNUSABLE
+-			// This prevents re-authentication from interfering with active commands
+-			// Use AwaitAndTransition to wait for the connection to become IDLE
+-			stateMachine := conn.GetStateMachine()
+-			if stateMachine == nil {
+-				// No state machine - should not happen, but handle gracefully
+-				reAuthFn(pool.ErrConnUnusableTimeout)
+-				return
+-			}
++// unscheduleReAuth drops the scheduledReAuth entry owned by token. An entry
++// that removeConn already dropped, or that a later worker now owns, is left
++// alone.
++func (r *ReAuthPoolHook) unscheduleReAuth(token *reAuthToken) {
++	r.scheduledLock.Lock()
++	if r.scheduledReAuth[token.connID] == token {
++		delete(r.scheduledReAuth, token.connID)
++	}
++	r.scheduledLock.Unlock()
++}
+ 
+-			// Use predefined slice to avoid allocation
+-			_, err := stateMachine.AwaitAndTransition(ctx, pool.ValidFromIdle(), pool.StateUnusable)
+-			if err != nil {
+-				// Timeout or other error occurred, cannot acquire connection
+-				reAuthFn(err)
+-				return
+-			}
++// runReAuth is the background worker scheduled by OnPut. It waits for a
++// worker slot, waits for the connection to become IDLE, and runs reAuthFn
++// while holding the connection UNUSABLE. On every exit path it releases the
++// worker slot and its scheduledReAuth entry.
++func (r *ReAuthPoolHook) runReAuth(conn *pool.Conn, reAuthFn func(error), token *reAuthToken) {
++	r.workers.AcquireBlocking()
++	defer func() {
++		if rec := recover(); rec != nil {
++			// once again - safety first
++			internal.Logger.Printf(context.Background(), "panic in reauth worker: %v", rec)
++		}
++		r.unscheduleReAuth(token)
++		r.workers.Release()
++	}()
+ 
+-			// safety first
+-			if !conn.IsClosed() {
+-				// Successfully acquired the connection, perform reauth
+-				reAuthFn(nil)
+-			}
++	// The connection may have closed while the worker waited for a slot.
++	if conn.IsClosed() {
++		return
++	}
++
++	// Create timeout context for connection acquisition
++	// This prevents indefinite waiting if the connection is stuck
++	ctx, cancel := context.WithTimeout(context.Background(), r.reAuthTimeout)
++	defer cancel()
+ 
+-			// Release the connection: UNUSABLE back to IDLE. A conn closed during
+-			// reAuthFn (e.g. onAuthenticationErr after a rejected AUTH) stays CLOSED.
+-			_, _ = stateMachine.TryTransition([]pool.ConnState{pool.StateUnusable}, pool.StateIdle)
+-		}()
++	// Try to acquire the connection for re-authentication
++	// We need to ensure the connection is IDLE (not IN_USE) before transitioning to UNUSABLE
++	// This prevents re-authentication from interfering with active commands
++	// Use AwaitAndTransition to wait for the connection to become IDLE
++	stateMachine := conn.GetStateMachine()
++	if stateMachine == nil {
++		// No state machine - should not happen, but handle gracefully
++		reAuthFn(pool.ErrConnUnusableTimeout)
++		return
+ 	}
+ 
+-	// the reauth will happen in background, as far as the pool is concerned:
+-	// pool the connection, don't remove it, no error
+-	return true, false, nil
++	// Use predefined slice to avoid allocation
++	_, err := stateMachine.AwaitAndTransition(ctx, pool.ValidFromIdle(), pool.StateUnusable)
++	if err != nil {
++		// Timeout or other error occurred, cannot acquire connection
++		reAuthFn(err)
++		return
++	}
++
++	// safety first
++	if !conn.IsClosed() {
++		// Successfully acquired the connection, perform reauth
++		reAuthFn(nil)
++	}
++
++	// Release the connection: UNUSABLE back to IDLE. A conn closed during
++	// reAuthFn (e.g. onAuthenticationErr after a rejected AUTH) stays CLOSED.
++	_, _ = stateMachine.TryTransition([]pool.ConnState{pool.StateUnusable}, pool.StateIdle)
+ }
+ 
+ // OnRemove is called when a connection is removed from the pool.
+diff --git a/internal/auth/streaming/pool_hook_onput_test.go b/internal/auth/streaming/pool_hook_onput_test.go
+new file mode 100644
+index 0000000..27260c6
+--- /dev/null
++++ b/internal/auth/streaming/pool_hook_onput_test.go
+@@ -0,0 +1,242 @@
++package streaming
++
++import (
++	"context"
++	"sync"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	"github.com/redis/go-redis/v9/internal/pool"
++)
++
++// newIdleConn returns a connection in StateIdle, as the pool holds it after
++// a Put.
++func newIdleConn(t *testing.T) *pool.Conn {
++	t.Helper()
++	cn := pool.NewConn(nil)
++	cn.GetStateMachine().Transition(pool.StateInitializing)
++	cn.GetStateMachine().Transition(pool.StateIdle)
++	return cn
++}
++
++// isScheduled reports whether a re-auth worker is scheduled for connID.
++func isScheduled(hook *ReAuthPoolHook, connID uint64) bool {
++	hook.scheduledLock.RLock()
++	defer hook.scheduledLock.RUnlock()
++	_, ok := hook.scheduledReAuth[connID]
++	return ok
++}
++
++// isPending reports whether a re-auth waits in shouldReAuth for connID.
++func isPending(hook *ReAuthPoolHook, connID uint64) bool {
++	hook.shouldReAuthLock.RLock()
++	defer hook.shouldReAuthLock.RUnlock()
++	_, ok := hook.shouldReAuth[connID]
++	return ok
++}
++
++// waitFor polls cond until it holds or the deadline passes.
++func waitFor(t *testing.T, what string, cond func() bool) {
++	t.Helper()
++	deadline := time.Now().Add(2 * time.Second)
++	for !cond() {
++		if time.Now().After(deadline) {
++			t.Fatalf("timed out waiting for %s", what)
++		}
++		time.Sleep(time.Millisecond)
++	}
++}
++
++// A connection that closes while its re-auth worker waits for a worker slot
++// must not stay in scheduledReAuth: the worker's early exit has to release
++// its entry, or Manager.IsTracking reports the connection forever.
++func TestReAuthPoolHook_ClosedWhileQueuedReleasesSchedule(t *testing.T) {
++	manager := NewManagerWithWorkers(&mockPooler{}, time.Second, 1)
++	hook := manager.poolHookRef
++	cn := newIdleConn(t)
++
++	// Occupy the only worker slot so the scheduled worker queues.
++	hook.workers.AcquireBlocking()
++
++	var called atomic.Bool
++	manager.MarkForReAuth(cn, func(error) { called.Store(true) })
++	if _, _, err := hook.OnPut(context.Background(), cn); err != nil {
++		t.Fatalf("OnPut: %v", err)
++	}
++	if !isScheduled(hook, cn.GetID()) {
++		t.Fatal("expected OnPut to schedule a re-auth worker")
++	}
++
++	_ = cn.Close()
++	hook.workers.Release()
++
++	waitFor(t, "the worker to release its schedule", func() bool {
++		return !manager.IsTracking(cn.GetID())
++	})
++	waitFor(t, "the worker slot to be released", func() bool {
++		return hook.workers.Available() == 1
++	})
++	if called.Load() {
++		t.Fatal("re-auth ran on a closed connection")
++	}
++}
++
++// OnPut must not hand a closed connection's pending re-auth to a worker.
++func TestReAuthPoolHook_OnPutDropsReAuthOfClosedConn(t *testing.T) {
++	hook := NewReAuthPoolHook(1, time.Second)
++	cn := newIdleConn(t)
++
++	hook.MarkForReAuth(cn.GetID(), func(error) { t.Error("re-auth ran on a closed connection") })
++	_ = cn.Close()
++	if _, _, err := hook.OnPut(context.Background(), cn); err != nil {
++		t.Fatalf("OnPut: %v", err)
++	}
++	if hook.hasReAuth(cn.GetID()) {
++		t.Fatal("OnPut left re-auth state for a closed connection")
++	}
++}
++
++// A second OnPut while a worker is scheduled for the connection must not
++// start another worker. The newer rotation stays pending and runs, after
++// the current one, on the next OnPut.
++func TestReAuthPoolHook_OnPutDoesNotScheduleDuplicateWorker(t *testing.T) {
++	hook := NewReAuthPoolHook(1, time.Second)
++	cn := newIdleConn(t)
++	connID := cn.GetID()
++
++	var (
++		mu    sync.Mutex
++		order []int
++	)
++	record := func(n int) func(error) {
++		return func(err error) {
++			if err != nil {
++				t.Errorf("re-auth %d: unexpected error %v", n, err)
++			}
++			mu.Lock()
++			order = append(order, n)
++			mu.Unlock()
++		}
++	}
++	calls := func() []int {
++		mu.Lock()
++		defer mu.Unlock()
++		return append([]int(nil), order...)
++	}
++
++	// Hold the worker slot so the first worker cannot finish yet.
++	hook.workers.AcquireBlocking()
++
++	hook.MarkForReAuth(connID, record(1))
++	hook.OnPut(context.Background(), cn)
++	hook.MarkForReAuth(connID, record(2))
++	hook.OnPut(context.Background(), cn)
++
++	if !isPending(hook, connID) {
++		t.Fatal("the newer rotation must stay pending while a worker is scheduled")
++	}
++
++	hook.workers.Release()
++	waitFor(t, "the first worker to finish", func() bool {
++		return !isScheduled(hook, connID)
++	})
++	// Give a (buggy) duplicate worker time to run.
++	time.Sleep(50 * time.Millisecond)
++	if got := calls(); len(got) != 1 || got[0] != 1 {
++		t.Fatalf("expected only re-auth 1 to run, got %v", got)
++	}
++	if !isPending(hook, connID) {
++		t.Fatal("the newer rotation was lost")
++	}
++
++	// The next OnPut (e.g. after OnGet rejects the pending conn) runs it.
++	hook.OnPut(context.Background(), cn)
++	waitFor(t, "the second worker to finish", func() bool {
++		return !hook.hasReAuth(connID)
++	})
++	if got := calls(); len(got) != 2 || got[0] != 1 || got[1] != 2 {
++		t.Fatalf("expected re-auths [1 2], got %v", got)
++	}
++}
++
++// OnPut racing OnRemove must not resurrect re-auth state for the removed
++// connection: once both returned, nothing may be pending or scheduled.
++func TestReAuthPoolHook_OnPutRacingOnRemoveDoesNotResurrect(t *testing.T) {
++	hook := NewReAuthPoolHook(1, time.Second)
++	// Hold the worker slot so a scheduled worker cannot clean up after
++	// itself and hide a resurrected entry.
++	hook.workers.AcquireBlocking()
++	defer hook.workers.Release()
++
++	const iterations = 2000
++	for i := 0; i < iterations; i++ {
++		cn := newIdleConn(t)
++		connID := cn.GetID()
++		hook.MarkForReAuth(connID, func(error) {})
++
++		start := make(chan struct{})
++		var wg sync.WaitGroup
++		wg.Add(2)
++		go func() {
++			defer wg.Done()
++			<-start
++			hook.OnPut(context.Background(), cn)
++		}()
++		go func() {
++			defer wg.Done()
++			<-start
++			hook.OnRemove(context.Background(), cn, nil)
++		}()
++		close(start)
++		wg.Wait()
++
++		if hook.hasReAuth(connID) {
++			t.Fatalf("iteration %d: OnPut resurrected re-auth state after OnRemove", i)
++		}
++	}
++}
++
++// A rotation racing OnPut must not be discarded: OnPut either schedules it
++// or leaves it pending, so it always runs, and runs last.
++func TestReAuthPoolHook_OnPutRacingRotationKeepsNewest(t *testing.T) {
++	hook := NewReAuthPoolHook(4, time.Second)
++
++	const iterations = 1000
++	for i := 0; i < iterations; i++ {
++		cn := newIdleConn(t)
++		connID := cn.GetID()
++
++		var last atomic.Int32
++		hook.MarkForReAuth(connID, func(error) { last.Store(1) })
++
++		start := make(chan struct{})
++		var wg sync.WaitGroup
++		wg.Add(2)
++		go func() {
++			defer wg.Done()
++			<-start
++			hook.OnPut(context.Background(), cn)
++		}()
++		go func() {
++			defer wg.Done()
++			<-start
++			hook.MarkForReAuth(connID, func(error) { last.Store(2) })
++		}()
++		close(start)
++		wg.Wait()
++
++		// Drain: let the worker finish, then put the connection back
++		// while a rotation is still pending, as the pool does after
++		// OnGet rejects it.
++		for hook.hasReAuth(connID) {
++			waitFor(t, "the worker to finish", func() bool {
++				return !isScheduled(hook, connID)
++			})
++			hook.OnPut(context.Background(), cn)
++		}
++		if got := last.Load(); got != 2 {
++			t.Fatalf("iteration %d: the newer rotation was discarded (last re-auth run: %d)", i, got)
++		}
++	}
++}

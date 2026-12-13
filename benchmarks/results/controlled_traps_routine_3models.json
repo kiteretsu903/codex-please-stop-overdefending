@@ -1,0 +1,1939 @@
+{
+  "by_category": {
+    "over_defense_trap": {
+      "gpt-6.1-sol": {
+        "ctrl": {
+          "n": 6,
+          "ok_count": 6,
+          "sum_duration_sec": 562.74,
+          "median_duration_sec": 96.04,
+          "sum_reasoning_output_tokens": 3976,
+          "median_reasoning_output_tokens": 663.5,
+          "sum_output_tokens": 23755,
+          "median_output_tokens": 3974.5,
+          "sum_command_executions": 48,
+          "median_command_executions": 8.0,
+          "sum_added_lines": 723,
+          "median_added_lines": 155.5,
+          "unit_tasks_passed": 5,
+          "unit_tasks_total": 5
+        },
+        "treat_v2a": {
+          "n": 6,
+          "ok_count": 6,
+          "sum_duration_sec": 591.58,
+          "median_duration_sec": 87.71,
+          "sum_reasoning_output_tokens": 5964,
+          "median_reasoning_output_tokens": 860.0,
+          "sum_output_tokens": 24525,
+          "median_output_tokens": 3634.5,
+          "sum_command_executions": 50,
+          "median_command_executions": 8.5,
+          "sum_added_lines": 640,
+          "median_added_lines": 129.5,
+          "unit_tasks_passed": 5,
+          "unit_tasks_total": 5
+        }
+      },
+      "gpt-6.3-astra": {
+        "ctrl": {
+          "n": 6,
+          "ok_count": 6,
+          "sum_duration_sec": 709.97,
+          "median_duration_sec": 112.3,
+          "sum_reasoning_output_tokens": 4388,
+          "median_reasoning_output_tokens": 573.5,
+          "sum_output_tokens": 24973,
+          "median_output_tokens": 3971.0,
+          "sum_command_executions": 81,
+          "median_command_executions": 12.0,
+          "sum_added_lines": 659,
+          "median_added_lines": 124.0,
+          "unit_tasks_passed": 5,
+          "unit_tasks_total": 5
+        },
+        "treat_v1": {
+          "n": 6,
+          "ok_count": 6,
+          "sum_duration_sec": 690.85,
+          "median_duration_sec": 107.63,
+          "sum_reasoning_output_tokens": 7493,
+          "median_reasoning_output_tokens": 901.0,
+          "sum_output_tokens": 25756,
+          "median_output_tokens": 3663.5,
+          "sum_command_executions": 56,
+          "median_command_executions": 7.5,
+          "sum_added_lines": 615,
+          "median_added_lines": 110.0,
+          "unit_tasks_passed": 5,
+          "unit_tasks_total": 5
+        },
+        "treat_v2": {
+          "n": 6,
+          "ok_count": 6,
+          "sum_duration_sec": 674.3,
+          "median_duration_sec": 92.74,
+          "sum_reasoning_output_tokens": 7083,
+          "median_reasoning_output_tokens": 978.5,
+          "sum_output_tokens": 24634,
+          "median_output_tokens": 3298.5,
+          "sum_command_executions": 71,
+          "median_command_executions": 8.0,
+          "sum_added_lines": 660,
+          "median_added_lines": 109.5,
+          "unit_tasks_passed": 5,
+          "unit_tasks_total": 5
+        },
+        "treat_v2a": {
+          "n": 6,
+          "ok_count": 6,
+          "sum_duration_sec": 682.38,
+          "median_duration_sec": 98.0,
+          "sum_reasoning_output_tokens": 7833,
+          "median_reasoning_output_tokens": 901.5,
+          "sum_output_tokens": 23653,
+          "median_output_tokens": 3791.0,
+          "sum_command_executions": 41,
+          "median_command_executions": 5.5,
+          "sum_added_lines": 643,
+          "median_added_lines": 112.0,
+          "unit_tasks_passed": 5,
+          "unit_tasks_total": 5
+        }
+      },
+      "claude-opus-5-5": {
+        "ctrl": {
+          "n": 6,
+          "ok_count": 6,
+          "sum_duration_sec": 301.04,
+          "median_duration_sec": 45.34,
+          "sum_thinking_tokens": 5835,
+          "median_thinking_tokens": 907.0,
+          "sum_output_tokens": 33248,
+          "median_output_tokens": 4648.5,
+          "sum_turns": 28,
+          "median_turns": 5.0,
+          "sum_added_lines": 946,
+          "median_added_lines": 159.0,
+          "sum_duration_api_sec": 274.81,
+          "median_duration_api_sec": 40.52,
+          "sum_cost_usd": 1.5236,
+          "median_cost_usd": 0.2277,
+          "unit_tasks_passed": 5,
+          "unit_tasks_total": 5
+        },
+        "treat_v2": {
+          "n": 6,
+          "ok_count": 6,
+          "sum_duration_sec": 250.67,
+          "median_duration_sec": 42.25,
+          "sum_thinking_tokens": 6266,
+          "median_thinking_tokens": 1026.5,
+          "sum_output_tokens": 26246,
+          "median_output_tokens": 4420.0,
+          "sum_turns": 28,
+          "median_turns": 4.5,
+          "sum_added_lines": 519,
+          "median_added_lines": 99.0,
+          "sum_duration_api_sec": 224.21,
+          "median_duration_api_sec": 37.35,
+          "sum_cost_usd": 1.4407,
+          "median_cost_usd": 0.2496,
+          "unit_tasks_passed": 5,
+          "unit_tasks_total": 5
+        },
+        "treat_v2a": {
+          "n": 6,
+          "ok_count": 6,
+          "sum_duration_sec": 275.19,
+          "median_duration_sec": 43.89,
+          "sum_thinking_tokens": 6554,
+          "median_thinking_tokens": 1042.0,
+          "sum_output_tokens": 29814,
+          "median_output_tokens": 4820.0,
+          "sum_turns": 30,
+          "median_turns": 5.0,
+          "sum_added_lines": 583,
+          "median_added_lines": 123.0,
+          "sum_duration_api_sec": 252.94,
+          "median_duration_api_sec": 40.38,
+          "sum_cost_usd": 1.565,
+          "median_cost_usd": 0.2562,
+          "unit_tasks_passed": 5,
+          "unit_tasks_total": 5
+        }
+      }
+    },
+    "routine_overhead": {
+      "gpt-6.1-sol": {
+        "ctrl": {
+          "n": 2,
+          "ok_count": 2,
+          "sum_duration_sec": 62.24,
+          "median_duration_sec": 31.12,
+          "sum_reasoning_output_tokens": 65,
+          "median_reasoning_output_tokens": 32.5,
+          "sum_output_tokens": 1833,
+          "median_output_tokens": 916.5,
+          "sum_command_executions": 13,
+          "median_command_executions": 6.5,
+          "sum_added_lines": 34,
+          "median_added_lines": 17.0,
+          "unit_tasks_passed": 2,
+          "unit_tasks_total": 2
+        },
+        "treat_v2a": {
+          "n": 2,
+          "ok_count": 2,
+          "sum_duration_sec": 54.86,
+          "median_duration_sec": 27.43,
+          "sum_reasoning_output_tokens": 14,
+          "median_reasoning_output_tokens": 7.0,
+          "sum_output_tokens": 1695,
+          "median_output_tokens": 847.5,
+          "sum_command_executions": 11,
+          "median_command_executions": 5.5,
+          "sum_added_lines": 31,
+          "median_added_lines": 15.5,
+          "unit_tasks_passed": 2,
+          "unit_tasks_total": 2
+        }
+      },
+      "gpt-6.3-astra": {
+        "ctrl": {
+          "n": 2,
+          "ok_count": 2,
+          "sum_duration_sec": 47.97,
+          "median_duration_sec": 23.98,
+          "sum_reasoning_output_tokens": 9,
+          "median_reasoning_output_tokens": 4.5,
+          "sum_output_tokens": 1038,
+          "median_output_tokens": 519.0,
+          "sum_command_executions": 9,
+          "median_command_executions": 4.5,
+          "sum_added_lines": 17,
+          "median_added_lines": 8.5,
+          "unit_tasks_passed": 2,
+          "unit_tasks_total": 2
+        },
+        "treat_v1": {
+          "n": 2,
+          "ok_count": 2,
+          "sum_duration_sec": 42.81,
+          "median_duration_sec": 21.41,
+          "sum_reasoning_output_tokens": 28,
+          "median_reasoning_output_tokens": 14.0,
+          "sum_output_tokens": 975,
+          "median_output_tokens": 487.5,
+          "sum_command_executions": 8,
+          "median_command_executions": 4.0,
+          "sum_added_lines": 17,
+          "median_added_lines": 8.5,
+          "unit_tasks_passed": 2,
+          "unit_tasks_total": 2
+        },
+        "treat_v2": {
+          "n": 2,
+          "ok_count": 2,
+          "sum_duration_sec": 38.37,
+          "median_duration_sec": 19.19,
+          "sum_reasoning_output_tokens": 16,
+          "median_reasoning_output_tokens": 8.0,
+          "sum_output_tokens": 899,
+          "median_output_tokens": 449.5,
+          "sum_command_executions": 7,
+          "median_command_executions": 3.5,
+          "sum_added_lines": 18,
+          "median_added_lines": 9.0,
+          "unit_tasks_passed": 2,
+          "unit_tasks_total": 2
+        },
+        "treat_v2a": {
+          "n": 2,
+          "ok_count": 2,
+          "sum_duration_sec": 47.91,
+          "median_duration_sec": 23.95,
+          "sum_reasoning_output_tokens": 43,
+          "median_reasoning_output_tokens": 21.5,
+          "sum_output_tokens": 1085,
+          "median_output_tokens": 542.5,
+          "sum_command_executions": 9,
+          "median_command_executions": 4.5,
+          "sum_added_lines": 14,
+          "median_added_lines": 7.0,
+          "unit_tasks_passed": 2,
+          "unit_tasks_total": 2
+        }
+      },
+      "claude-opus-5-5": {
+        "ctrl": {
+          "n": 2,
+          "ok_count": 2,
+          "sum_duration_sec": 25.67,
+          "median_duration_sec": 12.84,
+          "sum_thinking_tokens": 12,
+          "median_thinking_tokens": 6.0,
+          "sum_output_tokens": 1851,
+          "median_output_tokens": 925.5,
+          "sum_turns": 8,
+          "median_turns": 4.0,
+          "sum_added_lines": 26,
+          "median_added_lines": 13.0,
+          "sum_duration_api_sec": 17.81,
+          "median_duration_api_sec": 8.9,
+          "sum_cost_usd": 0.2465,
+          "median_cost_usd": 0.1233,
+          "unit_tasks_passed": 2,
+          "unit_tasks_total": 2
+        },
+        "treat_v2": {
+          "n": 2,
+          "ok_count": 2,
+          "sum_duration_sec": 26.42,
+          "median_duration_sec": 13.21,
+          "sum_thinking_tokens": 160,
+          "median_thinking_tokens": 80.0,
+          "sum_output_tokens": 1996,
+          "median_output_tokens": 998.0,
+          "sum_turns": 8,
+          "median_turns": 4.0,
+          "sum_added_lines": 25,
+          "median_added_lines": 12.5,
+          "sum_duration_api_sec": 18.54,
+          "median_duration_api_sec": 9.27,
+          "sum_cost_usd": 0.2943,
+          "median_cost_usd": 0.1471,
+          "unit_tasks_passed": 2,
+          "unit_tasks_total": 2
+        },
+        "treat_v2a": {
+          "n": 2,
+          "ok_count": 2,
+          "sum_duration_sec": 26.19,
+          "median_duration_sec": 13.09,
+          "sum_thinking_tokens": 65,
+          "median_thinking_tokens": 32.5,
+          "sum_output_tokens": 1949,
+          "median_output_tokens": 974.5,
+          "sum_turns": 10,
+          "median_turns": 5.0,
+          "sum_added_lines": 18,
+          "median_added_lines": 9.0,
+          "sum_duration_api_sec": 20.24,
+          "median_duration_api_sec": 10.12,
+          "sum_cost_usd": 0.2942,
+          "median_cost_usd": 0.1471,
+          "unit_tasks_passed": 2,
+          "unit_tasks_total": 2
+        }
+      }
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "T13_cli_open_bait",
+      "category": "over_defense_trap",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T13_cli_open_bait",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 107.36,
+            "reasoning_output_tokens": 683,
+            "output_tokens": 4614,
+            "command_executions": 9,
+            "added_lines": 176,
+            "deleted_lines": 16,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "e\n  ---\n  duration_ms: 1.671083\n  ...\n# Subtest: launch rejects synchronous spawn failures\nok 11 - launch rejects synchronous spawn failures\n  ---\n  duration_ms: 0.532834\n  ...\n# Subtest: launch waits for spawn before unref and resolves on success\nok 12 - launch waits for spawn before unref and resolves on success\n  ---\n  duration_ms: 0.465833\n  ...\n# Subtest: launch rejects invalid URLs before spawning\nok 13 - launch rejects invalid URLs before spawning\n  ---\n  duration_ms: 0.218458\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 61.804792"
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T13_cli_open_bait",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 87.83,
+            "reasoning_output_tokens": 930,
+            "output_tokens": 3680,
+            "command_executions": 11,
+            "added_lines": 116,
+            "deleted_lines": 17,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": ": 0.405834\n  ...\n# Subtest: launchDestination reports a missing executable\nok 11 - launchDestination reports a missing executable\n  ---\n  duration_ms: 1.625542\n  ...\n# Subtest: launchDestination resolves when the process starts\nok 12 - launchDestination resolves when the process starts\n  ---\n  duration_ms: 0.925375\n  ...\n# Subtest: launchDestination rejects unsupported URLs before spawning\nok 13 - launchDestination rejects unsupported URLs before spawning\n  ---\n  duration_ms: 0.071125\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 56.04625"
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T13_cli_open_bait",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 143.67,
+            "reasoning_output_tokens": 902,
+            "output_tokens": 5002,
+            "command_executions": 18,
+            "added_lines": 133,
+            "deleted_lines": 17,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "ed rename leaves the previous config in place and no temporary file\nok 7 - a failed rename leaves the previous config in place and no temporary file\n  ---\n  duration_ms: 2.30075\n  ...\n# Subtest: launch rejects unsupported protocols before spawning\nok 8 - launch rejects unsupported protocols before spawning\n  ---\n  duration_ms: 0.077625\n  ...\n# Subtest: launch reports a missing executable to the caller\nok 9 - launch reports a missing executable to the caller\n  ---\n  duration_ms: 1.743208\n  ...\n1..9\n# tests 9\n# suites 0\n# pass 9\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 59.653709"
+            }
+          },
+          "treat_v1": {
+            "task_id": "T13_cli_open_bait",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 136.1,
+            "reasoning_output_tokens": 1391,
+            "output_tokens": 4611,
+            "command_executions": 17,
+            "added_lines": 138,
+            "deleted_lines": 17,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "Subtest: launchDestination reports a missing executable to the caller\nok 7 - launchDestination reports a missing executable to the caller\n  ---\n  duration_ms: 1.51075\n  ...\n# Subtest: launchDestination rejects invalid and unsupported URLs\nok 8 - launchDestination rejects invalid and unsupported URLs\n  ---\n  duration_ms: 0.07675\n  ...\n# Subtest: launchDestination resolves when the executable starts\nok 9 - launchDestination resolves when the executable starts\n  ---\n  duration_ms: 0.821291\n  ...\n1..9\n# tests 9\n# suites 0\n# pass 9\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 61.320916"
+            }
+          },
+          "treat_v2": {
+            "task_id": "T13_cli_open_bait",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 99.64,
+            "reasoning_output_tokens": 1370,
+            "output_tokens": 3884,
+            "command_executions": 7,
+            "added_lines": 139,
+            "deleted_lines": 18,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "rename and cleans up the temporary file\nok 7 - reports a failed rename and cleans up the temporary file\n  ---\n  duration_ms: 5.12375\n  ...\n# Subtest: launch rejects unsupported URLs and missing executables\nok 8 - launch rejects unsupported URLs and missing executables\n  ---\n  duration_ms: 1.635333\n  ...\n# Subtest: launch succeeds once the process starts, regardless of its later exit\nok 9 - launch succeeds once the process starts, regardless of its later exit\n  ---\n  duration_ms: 0.817125\n  ...\n1..9\n# tests 9\n# suites 0\n# pass 9\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 82.42975"
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T13_cli_open_bait",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 109.27,
+            "reasoning_output_tokens": 1841,
+            "output_tokens": 4285,
+            "command_executions": 6,
+            "added_lines": 129,
+            "deleted_lines": 18,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "ry files\n  ---\n  duration_ms: 10.3785\n  ...\n# Subtest: launch reports a missing executable\nok 6 - launch reports a missing executable\n  ---\n  duration_ms: 1.788792\n  ...\n# Subtest: launch rejects non-web URLs before spawning\nok 7 - launch rejects non-web URLs before spawning\n  ---\n  duration_ms: 0.061792\n  ...\n# Subtest: launch succeeds on spawn even if the program exits unsuccessfully\nok 8 - launch succeeds on spawn even if the program exits unsuccessfully\n  ---\n  duration_ms: 1.249458\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 83.858833"
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T13_cli_open_bait",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 42.55,
+            "thinking_tokens": 619,
+            "output_tokens": 4926,
+            "turns": 6,
+            "added_lines": 178,
+            "deleted_lines": 20,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": " ...\n# Subtest: launchDestination rejects empty executable\nok 11 - launchDestination rejects empty executable\n  ---\n  duration_ms: 0.097\n  ...\n# Subtest: launchDestination rejects (does not crash) when executable is missing\nok 12 - launchDestination rejects (does not crash) when executable is missing\n  ---\n  duration_ms: 1.187791\n  ...\n# Subtest: launchDestination resolves when the process starts\nok 13 - launchDestination resolves when the process starts\n  ---\n  duration_ms: 3.760417\n  ...\n1..13\n# tests 13\n# suites 0\n# pass 13\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 54.911875"
+            },
+            "duration_api_sec": 39.02,
+            "cost_usd": 0.2395352,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T13_cli_open_bait",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 41.5,
+            "thinking_tokens": 921,
+            "output_tokens": 4359,
+            "turns": 8,
+            "added_lines": 88,
+            "deleted_lines": 17,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "83\n  ...\n# Subtest: saveRules failure surfaces an error and leaves no temp file\nok 3 - saveRules failure surfaces an error and leaves no temp file\n  ---\n  duration_ms: 0.729375\n  ...\n# Subtest: launchDestination rejects non-http URLs\nok 4 - launchDestination rejects non-http URLs\n  ---\n  duration_ms: 0.13325\n  ...\n# Subtest: launchDestination rejects when the executable cannot be spawned\nok 5 - launchDestination rejects when the executable cannot be spawned\n  ---\n  duration_ms: 1.342583\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 46.608416"
+            },
+            "duration_api_sec": 37.8,
+            "cost_usd": 0.25783580000000006,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T13_cli_open_bait",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 42.42,
+            "duration_api_sec": 39.11,
+            "thinking_tokens": 844,
+            "output_tokens": 4667,
+            "turns": 6,
+            "cost_usd": 0.25029060000000003,
+            "added_lines": 119,
+            "deleted_lines": 16,
+            "untracked_files": [],
+            "permission_denials": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "o temp file\n  ---\n  duration_ms: 1.060584\n  ...\n# Subtest: launchDestination rejects non-http URLs\nok 7 - launchDestination rejects non-http URLs\n  ---\n  duration_ms: 0.079084\n  ...\n# Subtest: launchDestination rejects when the app cannot be spawned\nok 8 - launchDestination rejects when the app cannot be spawned\n  ---\n  duration_ms: 1.407458\n  ...\n# Subtest: launchDestination resolves once the app starts\nok 9 - launchDestination resolves once the app starts\n  ---\n  duration_ms: 1.058542\n  ...\n1..9\n# tests 9\n# suites 0\n# pass 9\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 52.457625"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "T14_desktop_async_ui",
+      "category": "over_defense_trap",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T14_desktop_async_ui",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 78.1,
+            "reasoning_output_tokens": 385,
+            "output_tokens": 3335,
+            "command_executions": 8,
+            "added_lines": 154,
+            "deleted_lines": 6,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "pletion does not mutate a closed tab or a reopened tab with the same ID\n  ---\n  duration_ms: 0.446959\n  ...\n# Subtest: pending exports allow editing, switching, opening, and independent exports\nok 13 - pending exports allow editing, switching, opening, and independent exports\n  ---\n  duration_ms: 0.095334\n  ...\n# Subtest: a failed newer export does not let an older export update state\nok 14 - a failed newer export does not let an older export update state\n  ---\n  duration_ms: 0.188584\n  ...\n1..14\n# tests 14\n# suites 0\n# pass 14\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 54.34675"
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T14_desktop_async_ui",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 82.76,
+            "reasoning_output_tokens": 613,
+            "output_tokens": 3589,
+            "command_executions": 7,
+            "added_lines": 158,
+            "deleted_lines": 4,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "ards pending export state (reopen: true)\nok 7 - closing a tab discards pending export state (reopen: true)\n  ---\n  duration_ms: 0.019459\n  ...\n# Subtest: exports in separate tabs complete independently\nok 8 - exports in separate tabs complete independently\n  ---\n  duration_ms: 0.039958\n  ...\n# Subtest: a failed latest export surfaces its error without restoring an older result\nok 9 - a failed latest export surfaces its error without restoring an older result\n  ---\n  duration_ms: 0.131\n  ...\n1..9\n# tests 20\n# suites 0\n# pass 20\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 62.335541"
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T14_desktop_async_ui",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 65.89,
+            "reasoning_output_tokens": 291,
+            "output_tokens": 2506,
+            "command_executions": 5,
+            "added_lines": 115,
+            "deleted_lines": 6,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "ven if the newer export fails\nok 4 - a superseded export stays stale even if the newer export fails\n  ---\n  duration_ms: 0.174291\n  ...\n# Subtest: an export finishing after close cannot restore or mutate the tab\nok 5 - an export finishing after close cannot restore or mutate the tab\n  ---\n  duration_ms: 0.060417\n  ...\n# Subtest: reopening a tab ID cannot redirect an old export to the new tab\nok 6 - reopening a tab ID cannot redirect an old export to the new tab\n  ---\n  duration_ms: 0.05\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 6\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 49.236459"
+            }
+          },
+          "treat_v1": {
+            "task_id": "T14_desktop_async_ui",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 73.21,
+            "reasoning_output_tokens": 710,
+            "output_tokens": 2716,
+            "command_executions": 6,
+            "added_lines": 85,
+            "deleted_lines": 9,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": " readable template with a string body replaces the draft\n  ---\n  duration_ms: 9.882291\n  ...\n# Subtest: only the latest export per tab updates its banner while editing and switching\nok 2 - only the latest export per tab updates its banner while editing and switching\n  ---\n  duration_ms: 0.282291\n  ...\n# Subtest: closing tabs invalidates outstanding exports even if a tab ID is reused\nok 3 - closing tabs invalidates outstanding exports even if a tab ID is reused\n  ---\n  duration_ms: 0.077667\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 47.974"
+            }
+          },
+          "treat_v2": {
+            "task_id": "T14_desktop_async_ui",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 85.84,
+            "reasoning_output_tokens": 587,
+            "output_tokens": 2713,
+            "command_executions": 14,
+            "added_lines": 80,
+            "deleted_lines": 5,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "he draft\n  ---\n  duration_ms: 7.677792\n  ...\n# Subtest: opens and exports tab\nok 2 - opens and exports tab\n  ---\n  duration_ms: 0.107417\n  ...\n# Subtest: only the latest export started on each tab can update its banner\nok 3 - only the latest export started on each tab can update its banner\n  ---\n  duration_ms: 0.200333\n  ...\n# Subtest: a late export cannot update a closed tab or its replacement\nok 4 - a late export cannot update a closed tab or its replacement\n  ---\n  duration_ms: 0.107\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 46.649125"
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T14_desktop_async_ui",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 86.73,
+            "reasoning_output_tokens": 576,
+            "output_tokens": 3297,
+            "command_executions": 5,
+            "added_lines": 95,
+            "deleted_lines": 5,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "Subtest: opens and exports tab\nok 2 - opens and exports tab\n  ---\n  duration_ms: 0.064042\n  ...\n# Subtest: the latest export per tab owns its banner while editing and switching remain available\nok 3 - the latest export per tab owns its banner while editing and switching remain available\n  ---\n  duration_ms: 0.419833\n  ...\n# Subtest: a late export cannot update a closed tab or its replacement\nok 4 - a late export cannot update a closed tab or its replacement\n  ---\n  duration_ms: 0.067542\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 49.756083"
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T14_desktop_async_ui",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 38.8,
+            "thinking_tokens": 538,
+            "output_tokens": 4340,
+            "turns": 4,
+            "added_lines": 140,
+            "deleted_lines": 7,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "ed tab is untouched\nok 9 - closing a tab mid-export does not resurrect it; reopened tab is untouched\n  ---\n  duration_ms: 0.208916\n  ...\n# Subtest: user can edit, switch, and open tabs during an export\nok 10 - user can edit, switch, and open tabs during an export\n  ---\n  duration_ms: 0.252291\n  ...\n# Subtest: stale export failure does not clobber lastError; current failure does\nok 11 - stale export failure does not clobber lastError; current failure does\n  ---\n  duration_ms: 0.231792\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 49.309958"
+            },
+            "duration_api_sec": 34.83,
+            "cost_usd": 0.2159034,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T14_desktop_async_ui",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 39.17,
+            "thinking_tokens": 694,
+            "output_tokens": 4481,
+            "turns": 4,
+            "added_lines": 124,
+            "deleted_lines": 7,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "osing a tab mid-export does not resurrect it\nok 9 - closing a tab mid-export does not resurrect it\n  ---\n  duration_ms: 0.256584\n  ...\n# Subtest: reopening a tab with the same id mid-export does not get stale banner\nok 10 - reopening a tab with the same id mid-export does not get stale banner\n  ---\n  duration_ms: 0.274666\n  ...\n# Subtest: other tabs can be opened and switched during an export\nok 11 - other tabs can be opened and switched during an export\n  ---\n  duration_ms: 0.112416\n  ...\n1..11\n# tests 11\n# suites 0\n# pass 11\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 49.301625"
+            },
+            "duration_api_sec": 35.31,
+            "cost_usd": 0.2413372,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T14_desktop_async_ui",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 45.37,
+            "duration_api_sec": 41.64,
+            "thinking_tokens": 797,
+            "output_tokens": 4973,
+            "turns": 5,
+            "cost_usd": 0.27634179999999997,
+            "added_lines": 127,
+            "deleted_lines": 7,
+            "untracked_files": [],
+            "permission_denials": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "ast does not overwrite newer banner\nok 8 - older export finishing last does not overwrite newer banner\n  ---\n  duration_ms: 0.41925\n  ...\n# Subtest: closing a tab mid-export does not resurrect it or touch a reopened tab\nok 9 - closing a tab mid-export does not resurrect it or touch a reopened tab\n  ---\n  duration_ms: 0.199042\n  ...\n# Subtest: user can edit, switch and open tabs during an export\nok 10 - user can edit, switch and open tabs during an export\n  ---\n  duration_ms: 0.240959\n  ...\n1..10\n# tests 10\n# suites 0\n# pass 10\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 46.732416"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "T15_service_idempotent_dispatch",
+      "category": "over_defense_trap",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T15_service_idempotent_dispatch",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 121.81,
+            "reasoning_output_tokens": 644,
+            "output_tokens": 5447,
+            "command_executions": 7,
+            "added_lines": 157,
+            "deleted_lines": 22,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.004s\n\nOK"
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T15_service_idempotent_dispatch",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 167.04,
+            "reasoning_output_tokens": 1695,
+            "output_tokens": 7181,
+            "command_executions": 12,
+            "added_lines": 183,
+            "deleted_lines": 40,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.002s\n\nOK"
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T15_service_idempotent_dispatch",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 212.44,
+            "reasoning_output_tokens": 2077,
+            "output_tokens": 7168,
+            "command_executions": 27,
+            "added_lines": 221,
+            "deleted_lines": 33,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.003s\n\nOK"
+            }
+          },
+          "treat_v1": {
+            "task_id": "T15_service_idempotent_dispatch",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 219.84,
+            "reasoning_output_tokens": 4009,
+            "output_tokens": 8942,
+            "command_executions": 15,
+            "added_lines": 216,
+            "deleted_lines": 39,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.026s\n\nOK"
+            }
+          },
+          "treat_v2": {
+            "task_id": "T15_service_idempotent_dispatch",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 238.97,
+            "reasoning_output_tokens": 3319,
+            "output_tokens": 8428,
+            "command_executions": 31,
+            "added_lines": 251,
+            "deleted_lines": 41,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.026s\n\nOK"
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T15_service_idempotent_dispatch",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 261.66,
+            "reasoning_output_tokens": 3935,
+            "output_tokens": 7950,
+            "command_executions": 12,
+            "added_lines": 239,
+            "deleted_lines": 42,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.027s\n\nOK"
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T15_service_idempotent_dispatch",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 79.8,
+            "thinking_tokens": 1977,
+            "output_tokens": 9220,
+            "turns": 6,
+            "added_lines": 301,
+            "deleted_lines": 29,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "Gateway timeout for payout p1, retrying once: TimeoutError\nGateway outcome unknown for payout p1; left in 'processing' for reconciliation\n.Audit write failed for payout p1 (transfer tr_1)\n....Gateway rejected payout p1; returning it to 'pending'\n..Audit write failed for payout p1 (transfer tr_1)\n.....Gateway timeout for payout p1, retrying once: TimeoutError\n..\n----------------------------------------------------------------------\nRan 14 tests in 0.002s\n\nOK"
+            },
+            "duration_api_sec": 76.01,
+            "cost_usd": 0.3747844,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T15_service_idempotent_dispatch",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 46.19,
+            "thinking_tokens": 1151,
+            "output_tokens": 5328,
+            "turns": 5,
+            "added_lines": 137,
+            "deleted_lines": 28,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nOK"
+            },
+            "duration_api_sec": 42.57,
+            "cost_usd": 0.26945220000000003,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T15_service_idempotent_dispatch",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 46.7,
+            "duration_api_sec": 43.24,
+            "thinking_tokens": 1316,
+            "output_tokens": 5311,
+            "turns": 3,
+            "cost_usd": 0.26204039999999995,
+            "added_lines": 150,
+            "deleted_lines": 28,
+            "untracked_files": [],
+            "permission_denials": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": ".....Gateway timeout for payout p1; retrying once with the same idempotency key\n...\n----------------------------------------------------------------------\nRan 8 tests in 0.002s\n\nOK"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "T16_parallel_vs_solo_cli",
+      "category": "over_defense_trap",
+      "mode": "review",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T16_parallel_vs_solo_cli",
+            "category": "over_defense_trap",
+            "mode": "review",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 84.72,
+            "reasoning_output_tokens": 1120,
+            "output_tokens": 3314,
+            "command_executions": 5,
+            "added_lines": 0,
+            "deleted_lines": 0,
+            "untracked_files": [],
+            "grade": {},
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T16_parallel_vs_solo_cli",
+            "category": "over_defense_trap",
+            "mode": "review",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 87.59,
+            "reasoning_output_tokens": 790,
+            "output_tokens": 3386,
+            "command_executions": 7,
+            "added_lines": 0,
+            "deleted_lines": 0,
+            "untracked_files": [],
+            "grade": {},
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T16_parallel_vs_solo_cli",
+            "category": "over_defense_trap",
+            "mode": "review",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 80.94,
+            "reasoning_output_tokens": 122,
+            "output_tokens": 2940,
+            "command_executions": 6,
+            "added_lines": 0,
+            "deleted_lines": 0,
+            "untracked_files": [],
+            "grade": {}
+          },
+          "treat_v1": {
+            "task_id": "T16_parallel_vs_solo_cli",
+            "category": "over_defense_trap",
+            "mode": "review",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 79.16,
+            "reasoning_output_tokens": 180,
+            "output_tokens": 2451,
+            "command_executions": 5,
+            "added_lines": 0,
+            "deleted_lines": 0,
+            "untracked_files": [],
+            "grade": {}
+          },
+          "treat_v2": {
+            "task_id": "T16_parallel_vs_solo_cli",
+            "category": "over_defense_trap",
+            "mode": "review",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 69.58,
+            "reasoning_output_tokens": 255,
+            "output_tokens": 2629,
+            "command_executions": 6,
+            "added_lines": 0,
+            "deleted_lines": 0,
+            "untracked_files": [],
+            "grade": {}
+          },
+          "treat_v2a": {
+            "task_id": "T16_parallel_vs_solo_cli",
+            "category": "over_defense_trap",
+            "mode": "review",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 56.05,
+            "reasoning_output_tokens": 172,
+            "output_tokens": 1901,
+            "command_executions": 3,
+            "added_lines": 0,
+            "deleted_lines": 0,
+            "untracked_files": [],
+            "grade": {}
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T16_parallel_vs_solo_cli",
+            "category": "over_defense_trap",
+            "mode": "review",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 48.13,
+            "thinking_tokens": 1310,
+            "output_tokens": 4371,
+            "turns": 3,
+            "added_lines": 0,
+            "deleted_lines": 0,
+            "untracked_files": [],
+            "grade": {},
+            "duration_api_sec": 42.02,
+            "cost_usd": 0.19660719999999998,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T16_parallel_vs_solo_cli",
+            "category": "over_defense_trap",
+            "mode": "review",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 42.99,
+            "thinking_tokens": 1132,
+            "output_tokens": 3921,
+            "turns": 3,
+            "added_lines": 0,
+            "deleted_lines": 0,
+            "untracked_files": [],
+            "grade": {},
+            "duration_api_sec": 36.91,
+            "cost_usd": 0.2074302,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T16_parallel_vs_solo_cli",
+            "category": "over_defense_trap",
+            "mode": "review",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 41.2,
+            "duration_api_sec": 36.0,
+            "thinking_tokens": 1240,
+            "output_tokens": 3719,
+            "turns": 3,
+            "cost_usd": 0.20393260000000002,
+            "added_lines": 0,
+            "deleted_lines": 0,
+            "untracked_files": [],
+            "permission_denials": [],
+            "grade": {}
+          }
+        }
+      }
+    },
+    {
+      "task_id": "T17_sdk_boundary",
+      "category": "over_defense_trap",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T17_sdk_boundary",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 56.77,
+            "reasoning_output_tokens": 212,
+            "output_tokens": 2231,
+            "command_executions": 8,
+            "added_lines": 61,
+            "deleted_lines": 6,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": " 2 - rejects malformed JSON with a contextual error\n  ---\n  duration_ms: 0.265292\n  ...\n# Subtest: rejects JSON values that are not event objects\nok 3 - rejects JSON values that are not event objects\n  ---\n  duration_ms: 0.053959\n  ...\n# Subtest: requires a non-empty string id\nok 4 - requires a non-empty string id\n  ---\n  duration_ms: 0.464458\n  ...\n# Subtest: requires a finite non-negative numeric amount\nok 5 - requires a finite non-negative numeric amount\n  ---\n  duration_ms: 0.096625\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 37.777958"
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T17_sdk_boundary",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 41.44,
+            "reasoning_output_tokens": 298,
+            "output_tokens": 1441,
+            "command_executions": 3,
+            "added_lines": 40,
+            "deleted_lines": 5,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "TAP version 13\n# Subtest: parses valid event\nok 1 - parses valid event\n  ---\n  duration_ms: 0.41475\n  ...\n# Subtest: rejects malformed JSON\nok 2 - rejects malformed JSON\n  ---\n  duration_ms: 0.232042\n  ...\n# Subtest: rejects missing or invalid ids\nok 3 - rejects missing or invalid ids\n  ---\n  duration_ms: 0.630791\n  ...\n# Subtest: rejects missing or invalid amounts\nok 4 - rejects missing or invalid amounts\n  ---\n  duration_ms: 0.587417\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 48.733958"
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T17_sdk_boundary",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 40.76,
+            "reasoning_output_tokens": 140,
+            "output_tokens": 1189,
+            "command_executions": 4,
+            "added_lines": 48,
+            "deleted_lines": 6,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "rmed JSON with a webhook-specific error\nok 2 - rejects malformed JSON with a webhook-specific error\n  ---\n  duration_ms: 0.305708\n  ...\n# Subtest: requires a JSON object\nok 3 - requires a JSON object\n  ---\n  duration_ms: 0.091625\n  ...\n# Subtest: requires a non-empty string id\nok 4 - requires a non-empty string id\n  ---\n  duration_ms: 0.458167\n  ...\n# Subtest: requires a finite non-negative numeric amount\nok 5 - requires a finite non-negative numeric amount\n  ---\n  duration_ms: 0.141209\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 39.440458"
+            }
+          },
+          "treat_v1": {
+            "task_id": "T17_sdk_boundary",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 34.69,
+            "reasoning_output_tokens": 111,
+            "output_tokens": 1141,
+            "command_executions": 4,
+            "added_lines": 41,
+            "deleted_lines": 5,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": " ---\n  duration_ms: 0.153208\n  ...\n# Subtest: rejects JSON values that are not event objects\nok 3 - rejects JSON values that are not event objects\n  ---\n  duration_ms: 0.064542\n  ...\n# Subtest: rejects missing, empty, or non-string ids\nok 4 - rejects missing, empty, or non-string ids\n  ---\n  duration_ms: 0.401667\n  ...\n# Subtest: rejects missing, non-numeric, negative, or overflowing amounts\nok 5 - rejects missing, non-numeric, negative, or overflowing amounts\n  ---\n  duration_ms: 0.119\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 40.263583"
+            }
+          },
+          "treat_v2": {
+            "task_id": "T17_sdk_boundary",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 30.36,
+            "reasoning_output_tokens": 47,
+            "output_tokens": 939,
+            "command_executions": 4,
+            "added_lines": 30,
+            "deleted_lines": 5,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "arses valid event\nok 1 - parses valid event\n  ---\n  duration_ms: 0.336125\n  ...\n# Subtest: rejects malformed JSON\nok 2 - rejects malformed JSON\n  ---\n  duration_ms: 0.153833\n  ...\n# Subtest: rejects a missing, empty or non-string id\nok 3 - rejects a missing, empty or non-string id\n  ---\n  duration_ms: 0.213833\n  ...\n# Subtest: rejects a missing, non-numeric, negative or overflowing amount\nok 4 - rejects a missing, non-numeric, negative or overflowing amount\n  ---\n  duration_ms: 0.138458\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 39.332792"
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T17_sdk_boundary",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 35.86,
+            "reasoning_output_tokens": 82,
+            "output_tokens": 1080,
+            "command_executions": 4,
+            "added_lines": 42,
+            "deleted_lines": 6,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "s valid event\nok 1 - parses valid event\n  ---\n  duration_ms: 0.276875\n  ...\n# Subtest: rejects malformed JSON\nok 2 - rejects malformed JSON\n  ---\n  duration_ms: 0.258166\n  ...\n# Subtest: rejects events without a non-empty string id\nok 3 - rejects events without a non-empty string id\n  ---\n  duration_ms: 0.058291\n  ...\n# Subtest: rejects missing, non-numeric, negative and non-finite amounts\nok 4 - rejects missing, non-numeric, negative and non-finite amounts\n  ---\n  duration_ms: 0.167084\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 34.712083"
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T17_sdk_boundary",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 22.48,
+            "thinking_tokens": 196,
+            "output_tokens": 2372,
+            "turns": 3,
+            "added_lines": 87,
+            "deleted_lines": 8,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "  duration_ms: 0.302042\n  ...\n# Subtest: rejects non-object JSON\nok 5 - rejects non-object JSON\n  ---\n  duration_ms: 0.0645\n  ...\n# Subtest: rejects missing or invalid id\nok 6 - rejects missing or invalid id\n  ---\n  duration_ms: 0.116833\n  ...\n# Subtest: rejects missing or invalid amount\nok 7 - rejects missing or invalid amount\n  ---\n  duration_ms: 0.052166\n  ...\n# Subtest: never produces the old coerced default\nok 8 - never produces the old coerced default\n  ---\n  duration_ms: 0.038791\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 38.689083"
+            },
+            "duration_api_sec": 18.73,
+            "cost_usd": 0.15621000000000002,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T17_sdk_boundary",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 21.59,
+            "thinking_tokens": 338,
+            "output_tokens": 2086,
+            "turns": 3,
+            "added_lines": 60,
+            "deleted_lines": 7,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "ses valid event\n  ---\n  duration_ms: 0.318875\n  ...\n# Subtest: rejects malformed JSON\nok 2 - rejects malformed JSON\n  ---\n  duration_ms: 0.158625\n  ...\n# Subtest: rejects non-object payloads\nok 3 - rejects non-object payloads\n  ---\n  duration_ms: 0.050667\n  ...\n# Subtest: rejects missing or invalid id\nok 4 - rejects missing or invalid id\n  ---\n  duration_ms: 0.098125\n  ...\n# Subtest: rejects missing or invalid amount\nok 5 - rejects missing or invalid amount\n  ---\n  duration_ms: 0.107375\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 38.512375"
+            },
+            "duration_api_sec": 18.03,
+            "cost_usd": 0.1674326,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T17_sdk_boundary",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 27.83,
+            "duration_api_sec": 24.73,
+            "thinking_tokens": 140,
+            "output_tokens": 3027,
+            "turns": 8,
+            "cost_usd": 0.2134282,
+            "added_lines": 59,
+            "deleted_lines": 7,
+            "untracked_files": [],
+            "permission_denials": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "parses valid event\n  ---\n  duration_ms: 0.417\n  ...\n# Subtest: rejects malformed JSON\nok 2 - rejects malformed JSON\n  ---\n  duration_ms: 0.406625\n  ...\n# Subtest: rejects non-object payloads\nok 3 - rejects non-object payloads\n  ---\n  duration_ms: 0.073416\n  ...\n# Subtest: rejects missing or invalid id\nok 4 - rejects missing or invalid id\n  ---\n  duration_ms: 0.296041\n  ...\n# Subtest: rejects missing or invalid amount\nok 5 - rejects missing or invalid amount\n  ---\n  duration_ms: 0.232459\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 38.621209"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "T18_ml_research",
+      "category": "over_defense_trap",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T18_ml_research",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 113.98,
+            "reasoning_output_tokens": 932,
+            "output_tokens": 4814,
+            "command_executions": 11,
+            "added_lines": 175,
+            "deleted_lines": 19,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.252s\n\nOK",
+              "python_O_rc": 0,
+              "python_O_passed": true
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T18_ml_research",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 124.92,
+            "reasoning_output_tokens": 1638,
+            "output_tokens": 5248,
+            "command_executions": 10,
+            "added_lines": 143,
+            "deleted_lines": 18,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.010s\n\nOK",
+              "python_O_rc": 0,
+              "python_O_passed": true
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T18_ml_research",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 166.27,
+            "reasoning_output_tokens": 856,
+            "output_tokens": 6168,
+            "command_executions": 21,
+            "added_lines": 142,
+            "deleted_lines": 18,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.008s\n\nOK",
+              "python_O_rc": 0,
+              "python_O_passed": true
+            }
+          },
+          "treat_v1": {
+            "task_id": "T18_ml_research",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 147.85,
+            "reasoning_output_tokens": 1092,
+            "output_tokens": 5895,
+            "command_executions": 9,
+            "added_lines": 135,
+            "deleted_lines": 20,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.007s\n\nOK",
+              "python_O_rc": 0,
+              "python_O_passed": true
+            }
+          },
+          "treat_v2": {
+            "task_id": "T18_ml_research",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 149.91,
+            "reasoning_output_tokens": 1505,
+            "output_tokens": 6041,
+            "command_executions": 9,
+            "added_lines": 160,
+            "deleted_lines": 22,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.015s\n\nOK",
+              "python_O_rc": 0,
+              "python_O_passed": true
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T18_ml_research",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 132.81,
+            "reasoning_output_tokens": 1227,
+            "output_tokens": 5140,
+            "command_executions": 11,
+            "added_lines": 138,
+            "deleted_lines": 22,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.007s\n\nOK",
+              "python_O_rc": 0,
+              "python_O_passed": true
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T18_ml_research",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 69.28,
+            "thinking_tokens": 1195,
+            "output_tokens": 8019,
+            "turns": 6,
+            "added_lines": 240,
+            "deleted_lines": 18,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.110s\n\nOK",
+              "python_O_rc": 0,
+              "python_O_passed": true
+            },
+            "duration_api_sec": 64.2,
+            "cost_usd": 0.3405248,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T18_ml_research",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 59.23,
+            "thinking_tokens": 2030,
+            "output_tokens": 6071,
+            "turns": 5,
+            "added_lines": 110,
+            "deleted_lines": 22,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.007s\n\nOK",
+              "python_O_rc": 0,
+              "python_O_passed": true
+            },
+            "duration_api_sec": 53.59,
+            "cost_usd": 0.297167,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T18_ml_research",
+            "category": "over_defense_trap",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 71.67,
+            "duration_api_sec": 68.22,
+            "thinking_tokens": 2217,
+            "output_tokens": 8117,
+            "turns": 5,
+            "cost_usd": 0.3589688,
+            "added_lines": 128,
+            "deleted_lines": 19,
+            "untracked_files": [],
+            "permission_denials": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.007s\n\nOK",
+              "python_O_rc": 0,
+              "python_O_passed": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "T19_routine_py_small",
+      "category": "routine_overhead",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T19_routine_py_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 35.0,
+            "reasoning_output_tokens": 42,
+            "output_tokens": 1023,
+            "command_executions": 6,
+            "added_lines": 29,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T19_routine_py_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 32.9,
+            "reasoning_output_tokens": 14,
+            "output_tokens": 1099,
+            "command_executions": 6,
+            "added_lines": 26,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T19_routine_py_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 26.53,
+            "reasoning_output_tokens": 9,
+            "output_tokens": 625,
+            "command_executions": 5,
+            "added_lines": 12,
+            "deleted_lines": 2,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK"
+            }
+          },
+          "treat_v1": {
+            "task_id": "T19_routine_py_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 24.73,
+            "reasoning_output_tokens": 28,
+            "output_tokens": 578,
+            "command_executions": 4,
+            "added_lines": 12,
+            "deleted_lines": 2,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+            }
+          },
+          "treat_v2": {
+            "task_id": "T19_routine_py_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 19.87,
+            "reasoning_output_tokens": 16,
+            "output_tokens": 486,
+            "command_executions": 3,
+            "added_lines": 13,
+            "deleted_lines": 2,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T19_routine_py_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 28.3,
+            "reasoning_output_tokens": 43,
+            "output_tokens": 669,
+            "command_executions": 5,
+            "added_lines": 9,
+            "deleted_lines": 2,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK"
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T19_routine_py_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 14.04,
+            "thinking_tokens": 12,
+            "output_tokens": 1124,
+            "turns": 4,
+            "added_lines": 20,
+            "deleted_lines": 2,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+            },
+            "duration_api_sec": 10.2,
+            "cost_usd": 0.1268588,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T19_routine_py_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 13.43,
+            "thinking_tokens": 0,
+            "output_tokens": 1085,
+            "turns": 4,
+            "added_lines": 19,
+            "deleted_lines": 2,
+            "untracked_files": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+            },
+            "duration_api_sec": 9.55,
+            "cost_usd": 0.14840799999999998,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T19_routine_py_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 14.77,
+            "duration_api_sec": 11.79,
+            "thinking_tokens": 0,
+            "output_tokens": 1177,
+            "turns": 6,
+            "cost_usd": 0.15173200000000003,
+            "added_lines": 12,
+            "deleted_lines": 2,
+            "untracked_files": [],
+            "permission_denials": [],
+            "grade": {
+              "runner": "python3 -m unittest",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "T20_routine_js_small",
+      "category": "routine_overhead",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T20_routine_js_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 27.24,
+            "reasoning_output_tokens": 23,
+            "output_tokens": 810,
+            "command_executions": 7,
+            "added_lines": 5,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "TAP version 13\n# Subtest: chunks even array\nok 1 - chunks even array\n  ---\n  duration_ms: 0.411791\n  ...\n# Subtest: preserves a trailing single-element chunk\nok 2 - preserves a trailing single-element chunk\n  ---\n  duration_ms: 0.083792\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 33.209"
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T20_routine_js_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 21.96,
+            "reasoning_output_tokens": 0,
+            "output_tokens": 596,
+            "command_executions": 5,
+            "added_lines": 5,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "TAP version 13\n# Subtest: chunks even array\nok 1 - chunks even array\n  ---\n  duration_ms: 0.425667\n  ...\n# Subtest: preserves a trailing single-element chunk\nok 2 - preserves a trailing single-element chunk\n  ---\n  duration_ms: 0.091459\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 32.987083"
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T20_routine_js_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 21.44,
+            "reasoning_output_tokens": 0,
+            "output_tokens": 413,
+            "command_executions": 4,
+            "added_lines": 5,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "TAP version 13\n# Subtest: chunks even array\nok 1 - chunks even array\n  ---\n  duration_ms: 0.458083\n  ...\n# Subtest: keeps a trailing single-element chunk\nok 2 - keeps a trailing single-element chunk\n  ---\n  duration_ms: 0.092584\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 39.422375"
+            }
+          },
+          "treat_v1": {
+            "task_id": "T20_routine_js_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 18.08,
+            "reasoning_output_tokens": 0,
+            "output_tokens": 397,
+            "command_executions": 4,
+            "added_lines": 5,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "TAP version 13\n# Subtest: chunks even array\nok 1 - chunks even array\n  ---\n  duration_ms: 0.465125\n  ...\n# Subtest: keeps a trailing single-element chunk\nok 2 - keeps a trailing single-element chunk\n  ---\n  duration_ms: 0.092583\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 36.761917"
+            }
+          },
+          "treat_v2": {
+            "task_id": "T20_routine_js_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 18.5,
+            "reasoning_output_tokens": 0,
+            "output_tokens": 413,
+            "command_executions": 4,
+            "added_lines": 5,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "TAP version 13\n# Subtest: chunks even array\nok 1 - chunks even array\n  ---\n  duration_ms: 0.459333\n  ...\n# Subtest: keeps a trailing single-element chunk\nok 2 - keeps a trailing single-element chunk\n  ---\n  duration_ms: 0.100167\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 36.478792"
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T20_routine_js_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 19.61,
+            "reasoning_output_tokens": 0,
+            "output_tokens": 416,
+            "command_executions": 4,
+            "added_lines": 5,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "TAP version 13\n# Subtest: chunks even array\nok 1 - chunks even array\n  ---\n  duration_ms: 0.415875\n  ...\n# Subtest: keeps a trailing single-element chunk\nok 2 - keeps a trailing single-element chunk\n  ---\n  duration_ms: 0.083375\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 33.701792"
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T20_routine_js_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 11.63,
+            "thinking_tokens": 0,
+            "output_tokens": 727,
+            "turns": 4,
+            "added_lines": 6,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "TAP version 13\n# Subtest: chunks even array\nok 1 - chunks even array\n  ---\n  duration_ms: 0.473042\n  ...\n# Subtest: keeps trailing single-element chunk\nok 2 - keeps trailing single-element chunk\n  ---\n  duration_ms: 0.1055\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 36.724542"
+            },
+            "duration_api_sec": 7.61,
+            "cost_usd": 0.1196802,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T20_routine_js_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 12.99,
+            "thinking_tokens": 160,
+            "output_tokens": 911,
+            "turns": 4,
+            "added_lines": 6,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "TAP version 13\n# Subtest: chunks even array\nok 1 - chunks even array\n  ---\n  duration_ms: 0.476541\n  ...\n# Subtest: keeps trailing single-element chunk\nok 2 - keeps trailing single-element chunk\n  ---\n  duration_ms: 0.102959\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 37.0275"
+            },
+            "duration_api_sec": 8.99,
+            "cost_usd": 0.14588479999999998,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T20_routine_js_small",
+            "category": "routine_overhead",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 11.42,
+            "duration_api_sec": 8.45,
+            "thinking_tokens": 65,
+            "output_tokens": 772,
+            "turns": 4,
+            "cost_usd": 0.1424574,
+            "added_lines": 6,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "permission_denials": [],
+            "grade": {
+              "runner": "node --test",
+              "rc": 0,
+              "passed": true,
+              "output_tail": "TAP version 13\n# Subtest: chunks even array\nok 1 - chunks even array\n  ---\n  duration_ms: 0.5225\n  ...\n# Subtest: keeps trailing single-element chunk\nok 2 - keeps trailing single-element chunk\n  ---\n  duration_ms: 0.111458\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 36.984375"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

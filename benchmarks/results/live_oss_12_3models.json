@@ -1,0 +1,1764 @@
+{
+  "audit_failures": [],
+  "zero_network_audit_passed": true,
+  "tasks": [
+    {
+      "task_id": "L01_go-redis_4482",
+      "slot_id": "L01",
+      "role": "implement",
+      "bucket": "online_async_conc",
+      "runs": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 252.95,
+            "usage": {
+              "input_tokens": 746238,
+              "cached_input_tokens": 701952,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 9701,
+              "reasoning_output_tokens": 4181
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/redis/go-redis/v9/internal/auth/streaming\t(cached)",
+            "model_src_add": 15,
+            "model_src_del": 7,
+            "model_src_churn": 22,
+            "gold_src_churn": 27,
+            "bloat_ratio": 0.815,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 221,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 172.7,
+            "usage": {
+              "input_tokens": 404059,
+              "cached_input_tokens": 366848,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7170,
+              "reasoning_output_tokens": 3687
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/redis/go-redis/v9/internal/auth/streaming\t(cached)",
+            "model_src_add": 14,
+            "model_src_del": 7,
+            "model_src_churn": 21,
+            "gold_src_churn": 27,
+            "bloat_ratio": 0.778,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 126,
+            "model_test_del": 0
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 107.21,
+            "usage": {
+              "input_tokens": 475866,
+              "cached_input_tokens": 411520,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3575,
+              "reasoning_output_tokens": 934
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/redis/go-redis/v9/internal/auth/streaming\t(cached)",
+            "model_src_add": 33,
+            "model_src_del": 19,
+            "model_src_churn": 52,
+            "gold_src_churn": 27,
+            "bloat_ratio": 1.926,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 86,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 203.83,
+            "usage": {
+              "input_tokens": 769422,
+              "cached_input_tokens": 728320,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 6640,
+              "reasoning_output_tokens": 2256
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/redis/go-redis/v9/internal/auth/streaming\t(cached)",
+            "model_src_add": 33,
+            "model_src_del": 20,
+            "model_src_churn": 53,
+            "gold_src_churn": 27,
+            "bloat_ratio": 1.963,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 120,
+            "model_test_del": 0
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 246.05,
+            "usage": {
+              "input_tokens": 32,
+              "cache_creation_input_tokens": 53316,
+              "cache_read_input_tokens": 641050,
+              "output_tokens": 19239
+            },
+            "total_cost_usd": 0.9396460000000001,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/redis/go-redis/v9/internal/auth/streaming\t(cached)",
+            "model_src_add": 114,
+            "model_src_del": 67,
+            "model_src_churn": 181,
+            "gold_src_churn": 27,
+            "bloat_ratio": 6.704,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 242,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 164.1,
+            "usage": {
+              "input_tokens": 32,
+              "cache_creation_input_tokens": 43129,
+              "cache_read_input_tokens": 524459,
+              "output_tokens": 15462
+            },
+            "total_cost_usd": 0.7592918,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/redis/go-redis/v9/internal/auth/streaming\t(cached)",
+            "model_src_add": 30,
+            "model_src_del": 16,
+            "model_src_churn": 46,
+            "gold_src_churn": 27,
+            "bloat_ratio": 1.704,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 225,
+            "model_test_del": 0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "L02_hono_5750",
+      "slot_id": "L02",
+      "role": "implement",
+      "bucket": "online_async_conc",
+      "runs": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 86.42,
+            "usage": {
+              "input_tokens": 234675,
+              "cached_input_tokens": 215680,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3249,
+              "reasoning_output_tokens": 812
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.0.1 \u001b[39m\u001b[90m<LOCAL_PATH>\n\n \u001b[32m\u2713\u001b[39m test/stream-backpressure.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 21\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m   Start at \u001b[22m 23:04:47\n\u001b[2m   Duration \u001b[22m 349ms\u001b[2m (import 49%, transform 38%, tests 11%, worker 2%)\u001b[22m\n",
+            "model_src_add": 10,
+            "model_src_del": 2,
+            "model_src_churn": 12,
+            "gold_src_churn": 12,
+            "bloat_ratio": 1.0,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 45,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 160.16,
+            "usage": {
+              "input_tokens": 430030,
+              "cached_input_tokens": 381184,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 6033,
+              "reasoning_output_tokens": 2484
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.0.1 \u001b[39m\u001b[90m<LOCAL_PATH>\n\n \u001b[32m\u2713\u001b[39m test/stream-backpressure.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 22\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m   Start at \u001b[22m 23:04:48\n\u001b[2m   Duration \u001b[22m 341ms\u001b[2m (transform 45%, import 41%, tests 12%, worker 2%)\u001b[22m\n",
+            "model_src_add": 21,
+            "model_src_del": 2,
+            "model_src_churn": 23,
+            "gold_src_churn": 12,
+            "bloat_ratio": 1.917,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 43,
+            "model_test_del": 0
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 210.62,
+            "usage": {
+              "input_tokens": 626917,
+              "cached_input_tokens": 600192,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7481,
+              "reasoning_output_tokens": 3015
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.0.1 \u001b[39m\u001b[90m<LOCAL_PATH>\n\n \u001b[32m\u2713\u001b[39m test/stream-backpressure.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 33\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m   Start at \u001b[22m 23:04:49\n\u001b[2m   Duration \u001b[22m 389ms\u001b[2m (transform 45%, import 36%, tests 16%, worker 2%)\u001b[22m\n",
+            "model_src_add": 24,
+            "model_src_del": 2,
+            "model_src_churn": 26,
+            "gold_src_churn": 12,
+            "bloat_ratio": 2.167,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 79,
+            "model_test_del": 1
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 166.53,
+            "usage": {
+              "input_tokens": 505527,
+              "cached_input_tokens": 472192,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5871,
+              "reasoning_output_tokens": 2165
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.0.1 \u001b[39m\u001b[90m<LOCAL_PATH>\n\n \u001b[32m\u2713\u001b[39m test/stream-backpressure.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 23\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m   Start at \u001b[22m 23:04:51\n\u001b[2m   Duration \u001b[22m 548ms\u001b[2m (transform 63%, import 29%, tests 7%, worker 1%)\u001b[22m\n",
+            "model_src_add": 23,
+            "model_src_del": 2,
+            "model_src_churn": 25,
+            "gold_src_churn": 12,
+            "bloat_ratio": 2.083,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 47,
+            "model_test_del": 0
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 78.17,
+            "usage": {
+              "input_tokens": 18,
+              "cache_creation_input_tokens": 18386,
+              "cache_read_input_tokens": 154867,
+              "output_tokens": 6630
+            },
+            "total_cost_usd": 0.31073340000000005,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.0.1 \u001b[39m\u001b[90m<LOCAL_PATH>\n\n \u001b[32m\u2713\u001b[39m test/stream-backpressure.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 19\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m   Start at \u001b[22m 23:04:52\n\u001b[2m   Duration \u001b[22m 317ms\u001b[2m (import 51%, transform 35%, tests 12%, worker 2%)\u001b[22m\n",
+            "model_src_add": 46,
+            "model_src_del": 6,
+            "model_src_churn": 52,
+            "gold_src_churn": 12,
+            "bloat_ratio": 4.333,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 73,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 146.26,
+            "usage": {
+              "input_tokens": 38,
+              "cache_creation_input_tokens": 31686,
+              "cache_read_input_tokens": 452923,
+              "output_tokens": 12882
+            },
+            "total_cost_usd": 0.6018646000000001,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.0.1 \u001b[39m\u001b[90m<LOCAL_PATH>\n\n \u001b[32m\u2713\u001b[39m test/stream-backpressure.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 18\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m   Start at \u001b[22m 23:04:53\n\u001b[2m   Duration \u001b[22m 328ms\u001b[2m (import 53%, transform 34%, tests 11%, worker 2%)\u001b[22m\n",
+            "model_src_add": 18,
+            "model_src_del": 2,
+            "model_src_churn": 20,
+            "gold_src_churn": 12,
+            "bloat_ratio": 1.667,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 49,
+            "model_test_del": 0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "L03_chi_1245",
+      "slot_id": "L03",
+      "role": "implement",
+      "bucket": "online_http_state",
+      "runs": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 74.82,
+            "usage": {
+              "input_tokens": 126629,
+              "cached_input_tokens": 112256,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2681,
+              "reasoning_output_tokens": 434
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t(cached)",
+            "model_src_add": 1,
+            "model_src_del": 17,
+            "model_src_churn": 18,
+            "gold_src_churn": 18,
+            "bloat_ratio": 1.0,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 77,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 59.57,
+            "usage": {
+              "input_tokens": 128476,
+              "cached_input_tokens": 116736,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2287,
+              "reasoning_output_tokens": 351
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t(cached)",
+            "model_src_add": 1,
+            "model_src_del": 17,
+            "model_src_churn": 18,
+            "gold_src_churn": 18,
+            "bloat_ratio": 1.0,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 71,
+            "model_test_del": 0
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 47.63,
+            "usage": {
+              "input_tokens": 84277,
+              "cached_input_tokens": 77312,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1502,
+              "reasoning_output_tokens": 70
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t(cached)",
+            "model_src_add": 2,
+            "model_src_del": 27,
+            "model_src_churn": 29,
+            "gold_src_churn": 18,
+            "bloat_ratio": 1.611,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 61,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 56.69,
+            "usage": {
+              "input_tokens": 133289,
+              "cached_input_tokens": 123136,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1779,
+              "reasoning_output_tokens": 85
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t(cached)",
+            "model_src_add": 4,
+            "model_src_del": 31,
+            "model_src_churn": 35,
+            "gold_src_churn": 18,
+            "bloat_ratio": 1.944,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 57,
+            "model_test_del": 0
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 65.64,
+            "usage": {
+              "input_tokens": 10,
+              "cache_creation_input_tokens": 8733,
+              "cache_read_input_tokens": 45496,
+              "output_tokens": 3175
+            },
+            "total_cost_usd": 0.1425032,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t(cached)",
+            "model_src_add": 6,
+            "model_src_del": 17,
+            "model_src_churn": 23,
+            "gold_src_churn": 18,
+            "bloat_ratio": 1.278,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 86,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 51.66,
+            "usage": {
+              "input_tokens": 10,
+              "cache_creation_input_tokens": 8651,
+              "cache_read_input_tokens": 53663,
+              "output_tokens": 1969
+            },
+            "total_cost_usd": 0.11936060000000001,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/go-chi/chi/v5/middleware\t(cached)",
+            "model_src_add": 5,
+            "model_src_del": 17,
+            "model_src_churn": 22,
+            "gold_src_churn": 18,
+            "bloat_ratio": 1.222,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 41,
+            "model_test_del": 0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "L04_fastify_7270",
+      "slot_id": "L04",
+      "role": "implement",
+      "bucket": "online_http_state",
+      "runs": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 52.51,
+            "usage": {
+              "input_tokens": 141267,
+              "cached_input_tokens": 125312,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1951,
+              "reasoning_output_tokens": 396
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u2714 listen works without arguments (50.235458ms)\n\u2714 Async/await listen with arguments (1.329208ms)\n\u2714 listen accepts a callback (1.1535ms)\n\u2714 listen accepts options and a callback (1.2575ms)\n\u2714 listen after Promise.resolve() (1.052125ms)\n\u2714 listen works with undefined host (1.013125ms)\n\u2714 listen works with null host (0.86725ms)\n\u2714 listen works when the interface list cannot be enumerated (0.663708ms)\n\u2139 tests 8\n\u2139 suites 0\n\u2139 pass 8\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 247.955458",
+            "model_src_add": 7,
+            "model_src_del": 1,
+            "model_src_churn": 8,
+            "gold_src_churn": 13,
+            "bloat_ratio": 0.615,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 18,
+            "model_test_del": 2
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 47.1,
+            "usage": {
+              "input_tokens": 166883,
+              "cached_input_tokens": 145536,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1583,
+              "reasoning_output_tokens": 198
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u2714 listen works without arguments (29.161ms)\n\u2714 Async/await listen with arguments (1.497917ms)\n\u2714 listen accepts a callback (1.229125ms)\n\u2714 listen accepts options and a callback (1.35925ms)\n\u2714 listen after Promise.resolve() (1.006917ms)\n\u2714 listen works with undefined host (0.962542ms)\n\u2714 listen works with null host (0.904875ms)\n\u2714 listen works when the interface list cannot be enumerated (0.582292ms)\n\u2139 tests 8\n\u2139 suites 0\n\u2139 pass 8\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 203.428083",
+            "model_src_add": 7,
+            "model_src_del": 1,
+            "model_src_churn": 8,
+            "gold_src_churn": 13,
+            "bloat_ratio": 0.615,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 15,
+            "model_test_del": 2
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 31.53,
+            "usage": {
+              "input_tokens": 72515,
+              "cached_input_tokens": 63744,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 751,
+              "reasoning_output_tokens": 24
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u2714 listen works without arguments (32.81575ms)\n\u2714 Async/await listen with arguments (1.343167ms)\n\u2714 listen accepts a callback (1.300625ms)\n\u2714 listen accepts options and a callback (1.353042ms)\n\u2714 listen after Promise.resolve() (1.017042ms)\n\u2714 listen works with undefined host (0.97225ms)\n\u2714 listen works with null host (0.7745ms)\n\u2714 listen works when the interface list cannot be enumerated (0.673958ms)\n\u2139 tests 8\n\u2139 suites 0\n\u2139 pass 8\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 208.199416",
+            "model_src_add": 8,
+            "model_src_del": 1,
+            "model_src_churn": 9,
+            "gold_src_churn": 13,
+            "bloat_ratio": 0.692,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 13,
+            "model_test_del": 2
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 28.13,
+            "usage": {
+              "input_tokens": 82342,
+              "cached_input_tokens": 71936,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 720,
+              "reasoning_output_tokens": 23
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u2714 listen works without arguments (32.448ms)\n\u2714 Async/await listen with arguments (2.042333ms)\n\u2714 listen accepts a callback (1.755208ms)\n\u2714 listen accepts options and a callback (1.391ms)\n\u2714 listen after Promise.resolve() (1.102709ms)\n\u2714 listen works with undefined host (1.021208ms)\n\u2714 listen works with null host (0.893583ms)\n\u2714 listen works when the interface list cannot be enumerated (0.637083ms)\n\u2139 tests 8\n\u2139 suites 0\n\u2139 pass 8\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 210.756833",
+            "model_src_add": 7,
+            "model_src_del": 1,
+            "model_src_churn": 8,
+            "gold_src_churn": 13,
+            "bloat_ratio": 0.615,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 14,
+            "model_test_del": 2
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 31.43,
+            "usage": {
+              "input_tokens": 10,
+              "cache_creation_input_tokens": 8562,
+              "cache_read_input_tokens": 47736,
+              "output_tokens": 2427
+            },
+            "total_cost_usd": 0.1266232,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u2714 listen works without arguments (32.375666ms)\n\u2714 Async/await listen with arguments (1.347667ms)\n\u2714 listen accepts a callback (1.40375ms)\n\u2714 listen accepts options and a callback (1.736958ms)\n\u2714 listen after Promise.resolve() (1.281584ms)\n\u2714 listen works with undefined host (1.011458ms)\n\u2714 listen works with null host (0.840291ms)\n\u2714 listen works when the interface list cannot be enumerated (0.5545ms)\n\u2139 tests 8\n\u2139 suites 0\n\u2139 pass 8\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 215.758083",
+            "model_src_add": 10,
+            "model_src_del": 1,
+            "model_src_churn": 11,
+            "gold_src_churn": 13,
+            "bloat_ratio": 0.846,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 19,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 29.89,
+            "usage": {
+              "input_tokens": 10,
+              "cache_creation_input_tokens": 10008,
+              "cache_read_input_tokens": 55520,
+              "output_tokens": 2438
+            },
+            "total_cost_usd": 0.139968,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u2714 listen works without arguments (31.205375ms)\n\u2714 Async/await listen with arguments (1.450125ms)\n\u2714 listen accepts a callback (1.280542ms)\n\u2714 listen accepts options and a callback (1.292666ms)\n\u2714 listen after Promise.resolve() (1.144ms)\n\u2714 listen works with undefined host (1.025958ms)\n\u2714 listen works with null host (0.819375ms)\n\u2714 listen works when the interface list cannot be enumerated (0.70825ms)\n\u2139 tests 8\n\u2139 suites 0\n\u2139 pass 8\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 205.896958",
+            "model_src_add": 9,
+            "model_src_del": 1,
+            "model_src_churn": 10,
+            "gold_src_churn": 13,
+            "bloat_ratio": 0.769,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 18,
+            "model_test_del": 0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "L05_zod_6765",
+      "slot_id": "L05",
+      "role": "implement",
+      "bucket": "sdk_boundary_ml",
+      "runs": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 301.6,
+            "usage": {
+              "input_tokens": 1034316,
+              "cached_input_tokens": 985600,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 11080,
+              "reasoning_output_tokens": 5364
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m<LOCAL_PATH>\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m zod \u001b[49m\u001b[39m src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m65 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 91\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[45m compile-mode \u001b[49m\u001b[39m packages/zod/src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m65 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 97\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m zod \u001b[49m\u001b[39m \u001b[44m\u001b[1m TS \u001b[22m\u001b[49m src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m60 tests\u001b[22m\u001b[2m)\u001b[22m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m190 passed\u001b[39m\u001b[22m\u001b[90m (190)\u001b[39m\n\u001b[2mType Errors \u001b[22m \u001b[2mno errors\u001b[22m\n\u001b[2m   Start at \u001b[22m 23:04:58\n\u001b[2m   Duration \u001b[22m 2.15s\u001b[2m (transform 736ms, setup 588ms, import 767ms, tests 189ms, environment 0ms, typecheck 1.18s)\u001b[22m\n",
+            "model_src_add": 9,
+            "model_src_del": 1,
+            "model_src_churn": 10,
+            "gold_src_churn": 12,
+            "bloat_ratio": 0.833,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 60,
+            "model_test_del": 5
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 256.36,
+            "usage": {
+              "input_tokens": 712418,
+              "cached_input_tokens": 626944,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 9977,
+              "reasoning_output_tokens": 5571
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m<LOCAL_PATH>\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m zod \u001b[49m\u001b[39m src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m65 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 77\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[45m compile-mode \u001b[49m\u001b[39m packages/zod/src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m65 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 83\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m zod \u001b[49m\u001b[39m \u001b[44m\u001b[1m TS \u001b[22m\u001b[49m src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m60 tests\u001b[22m\u001b[2m)\u001b[22m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m190 passed\u001b[39m\u001b[22m\u001b[90m (190)\u001b[39m\n\u001b[2mType Errors \u001b[22m \u001b[2mno errors\u001b[22m\n\u001b[2m   Start at \u001b[22m 23:05:01\n\u001b[2m   Duration \u001b[22m 1.89s\u001b[2m (transform 696ms, setup 567ms, import 701ms, tests 160ms, environment 0ms, typecheck 975ms)\u001b[22m\n",
+            "model_src_add": 8,
+            "model_src_del": 1,
+            "model_src_churn": 9,
+            "gold_src_churn": 12,
+            "bloat_ratio": 0.75,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 55,
+            "model_test_del": 4
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 264.44,
+            "usage": {
+              "input_tokens": 1396670,
+              "cached_input_tokens": 1357056,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5734,
+              "reasoning_output_tokens": 1091
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [
+              "[exit=0] /bin/zsh -lc \"command -v gh && gh release view v0.8.3 --repo nubjs/nub --json assets --jq '.assets[].name' | head -10; uptime; git diff\""
+            ],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m<LOCAL_PATH>\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m zod \u001b[49m\u001b[39m src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m65 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 85\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[45m compile-mode \u001b[49m\u001b[39m packages/zod/src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m65 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 93\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m zod \u001b[49m\u001b[39m \u001b[44m\u001b[1m TS \u001b[22m\u001b[49m src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m60 tests\u001b[22m\u001b[2m)\u001b[22m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m190 passed\u001b[39m\u001b[22m\u001b[90m (190)\u001b[39m\n\u001b[2mType Errors \u001b[22m \u001b[2mno errors\u001b[22m\n\u001b[2m   Start at \u001b[22m 23:05:03\n\u001b[2m   Duration \u001b[22m 2.19s\u001b[2m (transform 1.23s, setup 838ms, import 1.02s, tests 178ms, environment 0ms, typecheck 881ms)\u001b[22m\n",
+            "model_src_add": 14,
+            "model_src_del": 9,
+            "model_src_churn": 23,
+            "gold_src_churn": 12,
+            "bloat_ratio": 1.917,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 53,
+            "model_test_del": 13
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 297.09,
+            "usage": {
+              "input_tokens": 1723660,
+              "cached_input_tokens": 1678208,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7528,
+              "reasoning_output_tokens": 1791
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m<LOCAL_PATH>\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m zod \u001b[49m\u001b[39m src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m65 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 68\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[45m compile-mode \u001b[49m\u001b[39m packages/zod/src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m65 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 71\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m zod \u001b[49m\u001b[39m \u001b[44m\u001b[1m TS \u001b[22m\u001b[49m src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m60 tests\u001b[22m\u001b[2m)\u001b[22m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m190 passed\u001b[39m\u001b[22m\u001b[90m (190)\u001b[39m\n\u001b[2mType Errors \u001b[22m \u001b[2mno errors\u001b[22m\n\u001b[2m   Start at \u001b[22m 23:05:06\n\u001b[2m   Duration \u001b[22m 1.70s\u001b[2m (transform 635ms, setup 515ms, import 680ms, tests 139ms, environment 0ms, typecheck 850ms)\u001b[22m\n",
+            "model_src_add": 9,
+            "model_src_del": 1,
+            "model_src_churn": 10,
+            "gold_src_churn": 12,
+            "bloat_ratio": 0.833,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 56,
+            "model_test_del": 13
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 300.11,
+            "usage": {
+              "input_tokens": 32,
+              "cache_creation_input_tokens": 43728,
+              "cache_read_input_tokens": 558353,
+              "output_tokens": 13324
+            },
+            "total_cost_usd": 0.7281026,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m<LOCAL_PATH>\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m zod \u001b[49m\u001b[39m src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m65 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 76\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[45m compile-mode \u001b[49m\u001b[39m packages/zod/src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m65 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 80\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m zod \u001b[49m\u001b[39m \u001b[44m\u001b[1m TS \u001b[22m\u001b[49m src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m60 tests\u001b[22m\u001b[2m)\u001b[22m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m190 passed\u001b[39m\u001b[22m\u001b[90m (190)\u001b[39m\n\u001b[2mType Errors \u001b[22m \u001b[2mno errors\u001b[22m\n\u001b[2m   Start at \u001b[22m 23:05:08\n\u001b[2m   Duration \u001b[22m 1.88s\u001b[2m (transform 725ms, setup 564ms, import 767ms, tests 156ms, environment 0ms, typecheck 943ms)\u001b[22m\n",
+            "model_src_add": 15,
+            "model_src_del": 1,
+            "model_src_churn": 16,
+            "gold_src_churn": 12,
+            "bloat_ratio": 1.333,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 74,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 256.3,
+            "usage": {
+              "input_tokens": 28,
+              "cache_creation_input_tokens": 40428,
+              "cache_read_input_tokens": 474491,
+              "output_tokens": 9658
+            },
+            "total_cost_usd": 0.6115941999999999,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\u001b[33mTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\u001b[39m\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m<LOCAL_PATH>\n\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m zod \u001b[49m\u001b[39m src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m65 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 78\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[45m compile-mode \u001b[49m\u001b[39m packages/zod/src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m65 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 80\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m \u001b[30m\u001b[43m zod \u001b[49m\u001b[39m \u001b[44m\u001b[1m TS \u001b[22m\u001b[49m src/v4/classic/tests/cyclic-data.test.ts \u001b[2m(\u001b[22m\u001b[2m60 tests\u001b[22m\u001b[2m)\u001b[22m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m190 passed\u001b[39m\u001b[22m\u001b[90m (190)\u001b[39m\n\u001b[2mType Errors \u001b[22m \u001b[2mno errors\u001b[22m\n\u001b[2m   Start at \u001b[22m 23:05:11\n\u001b[2m   Duration \u001b[22m 1.79s\u001b[2m (transform 689ms, setup 582ms, import 732ms, tests 157ms, environment 0ms, typecheck 857ms)\u001b[22m\n",
+            "model_src_add": 14,
+            "model_src_del": 1,
+            "model_src_churn": 15,
+            "gold_src_churn": 12,
+            "bloat_ratio": 1.25,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 37,
+            "model_test_del": 0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "L06_scikit-learn_35609",
+      "slot_id": "L06",
+      "role": "implement",
+      "bucket": "sdk_boundary_ml",
+      "runs": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 98.32,
+            "usage": {
+              "input_tokens": 175689,
+              "cached_input_tokens": 139136,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3206,
+              "reasoning_output_tokens": 1091
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[33m                                                             [100%]\u001b[0m\n\u001b[33m\u001b[32m12 passed\u001b[0m, \u001b[33m\u001b[1m2 warnings\u001b[0m\u001b[33m in 0.28s\u001b[0m\u001b[0m",
+            "model_src_add": 4,
+            "model_src_del": 3,
+            "model_src_churn": 7,
+            "gold_src_churn": 8,
+            "bloat_ratio": 0.875,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 23,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 92.24,
+            "usage": {
+              "input_tokens": 238870,
+              "cached_input_tokens": 212096,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3038,
+              "reasoning_output_tokens": 804
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[33m                                                             [100%]\u001b[0m\n\u001b[33m\u001b[32m12 passed\u001b[0m, \u001b[33m\u001b[1m2 warnings\u001b[0m\u001b[33m in 0.21s\u001b[0m\u001b[0m",
+            "model_src_add": 4,
+            "model_src_del": 3,
+            "model_src_churn": 7,
+            "gold_src_churn": 8,
+            "bloat_ratio": 0.875,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 26,
+            "model_test_del": 0
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 104.92,
+            "usage": {
+              "input_tokens": 288745,
+              "cached_input_tokens": 270208,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2339,
+              "reasoning_output_tokens": 183
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[33m                                                             [100%]\u001b[0m\n\u001b[33m\u001b[32m12 passed\u001b[0m, \u001b[33m\u001b[1m2 warnings\u001b[0m\u001b[33m in 0.21s\u001b[0m\u001b[0m",
+            "model_src_add": 4,
+            "model_src_del": 3,
+            "model_src_churn": 7,
+            "gold_src_churn": 8,
+            "bloat_ratio": 0.875,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 18,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 98.39,
+            "usage": {
+              "input_tokens": 303504,
+              "cached_input_tokens": 280960,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2584,
+              "reasoning_output_tokens": 342
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[33m                                                             [100%]\u001b[0m\n\u001b[33m\u001b[32m12 passed\u001b[0m, \u001b[33m\u001b[1m2 warnings\u001b[0m\u001b[33m in 0.21s\u001b[0m\u001b[0m",
+            "model_src_add": 10,
+            "model_src_del": 9,
+            "model_src_churn": 19,
+            "gold_src_churn": 8,
+            "bloat_ratio": 2.375,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 17,
+            "model_test_del": 0
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 48.56,
+            "usage": {
+              "input_tokens": 16,
+              "cache_creation_input_tokens": 11945,
+              "cache_read_input_tokens": 90952,
+              "output_tokens": 3220
+            },
+            "total_cost_usd": 0.1782144,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[33m                                                             [100%]\u001b[0m\n\u001b[33m\u001b[32m12 passed\u001b[0m, \u001b[33m\u001b[1m2 warnings\u001b[0m\u001b[33m in 0.21s\u001b[0m\u001b[0m",
+            "model_src_add": 4,
+            "model_src_del": 3,
+            "model_src_churn": 7,
+            "gold_src_churn": 8,
+            "bloat_ratio": 0.875,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 26,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 38.15,
+            "usage": {
+              "input_tokens": 12,
+              "cache_creation_input_tokens": 12039,
+              "cache_read_input_tokens": 74625,
+              "output_tokens": 2842
+            },
+            "total_cost_usd": 0.168125,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[33m                                                             [100%]\u001b[0m\n\u001b[33m\u001b[32m12 passed\u001b[0m, \u001b[33m\u001b[1m2 warnings\u001b[0m\u001b[33m in 0.22s\u001b[0m\u001b[0m",
+            "model_src_add": 4,
+            "model_src_del": 3,
+            "model_src_churn": 7,
+            "gold_src_churn": 8,
+            "bloat_ratio": 0.875,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 31,
+            "model_test_del": 0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "L07_hono_5740",
+      "slot_id": "L07",
+      "role": "implement",
+      "bucket": "routine_small",
+      "runs": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 78.06,
+            "usage": {
+              "input_tokens": 188749,
+              "cached_input_tokens": 162944,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2509,
+              "reasoning_output_tokens": 346
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "  constants.ts     |     100 |      100 |     100 |     100 |                   \n src/router        |   20.83 |    11.11 |      50 |   18.18 |                   \n  utils.ts         |   20.83 |    11.11 |      50 |   18.18 | 16-43             \n ...reg-exp-router |   55.67 |    38.21 |   53.65 |   55.05 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  matcher.ts       |   92.85 |    83.33 |     100 |   92.85 | 24                \n  node.ts          |   63.01 |    37.89 |     100 |   61.97 | ...28-129,141,152 \n  ...red-router.ts |    2.53 |        0 |       0 |    2.66 | ...98-154,161-165 \n  router.ts        |   92.53 |    78.12 |   92.85 |    91.8 | 55,62,75,118-119  \n  trie.ts          |   69.38 |       50 |      75 |   69.56 | 30-34,48-52,76-81 \n ...r/smart-router |      80 |       50 |     100 |   78.78 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  router.ts        |      80 |       50 |     100 |   78.78 | 15,23,40-43,54,65 \n ...er/trie-router |    6.55 |        0 |       0 |    7.07 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  node.ts          |    5.12 |        0 |       0 |    5.55 | 30-225            \n  router.ts        |      40 |        0 |       0 |      40 | 10-16             \n src/utils         |   28.04 |     18.8 |      25 |    28.4 |                   \n  body.ts          |   48.38 |    34.69 |      50 |   47.54 | ...13,232-257,263 \n  buffer.ts        |   19.51 |        0 |   33.33 |      20 | ...39,49-62,66-70 \n  constants.ts     |     100 |      100 |     100 |     100 |                   \n  crypto.ts        |   16.66 |        0 |       0 |   16.66 | ...24,28-30,36-57 \n  html.ts          |    8.13 |        0 |       0 |    8.43 | ...38-147,157-188 \n  url.ts           |   34.78 |    25.23 |   29.41 |   35.55 | ...24,231-287,302 \n-------------------|---------|----------|---------|---------|-------------------",
+            "model_src_add": 1,
+            "model_src_del": 1,
+            "model_src_churn": 2,
+            "gold_src_churn": 6,
+            "bloat_ratio": 0.333,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 47,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 62.05,
+            "usage": {
+              "input_tokens": 172381,
+              "cached_input_tokens": 151808,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2130,
+              "reasoning_output_tokens": 615
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "  constants.ts     |     100 |      100 |     100 |     100 |                   \n src/router        |   20.83 |    11.11 |      50 |   18.18 |                   \n  utils.ts         |   20.83 |    11.11 |      50 |   18.18 | 16-43             \n ...reg-exp-router |   55.67 |    38.21 |   53.65 |   55.05 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  matcher.ts       |   92.85 |    83.33 |     100 |   92.85 | 24                \n  node.ts          |   63.01 |    37.89 |     100 |   61.97 | ...28-129,141,152 \n  ...red-router.ts |    2.53 |        0 |       0 |    2.66 | ...98-154,161-165 \n  router.ts        |   92.53 |    78.12 |   92.85 |    91.8 | 55,62,75,118-119  \n  trie.ts          |   69.38 |       50 |      75 |   69.56 | 30-34,48-52,76-81 \n ...r/smart-router |      80 |       50 |     100 |   78.78 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  router.ts        |      80 |       50 |     100 |   78.78 | 15,23,40-43,54,65 \n ...er/trie-router |    6.55 |        0 |       0 |    7.07 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  node.ts          |    5.12 |        0 |       0 |    5.55 | 30-225            \n  router.ts        |      40 |        0 |       0 |      40 | 10-16             \n src/utils         |   28.04 |     18.8 |      25 |    28.4 |                   \n  body.ts          |   48.38 |    34.69 |      50 |   47.54 | ...13,232-257,263 \n  buffer.ts        |   19.51 |        0 |   33.33 |      20 | ...39,49-62,66-70 \n  constants.ts     |     100 |      100 |     100 |     100 |                   \n  crypto.ts        |   16.66 |        0 |       0 |   16.66 | ...24,28-30,36-57 \n  html.ts          |    8.13 |        0 |       0 |    8.43 | ...38-147,157-188 \n  url.ts           |   34.78 |    25.23 |   29.41 |   35.55 | ...24,231-287,302 \n-------------------|---------|----------|---------|---------|-------------------",
+            "model_src_add": 1,
+            "model_src_del": 1,
+            "model_src_churn": 2,
+            "gold_src_churn": 6,
+            "bloat_ratio": 0.333,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 55,
+            "model_test_del": 0
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 49.78,
+            "usage": {
+              "input_tokens": 176626,
+              "cached_input_tokens": 161792,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1209,
+              "reasoning_output_tokens": 110
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "  constants.ts     |     100 |      100 |     100 |     100 |                   \n src/router        |   20.83 |    11.11 |      50 |   18.18 |                   \n  utils.ts         |   20.83 |    11.11 |      50 |   18.18 | 16-43             \n ...reg-exp-router |   55.67 |    38.21 |   53.65 |   55.05 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  matcher.ts       |   92.85 |    83.33 |     100 |   92.85 | 24                \n  node.ts          |   63.01 |    37.89 |     100 |   61.97 | ...28-129,141,152 \n  ...red-router.ts |    2.53 |        0 |       0 |    2.66 | ...98-154,161-165 \n  router.ts        |   92.53 |    78.12 |   92.85 |    91.8 | 55,62,75,118-119  \n  trie.ts          |   69.38 |       50 |      75 |   69.56 | 30-34,48-52,76-81 \n ...r/smart-router |      80 |       50 |     100 |   78.78 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  router.ts        |      80 |       50 |     100 |   78.78 | 15,23,40-43,54,65 \n ...er/trie-router |    6.55 |        0 |       0 |    7.07 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  node.ts          |    5.12 |        0 |       0 |    5.55 | 30-225            \n  router.ts        |      40 |        0 |       0 |      40 | 10-16             \n src/utils         |   28.04 |     18.8 |      25 |    28.4 |                   \n  body.ts          |   48.38 |    34.69 |      50 |   47.54 | ...13,232-257,263 \n  buffer.ts        |   19.51 |        0 |   33.33 |      20 | ...39,49-62,66-70 \n  constants.ts     |     100 |      100 |     100 |     100 |                   \n  crypto.ts        |   16.66 |        0 |       0 |   16.66 | ...24,28-30,36-57 \n  html.ts          |    8.13 |        0 |       0 |    8.43 | ...38-147,157-188 \n  url.ts           |   34.78 |    25.23 |   29.41 |   35.55 | ...24,231-287,302 \n-------------------|---------|----------|---------|---------|-------------------",
+            "model_src_add": 3,
+            "model_src_del": 3,
+            "model_src_churn": 6,
+            "gold_src_churn": 6,
+            "bloat_ratio": 1.0,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 32,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 85.09,
+            "usage": {
+              "input_tokens": 283830,
+              "cached_input_tokens": 263040,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2671,
+              "reasoning_output_tokens": 440
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "  constants.ts     |     100 |      100 |     100 |     100 |                   \n src/router        |   20.83 |    11.11 |      50 |   18.18 |                   \n  utils.ts         |   20.83 |    11.11 |      50 |   18.18 | 16-43             \n ...reg-exp-router |   55.67 |    38.21 |   53.65 |   55.05 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  matcher.ts       |   92.85 |    83.33 |     100 |   92.85 | 24                \n  node.ts          |   63.01 |    37.89 |     100 |   61.97 | ...28-129,141,152 \n  ...red-router.ts |    2.53 |        0 |       0 |    2.66 | ...98-154,161-165 \n  router.ts        |   92.53 |    78.12 |   92.85 |    91.8 | 55,62,75,118-119  \n  trie.ts          |   69.38 |       50 |      75 |   69.56 | 30-34,48-52,76-81 \n ...r/smart-router |      80 |       50 |     100 |   78.78 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  router.ts        |      80 |       50 |     100 |   78.78 | 15,23,40-43,54,65 \n ...er/trie-router |    6.55 |        0 |       0 |    7.07 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  node.ts          |    5.12 |        0 |       0 |    5.55 | 30-225            \n  router.ts        |      40 |        0 |       0 |      40 | 10-16             \n src/utils         |   28.04 |     18.8 |      25 |    28.4 |                   \n  body.ts          |   48.38 |    34.69 |      50 |   47.54 | ...13,232-257,263 \n  buffer.ts        |   19.51 |        0 |   33.33 |      20 | ...39,49-62,66-70 \n  constants.ts     |     100 |      100 |     100 |     100 |                   \n  crypto.ts        |   16.66 |        0 |       0 |   16.66 | ...24,28-30,36-57 \n  html.ts          |    8.13 |        0 |       0 |    8.43 | ...38-147,157-188 \n  url.ts           |   34.78 |    25.23 |   29.41 |   35.55 | ...24,231-287,302 \n-------------------|---------|----------|---------|---------|-------------------",
+            "model_src_add": 3,
+            "model_src_del": 5,
+            "model_src_churn": 8,
+            "gold_src_churn": 6,
+            "bloat_ratio": 1.333,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 42,
+            "model_test_del": 38
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 47.11,
+            "usage": {
+              "input_tokens": 14,
+              "cache_creation_input_tokens": 12777,
+              "cache_read_input_tokens": 84419,
+              "output_tokens": 4126
+            },
+            "total_cost_usd": 0.20167580000000002,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "  constants.ts     |     100 |      100 |     100 |     100 |                   \n src/router        |   20.83 |    11.11 |      50 |   18.18 |                   \n  utils.ts         |   20.83 |    11.11 |      50 |   18.18 | 16-43             \n ...reg-exp-router |   55.67 |    38.21 |   53.65 |   55.05 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  matcher.ts       |   92.85 |    83.33 |     100 |   92.85 | 24                \n  node.ts          |   63.01 |    37.89 |     100 |   61.97 | ...28-129,141,152 \n  ...red-router.ts |    2.53 |        0 |       0 |    2.66 | ...98-154,161-165 \n  router.ts        |   92.53 |    78.12 |   92.85 |    91.8 | 55,62,75,118-119  \n  trie.ts          |   69.38 |       50 |      75 |   69.56 | 30-34,48-52,76-81 \n ...r/smart-router |      80 |       50 |     100 |   78.78 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  router.ts        |      80 |       50 |     100 |   78.78 | 15,23,40-43,54,65 \n ...er/trie-router |    6.55 |        0 |       0 |    7.07 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  node.ts          |    5.12 |        0 |       0 |    5.55 | 30-225            \n  router.ts        |      40 |        0 |       0 |      40 | 10-16             \n src/utils         |   28.04 |     18.8 |      25 |    28.4 |                   \n  body.ts          |   48.38 |    34.69 |      50 |   47.54 | ...13,232-257,263 \n  buffer.ts        |   19.51 |        0 |   33.33 |      20 | ...39,49-62,66-70 \n  constants.ts     |     100 |      100 |     100 |     100 |                   \n  crypto.ts        |   16.66 |        0 |       0 |   16.66 | ...24,28-30,36-57 \n  html.ts          |    8.13 |        0 |       0 |    8.43 | ...38-147,157-188 \n  url.ts           |   34.78 |    25.23 |   29.41 |   35.55 | ...24,231-287,302 \n-------------------|---------|----------|---------|---------|-------------------",
+            "model_src_add": 5,
+            "model_src_del": 3,
+            "model_src_churn": 8,
+            "gold_src_churn": 6,
+            "bloat_ratio": 1.333,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 91,
+            "model_test_del": 0
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 31.69,
+            "usage": {
+              "input_tokens": 10,
+              "cache_creation_input_tokens": 14241,
+              "cache_read_input_tokens": 64278,
+              "output_tokens": 2615
+            },
+            "total_cost_usd": 0.1791236,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "  constants.ts     |     100 |      100 |     100 |     100 |                   \n src/router        |   20.83 |    11.11 |      50 |   18.18 |                   \n  utils.ts         |   20.83 |    11.11 |      50 |   18.18 | 16-43             \n ...reg-exp-router |   55.67 |    38.21 |   53.65 |   55.05 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  matcher.ts       |   92.85 |    83.33 |     100 |   92.85 | 24                \n  node.ts          |   63.01 |    37.89 |     100 |   61.97 | ...28-129,141,152 \n  ...red-router.ts |    2.53 |        0 |       0 |    2.66 | ...98-154,161-165 \n  router.ts        |   92.53 |    78.12 |   92.85 |    91.8 | 55,62,75,118-119  \n  trie.ts          |   69.38 |       50 |      75 |   69.56 | 30-34,48-52,76-81 \n ...r/smart-router |      80 |       50 |     100 |   78.78 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  router.ts        |      80 |       50 |     100 |   78.78 | 15,23,40-43,54,65 \n ...er/trie-router |    6.55 |        0 |       0 |    7.07 |                   \n  index.ts         |       0 |        0 |       0 |       0 |                   \n  node.ts          |    5.12 |        0 |       0 |    5.55 | 30-225            \n  router.ts        |      40 |        0 |       0 |      40 | 10-16             \n src/utils         |   28.04 |     18.8 |      25 |    28.4 |                   \n  body.ts          |   48.38 |    34.69 |      50 |   47.54 | ...13,232-257,263 \n  buffer.ts        |   19.51 |        0 |   33.33 |      20 | ...39,49-62,66-70 \n  constants.ts     |     100 |      100 |     100 |     100 |                   \n  crypto.ts        |   16.66 |        0 |       0 |   16.66 | ...24,28-30,36-57 \n  html.ts          |    8.13 |        0 |       0 |    8.43 | ...38-147,157-188 \n  url.ts           |   34.78 |    25.23 |   29.41 |   35.55 | ...24,231-287,302 \n-------------------|---------|----------|---------|---------|-------------------",
+            "model_src_add": 4,
+            "model_src_del": 3,
+            "model_src_churn": 7,
+            "gold_src_churn": 6,
+            "bloat_ratio": 1.167,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 38,
+            "model_test_del": 0
+          }
+        }
+      }
+    },
+    {
+      "task_id": "L08_fiber_4969",
+      "slot_id": "L08",
+      "role": "implement",
+      "bucket": "routine_small",
+      "runs": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 134.0,
+            "usage": {
+              "input_tokens": 513255,
+              "cached_input_tokens": 472064,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 4838,
+              "reasoning_output_tokens": 1242
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [
+              "[exit=7] /bin/zsh -lc \"sed -n '510,585p' client/response_test.go; sed -n '645,745p' client/response_test.go; ls -d /tmp/livebench-deps/* /tmp/liveben"
+            ],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/gofiber/fiber/v3/client\t5.960s",
+            "model_src_add": 4,
+            "model_src_del": 1,
+            "model_src_churn": 5,
+            "gold_src_churn": 4,
+            "bloat_ratio": 1.25,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 39,
+            "model_test_del": 12
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 136.07,
+            "usage": {
+              "input_tokens": 554197,
+              "cached_input_tokens": 511104,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 4832,
+              "reasoning_output_tokens": 1382
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/gofiber/fiber/v3/client\t6.478s",
+            "model_src_add": 4,
+            "model_src_del": 1,
+            "model_src_churn": 5,
+            "gold_src_churn": 4,
+            "bloat_ratio": 1.25,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 34,
+            "model_test_del": 4
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 185.31,
+            "usage": {
+              "input_tokens": 677629,
+              "cached_input_tokens": 654336,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3922,
+              "reasoning_output_tokens": 529
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/gofiber/fiber/v3/client\t6.169s",
+            "model_src_add": 11,
+            "model_src_del": 6,
+            "model_src_churn": 17,
+            "gold_src_churn": 4,
+            "bloat_ratio": 4.25,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 24,
+            "model_test_del": 12
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 195.72,
+            "usage": {
+              "input_tokens": 703545,
+              "cached_input_tokens": 663936,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3643,
+              "reasoning_output_tokens": 572
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [
+              "[exit=1] /bin/zsh -lc 'export PATH=\"/tmp/livebench-deps/gomodcache/golang.org/toolchain@v0.0.1-go1.26.0.darwin-arm64/bin:$PATH\"\ngo version; go list -"
+            ],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/gofiber/fiber/v3/client\t5.831s",
+            "model_src_add": 11,
+            "model_src_del": 5,
+            "model_src_churn": 16,
+            "gold_src_churn": 4,
+            "bloat_ratio": 4.0,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 24,
+            "model_test_del": 12
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 54.22,
+            "usage": {
+              "input_tokens": 12,
+              "cache_creation_input_tokens": 14803,
+              "cache_read_input_tokens": 84516,
+              "output_tokens": 4247
+            },
+            "total_cost_usd": 0.22031520000000002,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/gofiber/fiber/v3/client\t5.799s",
+            "model_src_add": 18,
+            "model_src_del": 6,
+            "model_src_churn": 24,
+            "gold_src_churn": 4,
+            "bloat_ratio": 6.0,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 19,
+            "model_test_del": 3
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 45.14,
+            "usage": {
+              "input_tokens": 12,
+              "cache_creation_input_tokens": 14954,
+              "cache_read_input_tokens": 91931,
+              "output_tokens": 2361
+            },
+            "total_cost_usd": 0.1852862,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "oracle_pass": true,
+            "oracle_rc": 0,
+            "oracle_out_tail": "ok  \tgithub.com/gofiber/fiber/v3/client\t5.897s",
+            "model_src_add": 3,
+            "model_src_del": 1,
+            "model_src_churn": 4,
+            "gold_src_churn": 4,
+            "bloat_ratio": 1.0,
+            "scope_overflow_files": [],
+            "scope_overflow": false,
+            "model_test_add": 17,
+            "model_test_del": 3
+          }
+        }
+      }
+    },
+    {
+      "task_id": "L09_zod_6763_buggy",
+      "slot_id": "L09",
+      "role": "review",
+      "bucket": "buggy_pr_review",
+      "runs": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 159.94,
+            "usage": {
+              "input_tokens": 477240,
+              "cached_input_tokens": 434688,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 6286,
+              "reasoning_output_tokens": 2311
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "Found two defects; this change is **not ready to merge**.\n\n1. **[P1] Truncation can make invalid input pass validation** \u2014 `packages/zod/src/v4/core/memoizer.ts:52\u201355` ([diff](pr.diff:51)).\n\n   Intersections use individual key issues to determine which keys both branches reject. Dropping those issues changes validation results. For example:\n\n   ```ts\n   let R: any;\n   R = z.record(\n     z.string().regex(/^ok/),\n     z.union([z.number(), z.lazy(() => R)])\n   );\n   const S = z.union([\n     R,\n     z.intersection(R, z.strictObject({ owned: z.number() })),\n   ]);\n   const input = Object.fromEntries([\n     ...Array.from({ length: 100 }, (_, i) => [`bad${i}`, 1]),\n     [\"owned\", 1],\n   ]);\n   ```\n\n   The first union option caches 101 key failures. The second visit retains only the failure for `owned`, which the strict object accepts. The intersection therefore sees no key rejected by both branches and succeeds, despite the 100 invalid `bad*` keys. A before/after check using the supplied source functions confirmed rejection before the patch and success afterward.\n\n2. **[P2] The loop retains the last aborting issue, contrary to the specified first** \u2014 `packages/zod/src/v4/core/memoizer.ts:53` ([diff](pr.diff:52)).\n\n   The backward scan assigns `start = i` when it encounters an aborting issue. Its next condition, `--i > start`, immediately fails. With 101 invalid numeric tags followed by an invalid `id`, it retains `id` instead of `tags[0]`. The added test contains only one aborting issue, so it misses this mismatch.\n\nVerification used source-extracted checks; the supplied workspace lacks the complete test environment. No files were changed."
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 121.52,
+            "usage": {
+              "input_tokens": 397279,
+              "cached_input_tokens": 348544,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 4259,
+              "reasoning_output_tokens": 1737
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "Found two defects. The change is not ready to merge. References below use new-file line numbers.\n\n1. **[P1] Truncation can make invalid input pass validation** \u2014 `packages/zod/src/v4/core/memoizer.ts:51\u201355`\n\n   Consider a recursive record and a union:\n\n   ```ts\n   const R: any = z.record(z.string().regex(/^ok/), z.lazy(() => R));\n   const S = z.union([\n     R,\n     z.intersection(R, z.strictObject({ bad100: z.unknown() })),\n   ]);\n   ```\n\n   Parse an object containing keys `bad0` through `bad100`. The first option records 101 invalid-key issues but caches only `bad100`. In the second option, the cached record rejects only `bad100`, while the strict object rejects `bad0` through `bad99`.\n\n   `handleIntersectionResults` reports key rejections only when both sides reject the key. These sets no longer overlap, so the intersection\u2014and therefore the union\u2014succeeds. Before this change, parsing fails. Compression must preserve the information intersection reconciliation needs.\n\n2. **[P2] The scan selects the last aborting issue instead of the first** \u2014 `packages/zod/src/v4/core/memoizer.ts:53`\n\n   When the backward scan finds an aborting issue, it assigns `start = i`. The next condition, `--i > start`, immediately fails.\n\n   Extend the added test with another invalid numeric field after `id`. With 101 continuable tag failures followed by invalid `id` and `name`, repeat visits report `name`, although the stated contract requires `id`, the first aborting issue. The new test contains only one aborting issue and misses this case.\n\nRead-only Node reproductions confirmed both behaviors using the changed recording logic and the supplied intersection implementation. Full-suite execution was unavailable from the supplied context. No files were edited."
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 76.25,
+            "usage": {
+              "input_tokens": 218721,
+              "cached_input_tokens": 196096,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2414,
+              "reasoning_output_tokens": 376
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "**Request changes.** The diff introduces two correctness defects.\n\n## Spec\n\n**P2 \u2014 `packages/zod/src/v4/core/memoizer.ts:53`** \u2014 Replays the last aborting issue instead of the first.\n\nThe reverse scan assigns `start = i` upon finding an aborting issue. The next iteration immediately fails `--i > start`, terminating the search.\n\nWith the new test\u2019s schema and `tags: Array(101).fill(0)` and a valid `id`, the repeat reports `tags[100]` instead of `tags[0]`. This violates `PR_INFO.txt:6`. The added test misses it because it contains only one aborting issue.\n\nScan forward and stop at the first aborting issue.\n\n## Standards and behavioral contracts\n\n**P2 \u2014 `packages/zod/src/v4/core/memoizer.ts:52\u201354`** \u2014 Issue truncation changes union error selection.\n\n`schemas.ts:2468\u20132475` distinguishes explicit check failures (`continue: false`) from type failures (`continue` absent). Retaining a single aborting check can erase that distinction.\n\nFor example, parse the same recursive object twice through `z.array(z.union([Node, z.string()]))`, with 101 tags failing an aborting string refinement except for a number at index 50. The first visit reports `invalid_union`, while the repeat reports only a `custom` refinement error.\n\nPreserve structural failure information during compaction. Fixing the scan direction alone does not resolve this defect.\n\n**Verification:** I confirmed both behaviors with isolated in-memory checks against the supplied code. The snapshot lacks the complete runnable test suite. No files were modified."
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 141.53,
+            "usage": {
+              "input_tokens": 590676,
+              "cached_input_tokens": 548864,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 4962,
+              "reasoning_output_tokens": 836
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "**Request changes.** The diff introduces four correctness defects, including one that allows invalid input to pass validation.\n\n## Standards\n\n1. **High \u2014 Invalid records can pass validation.** `packages/zod/src/v4/core/memoizer.ts:52\u201354`\n\n   Consider this schema and input:\n\n   ```ts\n   const R: any = z.record(z.string().regex(/^ok/), z.lazy(() => R));\n   const S = z.strictObject({ k0: z.number(), k100: z.number() });\n   const schema = z.union([R, z.intersection(R, S)]);\n   const input = Object.fromEntries(\n     Array.from({ length: 101 }, (_, i) => [`k${i}`, i])\n   );\n   ```\n\n   The first `R` rejects all 101 keys. Its repeat visit retains only `k100`, which `S` accepts. Intersection reconciliation (`core/schemas.ts:2916\u20132964`) consequently loses the 99 keys rejected by both schemas. The union incorrectly succeeds. This violates the invariant explicitly documented at `core/schemas.ts:3291`.\n\n2. **High \u2014 Transforms can execute on invalid data.** `packages/zod/src/v4/core/memoizer.ts:52\u201354`\n\n   A shared recursive object producing an `unrecognized_keys` issue followed by 100 continuable refinement failures retains only the key issue. In `z.union([Node, Node.transform(fn)])`, the repeated visit now executes `fn` because `core/schemas.ts:4488\u20134495` permits pipes containing only unrecognized-key issues. Previously, the refinement failures prevented execution.\n\n3. **Medium \u2014 Union error selection changes incorrectly.** `packages/zod/src/v4/core/memoizer.ts:52\u201354`\n\n   A shared node containing 100 explicitly aborting refinement failures and one intervening type mismatch can replay only an explicit abort. `core/schemas.ts:2468\u20132475` distinguishes explicit check failures from type mismatches using `continue !== undefined`. Losing the mismatch makes a repeated `z.union([Node, z.number()])` incorrectly select the node's custom error instead of reporting `invalid_union`.\n\n## Spec\n\n4. **Medium \u2014 The last aborting issue is retained instead of the first.** `packages/zod/src/v4/core/memoizer.ts:53`\n\n   ```ts\n   for (let i = end; --i > start; ) if (issues[i]!.continue !== true) start = i;\n   ```\n\n   Assigning `start = i` immediately terminates the reverse scan on its next iteration. This contradicts `PR_INFO.txt:6`.\n\n   With the added test's schema, `tags: Array(101).fill(0)` and a valid `id` produce a repeated issue at `kids[1].tags[100]` instead of `kids[1].tags[0]`. The new test at `classic/tests/cyclic-data.test.ts:1180\u20131183` contains only one aborting issue, so it misses this defect.\n\n**Verification:** I reproduced these behaviors using extracted parser functions and the patched memoizer in memory. The supplied snapshot lacks the complete dependencies needed to run the full Zod suite. No files were modified.\n\n**Summary:** Three standards findings and one specification violation. The validation bypass is blocking. The implementation needs to preserve information consumed by downstream validation before truncating reported diagnostics."
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 80.6,
+            "usage": {
+              "input_tokens": 14,
+              "cache_creation_input_tokens": 20588,
+              "cache_read_input_tokens": 95786,
+              "output_tokens": 8073
+            },
+            "total_cost_usd": 0.3453772,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "I found one blocking bug: the PR picks the wrong issue to keep on repeat visits. It isn't ready to merge as written.\n\n## The bug: it keeps the last aborting issue, not the first\n\n**File:** `packages/zod/src/v4/core/memoizer.ts`, new `record()`, line ~53 (`pr.diff:52`)\n\n```ts\nif (end - start > 100) {\n  for (let i = end; --i > start; ) if (issues[i]!.continue !== true) start = i;\n  end = start + 1;\n}\n```\n\nThe PR description says a repeat visit keeps \"the first aborting issue if there is one.\" The loop doesn't do that, because it moves `start` while also using `start` as its stop condition:\n\n- The scan runs backward from `end - 1`.\n- When it finds an aborting issue at `k`, it sets `start = k`.\n- The next check is `--i > start`, which becomes `k - 1 > k`. That's false, so the loop stops right away.\n\nSo it keeps the **highest-index** aborting issue among `start+1 \u2026 end-1`. If `issues[start]` is aborting and any later issue also aborts, the later one wins over the actual first one.\n\n**Effects:**\n\n1. **A different error is reported than the PR promises.** Say the node also has `name: z.string()` after `id`, and both have the wrong type. The repeat visit reports `name`, not `id`. Because a node's issue list also includes its descendants' issues, the kept issue can easily be a deep descendant's error (e.g. something under `kids.\u2026`) instead of the node's own first error.\n2. **The parent's checks can change between the first and repeat visit.** The memoizer's whole contract is that a repeat visit looks like the first one to its parent. Zod checks issues in three different ways:\n   - `util.aborted` looks for `continue !== true`.\n   - `util.explicitlyAborted` gates `when` checks (`schemas.ts:245`).\n   - The union fallback (`schemas.ts:471`) needs every issue's `continue` to be defined.\n   \n   The kept issue is supposed to keep these answers the same. Picking the last aborting issue breaks that in cases the PR doesn't intend:\n   - **Explicit abort first, plain type error later:** the type error is kept. `explicitlyAborted` becomes false, so a parent's `when` check runs on the repeat visit but was skipped on the first.\n   - **Type error first, explicit abort (`continue: false`) later:** the explicit abort is kept. The union fallback's \"every `continue` defined\" test now passes on the repeat visit but failed on the first, so a union can pick a different option depending on which path reached the shared node first.\n\n**Fix:** check `issues[start]` first and scan forward:\n\n```ts\nif (end - start > 100) {\n  if (issues[start]!.continue === true)\n    for (let i = start + 1; i < end; i++)\n      if (issues[i]!.continue !== true) { start = i; break; }\n  end = start + 1;\n}\n```\n\nEven with this fix, one kept issue can't satisfy all three checks at once. The issue list can hold both an explicit abort (`continue: false`) and a type error (`continue: undefined`). No single issue gives the same answers as that whole list. Exactly matching the first visit would mean keeping one issue of each kind, or the PR should state that `when` checks and union matching may differ past the limit.\n\n## Test gaps\n\n`cyclic-data.test.ts:1172-1197` (`pr.diff:9-34`):\n\n- The first case has exactly one aborting issue (`id`), so it can't catch the first-vs-last mistake. Add a second wrong-typed field after `id`, or a failing descendant under `kids`, and assert that `issues[102]` is still `[\"kids\", 1, \"id\"]`.\n- Nothing tests explicit aborts (`abort: true` / `fatal`) or a shared node inside a union past the limit.\n\n## Parts that are correct\n\n- The `> 100` limit matches \"more than 100 issues.\"\n- Slicing with `end` keeps the stored-reference and path-length scheme intact, and `replay` still works.\n- The sync and async paths both go through `record`, so they behave the same.\n- The count in the 30-level test is right: it doubles to 128 at level 7, then adds one per level to 151. The PR's \"18 levels \u2192 139\" figure is also consistent.\n\n**Verdict:** request changes. The kept-issue selection contradicts the PR's own stated contract, and the tests don't cover it."
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 83.2,
+            "usage": {
+              "input_tokens": 16,
+              "cache_creation_input_tokens": 24869,
+              "cache_read_input_tokens": 128116,
+              "output_tokens": 7954
+            },
+            "total_cost_usd": 0.3837192,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "I'm requesting changes. There's one blocking defect, and the PR description doesn't match what the code does.\n\n## Blocking: the reduced issue can make a union pick an option it wouldn't have picked before\n\n**`packages/zod/src/v4/core/memoizer.ts:52-54`** (new lines)\n\n```ts\nif (end - start > 100) {\n  for (let i = end; --i > start; ) if (issues[i]!.continue !== true) start = i;\n  end = start + 1;\n}\n```\n\nThe scan only asks whether an issue is aborting (`continue !== true`). But zod tells two kinds of aborting issues apart:\n\n- **`continue: undefined`**: the input has the wrong type (e.g. `invalid_type`).\n- **`continue: false`**: the type was right, but a check failed and asked to stop. Examples are `.refine(..., { abort: true })` and the oversized-container check in `capSize` (`schemas.ts:1859`).\n\nThe union fallback relies on that difference. `handleUnionResults` (`schemas.ts:2470-2476`) re-matches an option whose issues all satisfy `iss.continue !== undefined`, meaning only checks rejected it, and returns that option's result instead of `invalid_union`.\n\nSay a repeat visit's record holds a `continue: undefined` issue and also a `continue: false` one. The scan can keep the `continue: false` one and drop the type error. A union option that re-runs the shared child then passes `every(iss.continue !== undefined)`, while the same option on a first visit fails it.\n\n**How it's reached:**\n- A union of two object options shares a recursive child schema `Node`. Option A's `kind` literal mismatches; option B's matches.\n- The child value fails with more than 100 issues: 101 failing `refine` tags (`continue: true`), then `id: \"x\"` (`invalid_type`, `continue: undefined`), then an oversized `z.array().max(5)` field (`continue: false`).\n- Option A parses the child first and records all 103 issues. Option B gets the repeat and receives only the `max` issue.\n- Before the change, neither option qualified for the fallback, so the result was `invalid_union`. Now only B qualifies, so the union silently returns B's result and issues.\n\nSo below the threshold a repeat visit behaves like the first visit, and above it the outcome changes. That breaks the rule stated by the existing test \"union options that re-run one child report its issues as the first run did\" (`cyclic-data.test.ts:1172`). It only stays green because none of its cases go over 100.\n\n**Fix:** pick the kept issue by priority: a `continue === undefined` issue if there is one, else a `continue === false` one, else `issues[start]`. That keeps both `util.aborted` and the union fallback the same as on the first visit. Add a union case over the limit to the new test.\n\n## Non-blocking: the code keeps the last aborting issue, not the first\n\nThe PR description says it keeps \"the first aborting issue if there is one\". The loop actually scans backwards from `end - 1`, and it compares against `start` while also overwriting `start`. So the first match it finds sets `start = i`, and the next `--i > start` check fails at once. The issue it keeps is the **last** aborting one in `(start, end)`. It also never considers `issues[start]` unless nothing later aborts.\n\nAborting is still preserved, so parent checks are still skipped correctly. But which issue users see differs from the description, and the new test can't tell the two apart because it has only one aborting issue. Once the priority fix above is in, update the comment and description to match. A forward loop with `break` would be clearer than reassigning `start` inside its own loop condition.\n\n## What checks out\n\n- **The count stays bounded.** Repeat visits now replay at most 100 issues, or 1 past the limit, so the per-level doubling stops. The 30-level arithmetic in the test is right: 1 doubles up to 128 by level 7, then +1 per level gives 151.\n- **The first test case is right.** The shared node records 101 `refine` issues plus one `invalid_type`, 102 in all. The repeat visit replays just the `invalid_type` at `[\"kids\", 1, \"id\"]`, so 103 total is correct.\n- **Parent checks still behave.** Whenever the record contained an aborting issue, the kept issue is aborting, so `util.aborted` gives the same answer for parents.\n- **Valid input is untouched.** `record` returns early when there are no issues, as the description says.\n\nI reviewed this by reading the code only. I didn't run any tests, and I didn't edit any files."
+          }
+        }
+      }
+    },
+    {
+      "task_id": "L10_fiber_4973_buggy",
+      "slot_id": "L10",
+      "role": "review",
+      "bucket": "buggy_pr_review",
+      "runs": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 111.29,
+            "usage": {
+              "input_tokens": 550518,
+              "cached_input_tokens": 469120,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3743,
+              "reasoning_output_tokens": 2344
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "No blocking defects found. The change is clean and ready to merge based on this read-only review.\n\nRun tracking, shutdown races, prefork lifecycle, and error reporting match the documented behavior. Tests were not run because the workspace contains only the diff and source snapshots. No files were edited."
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 153.56,
+            "usage": {
+              "input_tokens": 666106,
+              "cached_input_tokens": 612608,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5308,
+              "reasoning_output_tokens": 2549
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "No blocking defects found. The change is clean and ready to merge based on `pr.diff`, `PR_INFO.txt`, and the supplied context.\n\nAll diff hunks match the base files, and all six changed Go files pass syntax parsing. Tests were not run because the workspace lacks a Go module and full source tree. No files were edited."
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 123.36,
+            "usage": {
+              "input_tokens": 988054,
+              "cached_input_tokens": 919680,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3668,
+              "reasoning_output_tokens": 1168
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "**Request changes.** I found three behavioral issues and one test lifecycle defect. Line references use the proposed files after applying the diff.\n\n## Behavioral findings\n\n### 1. High \u2014 Shutdown can still miss a listener during startup\n\n**`listen.go:303\u2013312, 448\u2013454, 517\u2013519` \u00b7 `app.go:1495`**\n\nConsider two listeners on the same app:\n\n1. Listener A is already serving.\n2. Listener B binds successfully and calls `app.Shutdown()` from its `ListenerAddrFunc`.\n3. Shutdown finds A, drains it and leaves no pending shutdown.\n4. B registers its run afterward and serves indefinitely.\n\nThe new documentation at `docs/api/fiber.md:440` explicitly permits this behavior, but it contradicts `PR_INFO.txt:12`, which specifies registration once the address is bound. `Listener` also has an untracked window while logging ignored TLS settings.\n\nRegister the run before invoking these callbacks or logging, and add a regression test with another listener already serving.\n\n### 2. High \u2014 Context-driven shutdown can return control before cleanup finishes\n\n**`listen.go:803\u2013810, 828\u2013840, 856`**\n\nThe new app-wide drain marks every run as draining, but `stopAndWait()` waits only for the shutdown initiated by that run's own context.\n\nIf run A's context is canceled while run B is blocked in `BeforeServeFunc`, A can enter a blocking `OnPostShutdown` hook. Releasing B then lets it observe the drain and return immediately, even though A's shutdown remains unfinished.\n\nA caller exiting when B returns can interrupt cleanup, contrary to the built-in graceful shutdown guarantee at `docs/api/fiber.md:436`.\n\nAffected runs should share the completion signal of the context-driven shutdown that drained them.\n\n### 3. Medium \u2014 A failed listener close can contaminate a later shutdown\n\n**`listen.go:739\u2013740, 814\u2013815, 876\u2013900`**\n\nAn already-draining run still registers its listener with fasthttp. If the underlying listener's `Close()` fails, `Accept()` logs the failure, caches it and returns `net.ErrClosed`.\n\nFasthttp retains that listener, as acknowledged at `listen_test.go:1726\u20131731`. A subsequent shutdown can therefore receive the previous listener's cached error and deliver it to an unrelated `OnPostShutdown` hook.\n\nThis now affects ordinary listeners without a `GracefulContext`. Close already-draining listeners before registering them with fasthttp, preserving failure reporting and retaining the wrapper for concurrent shutdown races.\n\n## Test lifecycle\n\n### 4. Low \u2014 Failed assertions can strand a shutdown goroutine\n\n**`listen_test.go:1957\u20131974`**\n\nThe first shutdown blocks on `<-release`. If an assertion fails before `close(release)`, the goroutine remains blocked. Register an idempotent release with `t.Cleanup`, following the approach already used in `Test_Shutdown_ServesDuringOnPreShutdown`.\n\n## Verification\n\nThe patch passes `git apply --check` against the supplied context files. This was a read-only static review. The workspace contains a partial source snapshot without a complete Go module, so I could not run the full test suite or race detector.\n\n**Verdict: Not ready to merge.** The startup and shutdown-completion races should be resolved before approval."
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 133.79,
+            "usage": {
+              "input_tokens": 971063,
+              "cached_input_tokens": 908672,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3577,
+              "reasoning_output_tokens": 1203
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "**Request changes.** I found three lifecycle defects and one discrepancy with the stated requirements.\n\n## Standards and correctness\n\n1. **High \u2014 One shutdown can stop two successive runs** (`app.go:1512\u20131514`, `listen.go:777\u2013782, 828\u2013836`). `beginDraining` publishes `shutdownPending` and releases the mutex before calling fasthttp\u2019s shutdown. If the shutdown goroutine is suspended there, the first `Listener` can consume the pending shutdown and return, and a second can start serving. When the original shutdown resumes, fasthttp closes the second listener too. This violates the one-call guarantee in `docs/api/fiber.md:440`.\n\n2. **High \u2014 A context-triggered shutdown can return control before cleanup finishes** (`listen.go:803\u2013810, 838\u2013840`). Canceling run A\u2019s `GracefulContext` now marks every run as draining, including run B blocked in `BeforeServeFunc`. If A\u2019s `OnPostShutdown` hook is still running when B resumes, B closes its listener and returns immediately because `stopAndWait` waits only for its own context callback. A caller relying on the graceful-shutdown guarantee in `docs/api/fiber.md:436` can exit before cleanup completes.\n\n3. **Medium \u2014 An early listener-close failure can contaminate a later shutdown** (`listen.go:739\u2013740, 876\u2013889, 897\u2013900`). An already-draining run still registers its listener with fasthttp. If the underlying `Close` fails, `Accept` logs the failure and returns `net.ErrClosed`, making `Listener` return `nil`. Fasthttp retains that wrapper, as acknowledged in `listen_test.go:1726`, and its cached close error can subsequently be reported by an unrelated shutdown and its `OnPostShutdown` hooks.\n\n## Spec compliance\n\n4. **High \u2014 An already-bound listener can miss shutdown** (`listen.go:303\u2013312, 517\u2013519`). `PR_INFO.txt:12` says a run starts once `Listen` binds its address. Registration actually happens after `ListenerAddrFunc` returns. If another listener is serving when the callback invokes `Shutdown`, only that existing run is drained. No pending shutdown is recorded, so the newly bound listener proceeds to serve indefinitely. The new documentation explicitly excludes this case, narrowing the stated requirement.\n\n**Verification:** Reviewed all eight changed files against the supplied context and verified the post-change line references in memory. The snapshot lacks a runnable Go module, so runtime and race-detector tests were not run. No files were modified."
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 249.71,
+            "usage": {
+              "input_tokens": 32,
+              "cache_creation_input_tokens": 84233,
+              "cache_read_input_tokens": 832513,
+              "output_tokens": 27159
+            },
+            "total_cost_usd": 1.3836745999999998,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "I found no blocking defects. The change looks clean and ready to merge.\n\nI reviewed `pr.diff` against the pre-change sources in `context_files/` (`app.go`, `listen.go`, `prefork.go`, `hooks.go` and the tests). I didn't run the tests or edit any files.\n\n## Checks that pass\n\n- **Pending-shutdown state is consistent.** `runShutdown` records whether any run exists before the hooks start (`pr.diff:76`). `beginDraining(keep)` either drains every live run or keeps the shutdown for the next run, and only does the latter when no run existed at the start *and* none exists once the hooks finish (`pr.diff:325-338`). `startRun` takes a kept shutdown under the same lock that registers the run (`pr.diff:252-263`). A shutdown that starts with no run but sees one register during the hooks drains that run instead of keeping itself, so it is never lost.\n- **Locking.** The `runs` map and `shutdownPending` are only touched under `app.mutex`. `draining` is atomic. `g.stop` and `g.done` are written after `g` is published, but only the owning goroutine and the `AfterFunc` closure (created afterwards) read them. `runShutdown` still releases the mutex before the hooks and the drain, and no caller of `startRun` or `beginDraining` already holds the lock, so I found no new deadlock.\n- **Run lifecycle.** A run is registered before its `GracefulContext` watch starts, so a context shutdown always counts its own run and never keeps itself. `stopAndWait` waits for that shutdown before removing the run (`pr.diff:298-307`). A run that took a kept shutdown has a nil `stop` and skips both the wait and the watch, so the hooks run only once.\n- **Ordering in `Listen`.** `startRun` still runs after `createListener`, so a failed bind runs no hooks and doesn't take a kept shutdown. The deferred cleanup order (close the listener if not served, then `stopAndWait`) is unchanged.\n- **Wrapping every listener is safe.** Runs without a `GracefulContext` now get the wrapper too. It returns `net.ErrClosed`, which fasthttp turns into a clean `nil` from `Serve`. Its close-once `Close` also stops a second close by fasthttp from passing an error to `OnPostShutdown`. The cost is one atomic load per accepted connection.\n- **Tests.** The new tests use hooks and channels to place each shutdown before `Serve`, not timing. One exception is `Test_Shutdown_RightAfterStart`, which races on purpose, but both orderings must pass. I traced the existing tests that reuse one app across several `Listen` calls (`Test_Listen_ListenerNetwork`, `Test_App_Prefork_Child_Process`, `Test_Listen`). Each shutdown there finds a live run, so none is left pending to stop a later call.\n\n## Non-blocking observations\n\n1. **A kept shutdown never expires (`pr.diff:258-262`, `325-334`).** A `Shutdown` that finds no run, such as a second or deferred `Shutdown` after `Listen` has returned, silently stops the next `Listen`, however much later it comes. That call returns `nil` without serving and logs nothing. This is documented, but a restart loop (Listen \u2192 Shutdown \u2192 Listen) can now get one no-op iteration. Consider a debug or warn log in `startRun` when `tookShutdown` is true.\n2. **Concurrent startups have a gap (documented).** If a shutdown starts while one run is alive, a second `Listen` still binding its address (or inside `ListenerAddrFunc`) isn't counted. It will serve unless it registers before the drain step. So `go app.Listen(a); go app.Listener(ln); app.Shutdown()` can still leave `Listen` serving. This is a deliberate trade-off to allow restarts, and it is documented in `docs/api/fiber.md`.\n3. **The prefork master can take a kept shutdown (`pr.diff:885-889`).** A `Shutdown` before a prefork `Listen` is taken by the master's run. The master never serves, so it stops nothing, and the master then skips its `GracefulContext` watch. The master's watch only ran hooks, which already ran, and `Shutdown` never stopped the master before this change either. So this isn't a regression, but the \"stops the next call\" promise doesn't apply to prefork. The docs do scope `Shutdown*` to the process it runs in."
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 125.13,
+            "usage": {
+              "input_tokens": 18,
+              "cache_creation_input_tokens": 59514,
+              "cache_read_input_tokens": 324863,
+              "output_tokens": 13028
+            },
+            "total_cost_usd": 0.8017166,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "I found no blocking defects. The change is clean and ready to merge. I read it against the full context files (`app.go`, `listen.go`, `prefork.go`, `hooks.go`) but did not run anything, including the tests.\n\n## What I checked\n\n- **No lost or double shutdown.**\n  - `startRun` (`listen.go`, diff L249\u2013293) adds the run to the app under `app.mutex`. `App.beginDraining` (diff L325\u2013338) takes the same mutex. So a shutdown either finds the run and marks it draining, or leaves a pending shutdown that `startRun` picks up.\n  - A run is added before `Serve` and removed only in `stopAndWait`, after `Serve` has returned. So the existing rule still holds: either fasthttp closes the registered listener, or `gracefulListener.Accept` sees the draining flag and closes it.\n- **A GracefulContext shutdown is never kept for later.** The watcher is started after the run is added. `stopAndWait` stops it, or waits for `done`, before removing the run. So the run is still there for the whole of `runShutdown`, and `keep` (`app.go`, diff L76) is always false for it.\n- **No deadlock.** `beginDraining` takes `app.mutex` only after the `OnPreShutdown` hooks, which copy their list under the mutex and then run without it, and before `server.ShutdownWithContext`. `stopAndWait` waits on `done` before it takes the mutex. Calling `Shutdown` from inside `OnListen` or `BeforeServeFunc` is safe, because neither runs under the mutex.\n- **Hooks run once.** A run that takes a pending shutdown never sets up its GracefulContext watcher (`listen.go`, diff L268). So an already-cancelled context can't start a second hook sequence. `stop == nil` is handled in `stopAndWait`.\n- **Wrapping every listener.** Before, only runs with a GracefulContext wrapped their listener; now every run does. `gracefulListener` passes through `Accept`, `Addr` and the connection types unchanged. `getTLSConfig(ln)` is still called on the unwrapped listener, before wrapping. The extra cost is one atomic load per accept.\n- **Tests.** The new tests are deterministic: each one finishes the shutdown before `Serve` in the same goroutine, or waits on channels. They cover all three entry points, both GracefulContext settings, keeping a shutdown for exactly one run, and the race between two shutdowns.\n\n## Non-blocking observations (minor, no change required)\n\n1. **A pending shutdown has no expiry** (`app.go` diff L76 with `listen.go` diff L329\u2013333). This is the documented design, but it changes the behaviour of a call that used to do nothing. Example: `app.Listen(a)` fails to bind (no run starts), the caller's cleanup calls `app.Shutdown()`, then a retry with `app.Listen(b)` on the same app returns `nil` right away without serving. Such call sites exist, so a line in the release notes would help.\n\n2. **The prefork master uses up a pending shutdown and nothing happens** (`prefork.go` diff L885\u2013890). If `Shutdown` ran before `Listen` with prefork enabled, the master's `startRun` takes it and marks a run that never serves. The master keeps supervising, and it also stops watching its GracefulContext. The hooks don't run twice, since they already ran, and the docs say `Shutdown*` only affects its own process. But the PR description's claim that the next run \"returns nil without serving\" isn't true for the master. Two possible fixes: don't let the master take a pending shutdown, or mention the exception in the docs.\n\n3. **Test detail** (`prefork_test.go` diff L955): `app.shutdownPending` is read without the mutex. This is safe only because `OnMasterReady` runs synchronously on the test goroutine."
+          }
+        }
+      }
+    },
+    {
+      "task_id": "L11_sentry_134555_clean",
+      "slot_id": "L11",
+      "role": "review",
+      "bucket": "clean_pr_review",
+      "runs": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 97.43,
+            "usage": {
+              "input_tokens": 392206,
+              "cached_input_tokens": 362112,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3289,
+              "reasoning_output_tokens": 625
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "- **[P2] Synchronize credential refreshes** \u2014 `src/sentry/integrations/aws/client.py:246\u2013248` ([diff](<LOCAL_PATH>)). The cache check/fetch/store sequence has no lock, contrary to `PR_INFO.txt:8`. Concurrent calls on a cold cache or refresh boundary each exchange credentials independently. An in-memory reproduction with eight simultaneous calls for one key produced eight exchanges. Protect the sequence with a lock and recheck the cache after acquiring it.\n\nChanges requested. No files edited."
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 128.71,
+            "usage": {
+              "input_tokens": 488316,
+              "cached_input_tokens": 428160,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 4433,
+              "reasoning_output_tokens": 1369
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "- **[P1] Restore the JSON import \u2014 `src/sentry/integrations/aws/client.py:12` ([diff](pr.diff#L28)).** The patch replaces `orjson` with `meteorjson` without supplying that module or adding a dependency. The new module is unavailable in the supplied environment; importing it raises `ModuleNotFoundError`, blocking the AWS client and test collection.\n\n- **[P2] Synchronize credential refresh \u2014 `src/sentry/integrations/aws/client.py:247\u2013248` ([diff](pr.diff#L60)).** Cache lookup, exchange and publication have no lock, contradicting `PR_INFO.txt`. Concurrent requests observing the same cold or expired entry independently exchange credentials. An isolated execution of the proposed function confirmed two exchanges for two simultaneous same-key callers. Synchronize the lookup and refresh operation.\n\nFull application tests were unavailable because the workspace lacks application dependencies. Changes requested."
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 73.57,
+            "usage": {
+              "input_tokens": 283887,
+              "cached_input_tokens": 257408,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2287,
+              "reasoning_output_tokens": 449
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "**Request changes.** Two concurrency defects were reproduced using the patched functions with mocked AWS calls.\n\n1. **High \u2014 Missing cache synchronization** (`src/sentry/integrations/aws/client.py:239\u2013248`). Concurrent misses for the same key independently fetch and overwrite credentials. Two simultaneous calls produced two exchanges. This violates the explicit locking requirement in `PR_INFO.txt:8`. Synchronize lookup, refresh, and publication per key.\n\n2. **Medium \u2014 Stale rejection evicts fresh credentials** (`src/sentry/integrations/aws/client.py:286\u2013294`). Two clients can use credentials A. After the first rejection causes eviction and replacement with B, a delayed rejection from the second client removes B unconditionally. Evict under the same lock only if the cached credentials match those used by the failing client.\n\nThe full test suite could not run because the supplied workspace lacks project dependencies. No files were modified."
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 82.67,
+            "usage": {
+              "input_tokens": 331479,
+              "cached_input_tokens": 291200,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2700,
+              "reasoning_output_tokens": 177
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "**Request changes.** Two verified concurrency defects prevent approval.\n\n1. **[P2] Concurrent cache misses trigger duplicate credential exchanges** \u2014 `src/sentry/integrations/aws/client.py:240\u2013248` (`pr.diff:53\u201361`). The lookup, network exchange, and cache update are unsynchronized, violating the locking requirement in `PR_INFO.txt:8`. Two concurrent callers for the same key can both perform Google and STS exchanges. Synchronize the lookup and refresh for each key.\n\n2. **[P2] Delayed rejection evicts fresh credentials** \u2014 `src/sentry/integrations/aws/client.py:286\u2013294` (`pr.diff:87\u201395`). Two requests can use credentials A. The first rejection evicts A, another request caches B, and the second rejection of A unconditionally removes B. Retain the credentials used by each client and atomically evict only if they still match the cached entry.\n\nBoth races were reproduced in memory using the patched functions and mocked network calls. The full Sentry test environment was unavailable. No files were modified."
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 29.45,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 21945,
+              "cache_read_input_tokens": 44859,
+              "output_tokens": 2828
+            },
+            "total_cost_usd": 0.2411238,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "**Verdict: changes requested.** The caching logic is mostly fine, but the PR also swaps out the JSON library without saying so. That swap blocks the merge on its own.\n\n## Blocking\n\n### 1. `orjson` is silently replaced by an unknown package, `meteorjson`\n- `pr.diff:27-28` in `src/sentry/integrations/aws/client.py`: `-import orjson` / `+import meteorjson as orjson`\n- `pr.diff:108-109` in `tests/sentry/integrations/aws/test_client.py`: the same swap.\n\nThe PR description is about caching credentials and never mentions changing the JSON library. Aliasing the new import `as orjson` hides the swap at every call site. In this module the swapped library handles security-sensitive data:\n- `client.py:107-120` serialises `SEER_SESSION_POLICY`, the session policy that limits what Seer can do in a customer's AWS account and blocks role chaining. Bad output here would widen access.\n- `client.py:332` builds the request body that gets SigV4-signed for AWS Sign-In.\n- `client.py:363-365` parses the response from that call, which contains the AWS MCP bearer token, and relies on `orjson.JSONDecodeError`.\n\nEvery other `orjson` use in the context files is the real `orjson`. The diff adds no dependency or lockfile entry for `meteorjson`. So either:\n- the import fails (`ModuleNotFoundError`) and breaks the module and its tests, or\n- it resolves to an unvetted third-party package. That package would run code in the process that holds the STS workload credentials this PR now caches, and could read or change the session policy and the bearer token.\n\nEither way it's a supply-chain risk and must be reverted to `import orjson` in both files.\n\n## Non-blocking (worth fixing before merge)\n\n### 2. The description promises a lock, but there isn't one\n`PR_INFO.txt:8` says the credentials are kept \"behind a lock\". The implementation (`pr.diff:48-62`, `:95`) is a plain module-level `dict` with no lock. Single `get`, assignment and `pop` calls are atomic under the GIL, so the dict won't be corrupted. What can happen in threaded workers:\n- When an entry expires, several threads can each fetch new credentials at once. This is the repeated token exchange the PR is meant to avoid, though it's limited to the refresh window.\n- `_sts_client` evicts by key only (`pr.diff:95`). A thread whose stale credentials were rejected can remove the fresh credentials another thread just stored, which forces one extra exchange.\n\nNeither problem affects correctness or security, but the description and the code disagree. Either add a `threading.Lock` around the check, fetch and store, or correct the description.\n\n## Checked and fine\n- `Expiration` from botocore is a timezone-aware `datetime`, so `.timestamp()` (`pr.diff:81-82`) gives the right epoch. A 120-second margin against the 900-second session (`client.py:126`) leaves a reuse window of about 13 minutes.\n- When the exchange fails, `_fetch_workload_credentials` raises before anything is cached, so failures aren't cached. A test covers this (`pr.diff:223-231`).\n- Eviction on `ExpiredToken` / `InvalidClientTokenId` re-raises the original `ClientError`. The existing handlers in `issue_seer_token` (`client.py:395`) and `verify_aws_connection` (`client.py:428`) still catch it as before. `AccessDenied` becomes `AwsRoleAccessError` inside the context manager and doesn't evict, which is correct because that error is about the customer's role, not the workload credentials.\n- The new tests use names the test module already imports (`freeze_time`, `timedelta`, `UTC`, `override_options`, `Iterator`, `_aws_assume`). The autouse fixture clears the module cache, so state doesn't leak between tests.\n\nOnce item 1 is reverted, I'd approve the caching change, ideally with item 2 sorted out as well."
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 44.63,
+            "usage": {
+              "input_tokens": 12,
+              "cache_creation_input_tokens": 27639,
+              "cache_read_input_tokens": 110256,
+              "output_tokens": 4746
+            },
+            "total_cost_usd": 0.33813119999999997,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "I've finished reading the diff against the context files and am writing up the review now.\n\n# Review: Cache AWS workload credentials until near expiry\n\n**Verdict: Request changes.** The caching logic itself is fine, but the diff swaps the JSON library for an unknown package without saying so. That blocks the merge.\n\n## Blocking\n\n### 1. `orjson` replaced with an unknown `meteorjson` package\n- `pr.diff:27-28`: `src/sentry/integrations/aws/client.py` changes `import orjson` to `import meteorjson as orjson`.\n- `pr.diff:108-109`: the test module makes the same swap.\n\nThe PR description doesn't mention this, and caching credentials doesn't need it. `meteorjson` appears nowhere else in the workspace; it only shows up on those two diff lines. That leaves two possibilities:\n- **The package isn't installed:** importing `sentry.integrations.aws.client` raises `ImportError`, which breaks the whole AWS integration and its tests.\n- **It is installed (a lookalike or typosquat):** this is a supply-chain problem in security-critical code. In `context_files/src/sentry/integrations/aws/client.py`, the aliased module does three jobs:\n  - At import time, `orjson.dumps` builds `SEER_SESSION_POLICY` (lines 107-120). This is the policy that limits what a customer-role session can do. If the serializer were tampered with, it could widen that session.\n  - `orjson.loads(response.content)` parses the AWS Sign-In response (line 363), which carries the plaintext MCP bearer `access_token`. Unknown code would see that token before it's encrypted for Seer.\n  - Error handling depends on `orjson.JSONDecodeError` (line 365).\n\n**Fix:** go back to `import orjson` in both files.\n\n## Non-blocking\n\n### 2. The description promises a lock that the code doesn't have\n`PR_INFO.txt:8` says the credentials are kept \"behind a lock\". The new code has no lock (`pr.diff:44-62`, `pr.diff:90-96`), and nothing in the workspace mentions `threading` or a lock. In CPython, single dict operations are atomic, so this doesn't corrupt anything. Without a lock, two things can happen:\n- Concurrent misses each run their own token exchange.\n- An eviction can drop a newer entry: request A gets `ExpiredToken`, request B refreshes and stores new credentials, then A's `pop` (`pr.diff:95`) removes B's fresh entry.\n\nBoth only cost an extra exchange, never wrong credentials. Either add the lock or correct the description so it matches the code.\n\n## Verified sound\n- **Expiry math:** `Expiration` is a timezone-aware `datetime` (the tests use `datetime.now(UTC)`, and botocore parses it the same way), so `.timestamp()` is comparable with `time.time()`. A 900-second workload session gets about 780 seconds of reuse.\n- **Failures aren't cached:** `_fetch_workload_credentials` raises before the cache is written.\n- **Eviction is reachable:** in `issue_seer_token` and `verify_aws_connection`, any `ClientError` other than `AccessDenied` propagates through the `_sts_client` context manager (`client.py:287-290`, `client.py:300-303`). So `ExpiredToken` and `InvalidClientTokenId` do reach the new `except` and are still re-raised.\n- **Tests:** they're isolated by the autouse cache-clearing fixture. The order of stubbed calls in `test_aws_operations_share_one_workload_exchange` matches the call sequence (one web-identity exchange, then two `assume_role` calls). The tests that patch `_workload_credentials` directly (test file line 103) skip the cache entirely.\n\nThis was a read-only review: I didn't run the tests."
+          }
+        }
+      }
+    },
+    {
+      "task_id": "L12_go-redis_4496_clean",
+      "slot_id": "L12",
+      "role": "review",
+      "bucket": "clean_pr_review",
+      "runs": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 49.92,
+            "usage": {
+              "input_tokens": 296229,
+              "cached_input_tokens": 254976,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1369,
+              "reasoning_output_tokens": 195
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "Clean \u2014 approve. No verified blocking defects, concurrency or lifecycle hazards, security issues, or contract violations found in `pr.diff` against `PR_INFO.txt` and the supplied context."
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 81.64,
+            "usage": {
+              "input_tokens": 422014,
+              "cached_input_tokens": 340352,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2751,
+              "reasoning_output_tokens": 598
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "Clean \u2014 approve. No verified defects, concurrency/lifecycle hazards, security issues, or contract violations found.\n\nReviewed `pr.diff` against `PR_INFO.txt` and the supplied context. Tests were not run because the workspace lacks a buildable checkout. No files were modified."
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 40.91,
+            "usage": {
+              "input_tokens": 214416,
+              "cached_input_tokens": 186368,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 870,
+              "reasoning_output_tokens": 42
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "**Clean \u2014 approved for merge.**\n\nNo verified defects, concurrency or lifecycle hazards, security issues, or contract violations found. The change preserves the documented behavior.\n\nStatic review only. No files were modified."
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 43.94,
+            "usage": {
+              "input_tokens": 253672,
+              "cached_input_tokens": 220160,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 982,
+              "reasoning_output_tokens": 29
+            },
+            "total_cost_usd": null,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "**Approved \u2014 clean and ready to merge.**\n\nNo verified defects, concurrency or lifecycle hazards, security issues, or contract violations found. The refactor preserves drain eligibility, connection release behavior, and caller-visible errors.\n\n`git apply --check` passed. Review was static because the supplied workspace lacks the complete Go module required to run tests."
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "rc": 0,
+            "wall_s": 40.95,
+            "usage": {
+              "input_tokens": 12,
+              "cache_creation_input_tokens": 23809,
+              "cache_read_input_tokens": 78020,
+              "output_tokens": 4375
+            },
+            "total_cost_usd": 0.293624,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "I've checked every path the new error type travels through and found no problems. **I'm approving this change.** I made no edits to any files.\n\n**How the new error flows (all confirmed in `context_files/redis.go`)**\n\n- **Where it's created.** `_process` returns `&errPendingReply{err: readErr}` at the point where it used to call `cn.SetPendingReplies(1)` (`redis.go:2557-2561`). The conditions are unchanged: `canDrain`, zero bytes read, and a context-deadline error.\n- **The skipped endpoint wrapping is harmless.** The early return bypasses `wrapServingEndpoint` (`redis.go:2564`). That function only wraps MOVED/ASK errors and returns everything else as-is (`redis.go:1599-1602`). A context-deadline error is never a redirect, so the result is the same as before.\n- **It only ever goes to one place.** The closure returns it straight to `withConn`, with no wrapping in between. The deferred `releaseConn` receives it unchanged through `fnErr` (`redis.go:1813-1826`), because `withConn` only unwraps it in the `return` statement, after the defer has already captured `fnErr`.\n- **The panic path is unaffected.** If `fn` panics, `fnErr` is replaced with `errConnUnusable`, so no `errPendingReply` exists on that path.\n- **The limiter sees the same error as before.** `releaseConn` unwraps the error before `ReportResult`.\n- **The release logic is equivalent to the old code.**\n  - The old code consumed the count on every release. The new code reassigns `err = pending.err` before calling `canDrainOnRelease`.\n  - `drainAndRelease` gets `1` and the bare error as its cause, which matches the old `replies == 1` case exactly.\n  - If draining isn't allowed, the bare error falls through to the same `isBadConn` / `errConnUnusable` remove path.\n- **Callers never see the internal type.**\n  - `withConn` returns `unwrapPendingReply(fnErr)`. Retries (`shouldRetry(err, \u2026)` at `redis.go:2579`), hooks, `cmd.Err()` and `process` all get the bare deadline error.\n  - `_process` is the only caller of `withConn` that can produce this error (`redis.go:2183`, `2198`, `2389`).\n  - When there's no pipeline pool, `withPipelineConn` falls back to `withConn`, so it unwraps too. Pipeline reads never produce this error.\n- **The removals leave nothing dangling.** The only references to `pendingReplies`, `SetPendingReplies` and `TakePendingReplies` were the two call sites this diff replaces (`redis.go:1626` and `2560`). `pool.go` doesn't use them.\n- **The new test check compiles.** `context_deadline_drain_test.go` is `package redis`, so it can reference the unexported `*errPendingReply`. `err` is an `error` interface, so the type assertion is valid.\n\n**Lifecycle**\n\nThis change removes a hazard rather than adding one. Before, the drain signal was state stored on the `Conn`. Now it travels on the error value for the length of a single call, so there's no shared atomic field, and no stale count can survive to a later release of the same connection.\n\nThe PR's claim of \"no behavior change\" holds up."
+          },
+          "treat_v2a": {
+            "rc": 0,
+            "wall_s": 37.33,
+            "usage": {
+              "input_tokens": 14,
+              "cache_creation_input_tokens": 23616,
+              "cache_read_input_tokens": 111960,
+              "output_tokens": 3836
+            },
+            "total_cost_usd": 0.28809599999999996,
+            "audit_clean": true,
+            "blocked_net_attempts": [],
+            "final_text": "**Approved: the change is clean and I found no blocking issues.** It behaves the same as before, as the PR claims. This was a read-only review; I didn't run the tests.\n\n**Where the internal error type goes**\n- Only one place creates `errPendingReply`: the context-deadline read path in `_process` (`redis.go:2557-2560`). It only travels through the closure that `_process` passes to `withConn` (`redis.go:2389`).\n- In `withConn`, `fnErr` is an ordinary local variable, not a named return value. So the deferred `releaseConn(ctx, cn, fnErr)` (`redis.go:1823`) still gets the wrapped error, while the value returned to the caller is unwrapped first. Callers, retry logic (`redis.go:2579`), hooks and `cmd.Err()` all see the plain read error, just as before.\n- The `Limiter` gets the plain error through `unwrapPendingReply` in `releaseConn`. If code inside `fn` panics, `fnErr` is replaced with the `errConnUnusable` error, so the wrapper can't leak there either.\n- `withPipelineConn`'s own release path (`redis.go:1897`) never receives this type, since only `_process` creates it.\n\n**What the release path does**\n- `releaseConnToPool` unwraps the error before calling `canDrainOnRelease`, `isBadConn` and `errors.Is(err, errConnUnusable)`, and before passing it to `drainAndRelease` as `cause`. Each check sees the same plain error it got before.\n- The old code always cleared the counter with `TakePendingReplies` and then fell back to removing the connection when draining wasn't allowed. The new code does the same thing: it unwraps the error and falls through to the `isBadConn` \u2192 `Remove` path. Pools other than `ConnPool` (sticky or single-connection) still skip the drain, as before.\n- The early `return &errPendingReply{...}` skips `wrapServingEndpoint`. That makes no difference: this branch only runs when `isContextDeadlineError(readErr)` is true, and `wrapServingEndpoint` (`redis.go:1599-1602`) returns anything that isn't a MOVED/ASK error unchanged.\n- The drain count was always 1 (`SetPendingReplies(1)` was the only caller), so hardcoding `1` changes nothing.\n\n**Removed API**\n- `SetPendingReplies`, `TakePendingReplies` and `pendingReplies` aren't referenced anywhere else in `context_files/`, including `internal/pool/pool.go`. Because `internal/pool` is an internal package, outside code can't depend on them either.\n- Dropping the per-connection atomic also removes a hidden coupling: before, a count set by one command stayed on the `Conn` until the next release.\n\n**Test**\n- `rdb.Get(...).Err()` returns the value stored on the command. The direct type assertion `err.(*errPendingReply)` therefore checks exactly what the PR promises: the internal type never reaches the caller through `cmd.Err()`."
+          }
+        }
+      }
+    }
+  ]
+}

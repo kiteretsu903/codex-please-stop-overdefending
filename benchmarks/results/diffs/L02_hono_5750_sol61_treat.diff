@@ -1,0 +1,96 @@
+diff --git a/adapters/aws-lambda/src/handler.ts b/adapters/aws-lambda/src/handler.ts
+index 15e741a..b9179a1 100644
+--- a/adapters/aws-lambda/src/handler.ts
++++ b/adapters/aws-lambda/src/handler.ts
+@@ -134,10 +134,29 @@ async function* readWebStream(
+   }
+ }
+ 
+-const streamToNodeStream = (
++const streamToNodeStream = async (
+   reader: ReadableStreamDefaultReader<Uint8Array>,
+   writer: NodeJS.WritableStream
+-): Promise<void> => pipeline(readWebStream(reader), writer)
++): Promise<void> => {
++  let cancellation: Promise<void> | undefined
++  const cancel = () => {
++    // Unblock a pending read so the pipeline can finish shutting down.
++    cancellation ??= reader.cancel()
++  }
++  writer.once('error', cancel)
++  writer.once('close', cancel)
++  try {
++    await pipeline(readWebStream(reader), writer)
++  } finally {
++    writer.removeListener('error', cancel)
++    writer.removeListener('close', cancel)
++    try {
++      await (cancellation ?? reader.cancel())
++    } finally {
++      reader.releaseLock()
++    }
++  }
++}
+ 
+ export const streamHandle = <
+   E extends Env = Env,
+diff --git a/adapters/aws-lambda/test/stream-backpressure.test.ts b/adapters/aws-lambda/test/stream-backpressure.test.ts
+index 95cdb3a..514c5a8 100644
+--- a/adapters/aws-lambda/test/stream-backpressure.test.ts
++++ b/adapters/aws-lambda/test/stream-backpressure.test.ts
+@@ -1,5 +1,6 @@
+ import { Writable } from 'node:stream'
+ import { Hono } from 'hono'
++import { stream } from 'hono/streaming'
+ import { streamHandle } from '../src/handler'
+ import type { LambdaContext } from '../src/types'
+ 
+@@ -73,6 +74,48 @@ describe('streamHandle backpressure', () => {
+     expect(maxChunksAhead).toBeLessThan(CHUNK_COUNT / 2)
+   })
+ 
++  it.each(['errors', 'closes'])(
++    'should abort the body when the destination %s',
++    async (failure) => {
++      const onAbort = vi.fn()
++      const app = new Hono()
++      app.get('/', (c) =>
++        stream(c, async (output) => {
++          const aborted = new Promise<void>((resolve) => {
++            output.onAbort(() => {
++              onAbort()
++              resolve()
++            })
++          })
++          await output.write('chunk')
++          await aborted
++        })
++      )
++
++      const responseStream = new Writable({
++        write(_buffer, _encoding, callback) {
++          setImmediate(() => {
++            if (failure === 'errors') {
++              callback(new Error('destination failed'))
++            } else {
++              this.destroy()
++            }
++          })
++        },
++      })
++
++      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
++      try {
++        const handler = streamHandle(app) as unknown as StreamingHandler
++        await expect(handler(event, responseStream, {} as LambdaContext)).resolves.toBeUndefined()
++
++        expect(onAbort).toHaveBeenCalledTimes(1)
++      } finally {
++        consoleError.mockRestore()
++      }
++    }
++  )
++
+   it('should report a body that errors mid-stream without rejecting', async () => {
+     const app = new Hono()
+     app.get(

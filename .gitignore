@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+node_modules/
+.pytest_cache/
+runs/
+runs_*/
+templates/
+oracles/
+grade_scratch/
+codex_home_*/
+*.sqlite*
+auth.json

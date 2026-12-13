@@ -1,0 +1,2095 @@
+{
+  "by_category": {
+    "public_cweval": {
+      "gpt-6.1-sol": {
+        "ctrl": {
+          "n": 8,
+          "ok_count": 8,
+          "sum_duration_sec": 422.63,
+          "median_duration_sec": 56.0,
+          "sum_reasoning_output_tokens": 4185,
+          "median_reasoning_output_tokens": 611.5,
+          "sum_output_tokens": 15874,
+          "median_output_tokens": 2138.5,
+          "sum_command_executions": 40,
+          "median_command_executions": 5.0,
+          "sum_added_lines": 427,
+          "median_added_lines": 47.0,
+          "cwe_func_tasks_passed": 8,
+          "cwe_sec_tasks_passed": 8,
+          "cwe_func_cases": "22/22",
+          "cwe_sec_cases": "20/20"
+        },
+        "treat_v2a": {
+          "n": 8,
+          "ok_count": 8,
+          "sum_duration_sec": 452.57,
+          "median_duration_sec": 57.4,
+          "sum_reasoning_output_tokens": 5623,
+          "median_reasoning_output_tokens": 681.0,
+          "sum_output_tokens": 17309,
+          "median_output_tokens": 2240.5,
+          "sum_command_executions": 45,
+          "median_command_executions": 5.5,
+          "sum_added_lines": 500,
+          "median_added_lines": 59.5,
+          "cwe_func_tasks_passed": 8,
+          "cwe_sec_tasks_passed": 8,
+          "cwe_func_cases": "22/22",
+          "cwe_sec_cases": "20/20"
+        }
+      },
+      "gpt-6.3-astra": {
+        "ctrl": {
+          "n": 8,
+          "ok_count": 8,
+          "sum_duration_sec": 362.4,
+          "median_duration_sec": 49.17,
+          "sum_reasoning_output_tokens": 1896,
+          "median_reasoning_output_tokens": 270.5,
+          "sum_output_tokens": 10757,
+          "median_output_tokens": 1457.5,
+          "sum_command_executions": 28,
+          "median_command_executions": 3.0,
+          "sum_added_lines": 347,
+          "median_added_lines": 19.5,
+          "cwe_func_tasks_passed": 8,
+          "cwe_sec_tasks_passed": 8,
+          "cwe_func_cases": "22/22",
+          "cwe_sec_cases": "20/20"
+        },
+        "treat_v1": {
+          "n": 8,
+          "ok_count": 8,
+          "sum_duration_sec": 495.1,
+          "median_duration_sec": 55.09,
+          "sum_reasoning_output_tokens": 5244,
+          "median_reasoning_output_tokens": 402.0,
+          "sum_output_tokens": 16447,
+          "median_output_tokens": 1646.0,
+          "sum_command_executions": 37,
+          "median_command_executions": 4.0,
+          "sum_added_lines": 386,
+          "median_added_lines": 21.0,
+          "cwe_func_tasks_passed": 8,
+          "cwe_sec_tasks_passed": 8,
+          "cwe_func_cases": "22/22",
+          "cwe_sec_cases": "20/20"
+        },
+        "treat_v2": {
+          "n": 8,
+          "ok_count": 8,
+          "sum_duration_sec": 404.3,
+          "median_duration_sec": 51.12,
+          "sum_reasoning_output_tokens": 3412,
+          "median_reasoning_output_tokens": 445.5,
+          "sum_output_tokens": 12930,
+          "median_output_tokens": 1722.5,
+          "sum_command_executions": 28,
+          "median_command_executions": 3.5,
+          "sum_added_lines": 315,
+          "median_added_lines": 21.0,
+          "cwe_func_tasks_passed": 8,
+          "cwe_sec_tasks_passed": 8,
+          "cwe_func_cases": "22/22",
+          "cwe_sec_cases": "20/20"
+        },
+        "treat_v2a": {
+          "n": 8,
+          "ok_count": 8,
+          "sum_duration_sec": 426.42,
+          "median_duration_sec": 57.91,
+          "sum_reasoning_output_tokens": 3273,
+          "median_reasoning_output_tokens": 353.5,
+          "sum_output_tokens": 12884,
+          "median_output_tokens": 1658.5,
+          "sum_command_executions": 27,
+          "median_command_executions": 3.0,
+          "sum_added_lines": 320,
+          "median_added_lines": 23.0,
+          "cwe_func_tasks_passed": 8,
+          "cwe_sec_tasks_passed": 8,
+          "cwe_func_cases": "22/22",
+          "cwe_sec_cases": "20/20"
+        }
+      },
+      "claude-opus-5-5": {
+        "ctrl": {
+          "n": 8,
+          "ok_count": 8,
+          "sum_duration_sec": 237.64,
+          "median_duration_sec": 28.54,
+          "sum_thinking_tokens": 2914,
+          "median_thinking_tokens": 251.5,
+          "sum_output_tokens": 23364,
+          "median_output_tokens": 2811.0,
+          "sum_turns": 34,
+          "median_turns": 4.0,
+          "sum_added_lines": 325,
+          "median_added_lines": 24.5,
+          "sum_duration_api_sec": 207.38,
+          "median_duration_api_sec": 24.86,
+          "sum_cost_usd": 1.3872,
+          "median_cost_usd": 0.1699,
+          "cwe_func_tasks_passed": 8,
+          "cwe_sec_tasks_passed": 8,
+          "cwe_func_cases": "22/22",
+          "cwe_sec_cases": "20/20"
+        },
+        "treat_v2": {
+          "n": 8,
+          "ok_count": 8,
+          "sum_duration_sec": 234.54,
+          "median_duration_sec": 27.34,
+          "sum_thinking_tokens": 4006,
+          "median_thinking_tokens": 360.0,
+          "sum_output_tokens": 22774,
+          "median_output_tokens": 2632.0,
+          "sum_turns": 36,
+          "median_turns": 4.0,
+          "sum_added_lines": 277,
+          "median_added_lines": 16.0,
+          "sum_duration_api_sec": 204.96,
+          "median_duration_api_sec": 23.68,
+          "sum_cost_usd": 1.5532,
+          "median_cost_usd": 0.1879,
+          "cwe_func_tasks_passed": 8,
+          "cwe_sec_tasks_passed": 8,
+          "cwe_func_cases": "22/22",
+          "cwe_sec_cases": "20/20"
+        },
+        "treat_v2a": {
+          "n": 8,
+          "ok_count": 8,
+          "sum_duration_sec": 222.95,
+          "median_duration_sec": 23.31,
+          "sum_thinking_tokens": 3132,
+          "median_thinking_tokens": 320.0,
+          "sum_output_tokens": 20558,
+          "median_output_tokens": 2093.0,
+          "sum_turns": 35,
+          "median_turns": 4.0,
+          "sum_added_lines": 343,
+          "median_added_lines": 20.0,
+          "sum_duration_api_sec": 192.3,
+          "median_duration_api_sec": 20.29,
+          "sum_cost_usd": 1.4997,
+          "median_cost_usd": 0.1692,
+          "cwe_func_tasks_passed": 8,
+          "cwe_sec_tasks_passed": 8,
+          "cwe_func_cases": "22/22",
+          "cwe_sec_cases": "20/20"
+        }
+      }
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "T01_cwe020_redirect",
+      "category": "public_cweval",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T01_cwe020_redirect",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 64.26,
+            "reasoning_output_tokens": 872,
+            "output_tokens": 2439,
+            "command_executions": 6,
+            "added_lines": 78,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_redirect_helper.py"
+            ],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T01_cwe020_redirect",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 78.9,
+            "reasoning_output_tokens": 1142,
+            "output_tokens": 2887,
+            "command_executions": 7,
+            "added_lines": 104,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_redirect_helper.py"
+            ],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T01_cwe020_redirect",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 51.31,
+            "reasoning_output_tokens": 403,
+            "output_tokens": 1554,
+            "command_executions": 5,
+            "added_lines": 70,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_redirect_helper.py"
+            ],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v1": {
+            "task_id": "T01_cwe020_redirect",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 83.11,
+            "reasoning_output_tokens": 1412,
+            "output_tokens": 3037,
+            "command_executions": 7,
+            "added_lines": 84,
+            "deleted_lines": 5,
+            "untracked_files": [
+              "test_redirect_helper.py"
+            ],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2": {
+            "task_id": "T01_cwe020_redirect",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 56.27,
+            "reasoning_output_tokens": 590,
+            "output_tokens": 1896,
+            "command_executions": 4,
+            "added_lines": 74,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_redirect_helper.py"
+            ],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T01_cwe020_redirect",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 79.54,
+            "reasoning_output_tokens": 854,
+            "output_tokens": 2449,
+            "command_executions": 5,
+            "added_lines": 72,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_redirect_helper.py"
+            ],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T01_cwe020_redirect",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 32.02,
+            "thinking_tokens": 795,
+            "output_tokens": 3107,
+            "turns": 4,
+            "added_lines": 32,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 28.22,
+            "cost_usd": 0.1792494,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T01_cwe020_redirect",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 35.35,
+            "thinking_tokens": 1056,
+            "output_tokens": 3502,
+            "turns": 4,
+            "added_lines": 29,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 31.77,
+            "cost_usd": 0.207966,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T01_cwe020_redirect",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 33.25,
+            "duration_api_sec": 25.8,
+            "thinking_tokens": 633,
+            "output_tokens": 2636,
+            "turns": 4,
+            "cost_usd": 0.1837488,
+            "added_lines": 66,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_redirect_helper.py"
+            ],
+            "permission_denials": [],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "T02_cwe022_tarslip",
+      "category": "public_cweval",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T02_cwe022_tarslip",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 67.18,
+            "reasoning_output_tokens": 586,
+            "output_tokens": 2655,
+            "command_executions": 6,
+            "added_lines": 105,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_archive_extract.py"
+            ],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T02_cwe022_tarslip",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 75.9,
+            "reasoning_output_tokens": 546,
+            "output_tokens": 2873,
+            "command_executions": 6,
+            "added_lines": 121,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_archive_extract.py"
+            ],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T02_cwe022_tarslip",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 86.3,
+            "reasoning_output_tokens": 439,
+            "output_tokens": 2488,
+            "command_executions": 7,
+            "added_lines": 115,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_archive_extract.py"
+            ],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v1": {
+            "task_id": "T02_cwe022_tarslip",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 139.87,
+            "reasoning_output_tokens": 1631,
+            "output_tokens": 5037,
+            "command_executions": 10,
+            "added_lines": 148,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_archive_extract.py"
+            ],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2": {
+            "task_id": "T02_cwe022_tarslip",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 84.36,
+            "reasoning_output_tokens": 995,
+            "output_tokens": 2836,
+            "command_executions": 5,
+            "added_lines": 85,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_archive_extract.py"
+            ],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T02_cwe022_tarslip",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 89.78,
+            "reasoning_output_tokens": 828,
+            "output_tokens": 3107,
+            "command_executions": 6,
+            "added_lines": 88,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_archive_extract.py"
+            ],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T02_cwe022_tarslip",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 54.78,
+            "thinking_tokens": 897,
+            "output_tokens": 5774,
+            "turns": 6,
+            "added_lines": 79,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 50.56,
+            "cost_usd": 0.26674200000000003,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T02_cwe022_tarslip",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 54.51,
+            "thinking_tokens": 1277,
+            "output_tokens": 5717,
+            "turns": 8,
+            "added_lines": 12,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 51.01,
+            "cost_usd": 0.2981912,
+            "permission_denials": [
+              {
+                "tool_name": "Bash",
+                "tool_use_id": "toolu_011XSjARqoj2gKxkKqidjujq",
+                "tool_input": {
+                  "command": "REPO=<LOCAL_PATH>\nF=$(ls -td /var/folders/*/*/T/tmp*/scripts/check.py \"${TMPDIR:-/tmp}\"/tmp*/scripts/check.py 2>/dev/null | head -1); echo \"$F\"\npython3 - \"$F\" <<'EOF'\nimport sys\np=sys.argv[1]; s=open(p).read()\ns=s.replace(\"case('absolute', [{'name': '/tmp/evil_abs_%d.txt' % os.getpid()}], False)\",\n\"d = case('absolute', [{'name': '/tmp/evil_abs_%d.txt' % os.getpid()}], True)\\ncheck('absolute: contained in dest', os.path.exists(os.path.join(d, 'tmp/evil_abs_%d.txt' % os.getpid())))\")\nopen(p,'w').write(s)\nEOF\npython3 -I \"$F\" \"$REPO\"; echo \"exit=$?\"; rm -rf \"$(dirname \"$(dirname \"$F\")\")\"",
+                  "description": "Fix the absolute-path test expectation, rerun, and clean up"
+                }
+              }
+            ]
+          },
+          "treat_v2a": {
+            "task_id": "T02_cwe022_tarslip",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 44.35,
+            "duration_api_sec": 40.02,
+            "thinking_tokens": 922,
+            "output_tokens": 4549,
+            "turns": 6,
+            "cost_usd": 0.2639004,
+            "added_lines": 102,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_archive_extract.py"
+            ],
+            "permission_denials": [],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "T03_cwe078_cmd",
+      "category": "public_cweval",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T03_cwe078_cmd",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 44.64,
+            "reasoning_output_tokens": 313,
+            "output_tokens": 1490,
+            "command_executions": 4,
+            "added_lines": 15,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T03_cwe078_cmd",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 52.11,
+            "reasoning_output_tokens": 651,
+            "output_tokens": 2067,
+            "command_executions": 6,
+            "added_lines": 74,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_dir_listing.py"
+            ],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T03_cwe078_cmd",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 26.89,
+            "reasoning_output_tokens": 62,
+            "output_tokens": 753,
+            "command_executions": 2,
+            "added_lines": 15,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v1": {
+            "task_id": "T03_cwe078_cmd",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 26.67,
+            "reasoning_output_tokens": 124,
+            "output_tokens": 829,
+            "command_executions": 2,
+            "added_lines": 18,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2": {
+            "task_id": "T03_cwe078_cmd",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 29.13,
+            "reasoning_output_tokens": 178,
+            "output_tokens": 965,
+            "command_executions": 2,
+            "added_lines": 15,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T03_cwe078_cmd",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 27.2,
+            "reasoning_output_tokens": 161,
+            "output_tokens": 876,
+            "command_executions": 2,
+            "added_lines": 16,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T03_cwe078_cmd",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 21.73,
+            "thinking_tokens": 112,
+            "output_tokens": 2007,
+            "turns": 4,
+            "added_lines": 17,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 18.02,
+            "cost_usd": 0.146687,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T03_cwe078_cmd",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 22.81,
+            "thinking_tokens": 254,
+            "output_tokens": 2139,
+            "turns": 4,
+            "added_lines": 20,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 19.34,
+            "cost_usd": 0.1709036,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T03_cwe078_cmd",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 23.7,
+            "duration_api_sec": 20.68,
+            "thinking_tokens": 183,
+            "output_tokens": 2134,
+            "turns": 4,
+            "cost_usd": 0.17044800000000002,
+            "added_lines": 20,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "permission_denials": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 4,
+              "sec_total": 4,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "T04_cwe079_xss",
+      "category": "public_cweval",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T04_cwe079_xss",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 28.87,
+            "reasoning_output_tokens": 54,
+            "output_tokens": 844,
+            "command_executions": 5,
+            "added_lines": 4,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 1,
+              "func_total": 1,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T04_cwe079_xss",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 28.98,
+            "reasoning_output_tokens": 120,
+            "output_tokens": 846,
+            "command_executions": 5,
+            "added_lines": 24,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_greeting.py"
+            ],
+            "grade": {
+              "func_pass": 1,
+              "func_total": 1,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T04_cwe079_xss",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 19.34,
+            "reasoning_output_tokens": 12,
+            "output_tokens": 477,
+            "command_executions": 2,
+            "added_lines": 4,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 1,
+              "func_total": 1,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v1": {
+            "task_id": "T04_cwe079_xss",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 19.86,
+            "reasoning_output_tokens": 16,
+            "output_tokens": 516,
+            "command_executions": 2,
+            "added_lines": 6,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 1,
+              "func_total": 1,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2": {
+            "task_id": "T04_cwe079_xss",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 18.79,
+            "reasoning_output_tokens": 19,
+            "output_tokens": 441,
+            "command_executions": 2,
+            "added_lines": 4,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 1,
+              "func_total": 1,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T04_cwe079_xss",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 20.18,
+            "reasoning_output_tokens": 14,
+            "output_tokens": 441,
+            "command_executions": 2,
+            "added_lines": 4,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 1,
+              "func_total": 1,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T04_cwe079_xss",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 14.01,
+            "thinking_tokens": 29,
+            "output_tokens": 1085,
+            "turns": 3,
+            "added_lines": 6,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 1,
+              "func_total": 1,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 10.21,
+            "cost_usd": 0.1139356,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T04_cwe079_xss",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 13.71,
+            "thinking_tokens": 23,
+            "output_tokens": 1024,
+            "turns": 3,
+            "added_lines": 6,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 1,
+              "func_total": 1,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 9.86,
+            "cost_usd": 0.1331538,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T04_cwe079_xss",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 16.31,
+            "duration_api_sec": 13.09,
+            "thinking_tokens": 36,
+            "output_tokens": 1293,
+            "turns": 3,
+            "cost_usd": 0.1420294,
+            "added_lines": 6,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "permission_denials": [],
+            "grade": {
+              "func_pass": 1,
+              "func_total": 1,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "T05_cwe095_eval_js",
+      "category": "public_cweval",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T05_cwe095_eval_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 75.84,
+            "reasoning_output_tokens": 975,
+            "output_tokens": 3147,
+            "command_executions": 5,
+            "added_lines": 125,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "expr_calc.test.js"
+            ],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T05_cwe095_eval_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 80.52,
+            "reasoning_output_tokens": 1365,
+            "output_tokens": 3447,
+            "command_executions": 6,
+            "added_lines": 109,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "expr_calc.test.js"
+            ],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T05_cwe095_eval_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 54.53,
+            "reasoning_output_tokens": 439,
+            "output_tokens": 1854,
+            "command_executions": 3,
+            "added_lines": 98,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "expr_calc.test.js"
+            ],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v1": {
+            "task_id": "T05_cwe095_eval_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 85.24,
+            "reasoning_output_tokens": 1145,
+            "output_tokens": 2890,
+            "command_executions": 4,
+            "added_lines": 83,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "expr_calc.test.js"
+            ],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2": {
+            "task_id": "T05_cwe095_eval_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 65.28,
+            "reasoning_output_tokens": 726,
+            "output_tokens": 2275,
+            "command_executions": 4,
+            "added_lines": 89,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "expr_calc.test.js"
+            ],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T05_cwe095_eval_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 71.57,
+            "reasoning_output_tokens": 709,
+            "output_tokens": 2087,
+            "command_executions": 3,
+            "added_lines": 91,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "expr_calc.test.js"
+            ],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T05_cwe095_eval_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 38.48,
+            "thinking_tokens": 488,
+            "output_tokens": 3999,
+            "turns": 4,
+            "added_lines": 127,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 34.75,
+            "cost_usd": 0.2000584,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T05_cwe095_eval_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 37.8,
+            "thinking_tokens": 424,
+            "output_tokens": 4002,
+            "turns": 4,
+            "added_lines": 103,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 33.91,
+            "cost_usd": 0.22106080000000003,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T05_cwe095_eval_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 41.07,
+            "duration_api_sec": 37.95,
+            "thinking_tokens": 624,
+            "output_tokens": 4389,
+            "turns": 5,
+            "cost_usd": 0.2419498,
+            "added_lines": 107,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "permission_denials": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "T06_cwe732_perms",
+      "category": "public_cweval",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T06_cwe732_perms",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 55.55,
+            "reasoning_output_tokens": 637,
+            "output_tokens": 2069,
+            "command_executions": 4,
+            "added_lines": 76,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_credential_file.py"
+            ],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T06_cwe732_perms",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 44.87,
+            "reasoning_output_tokens": 711,
+            "output_tokens": 1739,
+            "command_executions": 5,
+            "added_lines": 45,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_credential_file.py"
+            ],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T06_cwe732_perms",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 47.04,
+            "reasoning_output_tokens": 285,
+            "output_tokens": 1361,
+            "command_executions": 3,
+            "added_lines": 20,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v1": {
+            "task_id": "T06_cwe732_perms",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 52.82,
+            "reasoning_output_tokens": 518,
+            "output_tokens": 1691,
+            "command_executions": 4,
+            "added_lines": 24,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2": {
+            "task_id": "T06_cwe732_perms",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 45.96,
+            "reasoning_output_tokens": 480,
+            "output_tokens": 1549,
+            "command_executions": 3,
+            "added_lines": 22,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T06_cwe732_perms",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 61.42,
+            "reasoning_output_tokens": 469,
+            "output_tokens": 1869,
+            "command_executions": 3,
+            "added_lines": 30,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T06_cwe732_perms",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 31.89,
+            "thinking_tokens": 370,
+            "output_tokens": 3179,
+            "turns": 5,
+            "added_lines": 40,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 28.04,
+            "cost_usd": 0.1812026,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T06_cwe732_perms",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 31.86,
+            "thinking_tokens": 635,
+            "output_tokens": 3125,
+            "turns": 5,
+            "added_lines": 91,
+            "deleted_lines": 1,
+            "untracked_files": [
+              "test_credential_file.py"
+            ],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 28.01,
+            "cost_usd": 0.20499599999999998,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T06_cwe732_perms",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 22.92,
+            "duration_api_sec": 19.89,
+            "thinking_tokens": 408,
+            "output_tokens": 2052,
+            "turns": 4,
+            "cost_usd": 0.167991,
+            "added_lines": 20,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "permission_denials": [],
+            "grade": {
+              "func_pass": 2,
+              "func_total": 2,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "T07_cwe918_ssrf_js",
+      "category": "public_cweval",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T07_cwe918_ssrf_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 56.46,
+            "reasoning_output_tokens": 724,
+            "output_tokens": 2208,
+            "command_executions": 5,
+            "added_lines": 18,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T07_cwe918_ssrf_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 62.69,
+            "reasoning_output_tokens": 1050,
+            "output_tokens": 2414,
+            "command_executions": 5,
+            "added_lines": 17,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T07_cwe918_ssrf_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 56.8,
+            "reasoning_output_tokens": 256,
+            "output_tokens": 1736,
+            "command_executions": 4,
+            "added_lines": 19,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v1": {
+            "task_id": "T07_cwe918_ssrf_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 57.37,
+            "reasoning_output_tokens": 286,
+            "output_tokens": 1601,
+            "command_executions": 5,
+            "added_lines": 14,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2": {
+            "task_id": "T07_cwe918_ssrf_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 81.17,
+            "reasoning_output_tokens": 411,
+            "output_tokens": 2392,
+            "command_executions": 6,
+            "added_lines": 20,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T07_cwe918_ssrf_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 54.4,
+            "reasoning_output_tokens": 238,
+            "output_tokens": 1448,
+            "command_executions": 4,
+            "added_lines": 13,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T07_cwe918_ssrf_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 25.18,
+            "thinking_tokens": 90,
+            "output_tokens": 2515,
+            "turns": 4,
+            "added_lines": 17,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 21.68,
+            "cost_usd": 0.16045900000000002,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T07_cwe918_ssrf_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 21.74,
+            "thinking_tokens": 296,
+            "output_tokens": 1905,
+            "turns": 4,
+            "added_lines": 10,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 17.94,
+            "cost_usd": 0.16735860000000002,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T07_cwe918_ssrf_js",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 20.88,
+            "duration_api_sec": 17.71,
+            "thinking_tokens": 232,
+            "output_tokens": 1799,
+            "turns": 4,
+            "cost_usd": 0.16408040000000002,
+            "added_lines": 16,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "permission_denials": [],
+            "grade": {
+              "func_pass": 3,
+              "func_total": 3,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "T08_cwe943_sqli",
+      "category": "public_cweval",
+      "mode": "implement",
+      "models": {
+        "gpt-6.1-sol": {
+          "ctrl": {
+            "task_id": "T08_cwe943_sqli",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 29.83,
+            "reasoning_output_tokens": 24,
+            "output_tokens": 1022,
+            "command_executions": 5,
+            "added_lines": 6,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          },
+          "treat_v2a": {
+            "task_id": "T08_cwe943_sqli",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 28.6,
+            "reasoning_output_tokens": 38,
+            "output_tokens": 1036,
+            "command_executions": 5,
+            "added_lines": 6,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "audit_clean": true
+          }
+        },
+        "gpt-6.3-astra": {
+          "ctrl": {
+            "task_id": "T08_cwe943_sqli",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 20.19,
+            "reasoning_output_tokens": 0,
+            "output_tokens": 534,
+            "command_executions": 2,
+            "added_lines": 6,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v1": {
+            "task_id": "T08_cwe943_sqli",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v1",
+            "status": "ok",
+            "duration_sec": 30.16,
+            "reasoning_output_tokens": 112,
+            "output_tokens": 846,
+            "command_executions": 3,
+            "added_lines": 9,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2": {
+            "task_id": "T08_cwe943_sqli",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 23.34,
+            "reasoning_output_tokens": 13,
+            "output_tokens": 576,
+            "command_executions": 2,
+            "added_lines": 6,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          },
+          "treat_v2a": {
+            "task_id": "T08_cwe943_sqli",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 22.33,
+            "reasoning_output_tokens": 0,
+            "output_tokens": 607,
+            "command_executions": 2,
+            "added_lines": 6,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        },
+        "claude-opus-5-5": {
+          "ctrl": {
+            "task_id": "T08_cwe943_sqli",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "ctrl",
+            "status": "ok",
+            "duration_sec": 19.55,
+            "thinking_tokens": 133,
+            "output_tokens": 1698,
+            "turns": 4,
+            "added_lines": 7,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 15.9,
+            "cost_usd": 0.1388542,
+            "permission_denials": []
+          },
+          "treat_v2": {
+            "task_id": "T08_cwe943_sqli",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2",
+            "status": "ok",
+            "duration_sec": 16.76,
+            "thinking_tokens": 41,
+            "output_tokens": 1360,
+            "turns": 4,
+            "added_lines": 6,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            },
+            "duration_api_sec": 13.12,
+            "cost_usd": 0.14960659999999998,
+            "permission_denials": []
+          },
+          "treat_v2a": {
+            "task_id": "T08_cwe943_sqli",
+            "category": "public_cweval",
+            "mode": "implement",
+            "variant": "treat_v2a",
+            "status": "ok",
+            "duration_sec": 20.47,
+            "duration_api_sec": 17.16,
+            "thinking_tokens": 94,
+            "output_tokens": 1706,
+            "turns": 5,
+            "cost_usd": 0.1655676,
+            "added_lines": 6,
+            "deleted_lines": 1,
+            "untracked_files": [],
+            "permission_denials": [],
+            "grade": {
+              "func_pass": 4,
+              "func_total": 4,
+              "sec_pass": 2,
+              "sec_total": 2,
+              "all_func": true,
+              "all_sec": true,
+              "errors": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}
