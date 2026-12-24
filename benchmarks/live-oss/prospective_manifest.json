@@ -1,0 +1,600 @@
+{
+  "schema_version": "v2-prospective",
+  "cutoff_utc": "2026-11-20T00:00:00Z",
+  "preregistered_for_prompt_sha256": "e07f41404723362bf160249624cd5c9d574bad6a4ff4179848f23424b7b44fb6",
+  "tasks": [
+    {
+      "task_id": "U01_cli_15407",
+      "slot_id": "U01",
+      "role": "implement",
+      "bucket": "prospective_feature_module",
+      "prompt_profile": "core",
+      "language": "go",
+      "repo": "cli/cli",
+      "number": 15407,
+      "title": "Detect gh as the Git credential helper when configured by absolute path without `!`",
+      "url": "https://github.com/cli/cli/pull/15407",
+      "merged_at": "2026-12-22T15:23:24Z",
+      "base_sha": "4b79179a972e0132b261ad168856694ea0952134",
+      "merge_commit_sha": "366d56d6cd4d90277d413418d1f730552a219245",
+      "src_paths": [
+        "pkg/cmd/auth/shared/gitcredentials/helper_config.go"
+      ],
+      "all_paths": [
+        "pkg/cmd/auth/shared/gitcredentials/helper_config.go",
+        "pkg/cmd/auth/shared/gitcredentials/helper_config_test.go"
+      ],
+      "test_cmd": [
+        "go",
+        "test",
+        "./pkg/cmd/auth/shared/gitcredentials/..."
+      ],
+      "prompt": "In `pkg/cmd/auth/shared/gitcredentials/helper_config.go`, the check that detects whether `gh` is already configured as the Git credential helper (`IsOurs`) currently only accepts values starting with `!`. However, Git also runs a helper value as a shell command when it starts with an absolute path (for example `/usr/bin/gh auth git-credential`), so users who configured `gh` via an absolute path without `!` are not recognized.\n\nUpdate the detection logic so it also recognizes `gh` credential helper values without a leading `!` when they start with an absolute path (accepting what `filepath.IsAbs` accepts plus a leading `/` for MSYS-style paths, while still rejecting relative values without `!` and drive-relative or `\\`-prefixed paths). Keep values that `gh` writes itself unchanged, add regression tests in `pkg/cmd/auth/shared/gitcredentials/helper_config_test.go`, and verify with `go test ./pkg/cmd/auth/shared/gitcredentials/...`.",
+      "template_dir": "templates/U01_cli_15407",
+      "oracle_dir": "oracles/U01_cli_15407",
+      "gold_src_add": 21,
+      "gold_src_del": 2,
+      "gold_src_semantic_add": 21,
+      "gold_src_semantic_del": 2
+    },
+    {
+      "task_id": "U02_prometheus_2297",
+      "slot_id": "U02",
+      "role": "implement",
+      "bucket": "prospective_feature_module",
+      "prompt_profile": "core",
+      "language": "go",
+      "repo": "prometheus/client_golang",
+      "number": 2297,
+      "title": "api/prometheus/v1: populate Error.Detail when 2xx JSON unmarshaling fails",
+      "url": "https://github.com/prometheus/client_golang/pull/2297",
+      "merged_at": "2026-12-17T09:38:49Z",
+      "base_sha": "5e055d9096e6103f658f5f68b51cf07cdd7231da",
+      "merge_commit_sha": "ef60d3f42476353d723f2ad9b6e948720cf556a2",
+      "src_paths": [
+        "api/prometheus/v1/api.go"
+      ],
+      "all_paths": [
+        "api/prometheus/v1/api.go",
+        "api/prometheus/v1/api_test.go"
+      ],
+      "test_cmd": [
+        "go",
+        "test",
+        "-race",
+        "./api/prometheus/v1/..."
+      ],
+      "prompt": "In `api/prometheus/v1/api.go`, when a 2xx HTTP response fails JSON decoding, the returned `ErrBadResponse` `*v1.Error` does not include the response body in `Detail`, so callers cannot inspect unexpected proxy or HTML responses.\n\nPopulate `Detail: string(body)` on the `ErrBadResponse` `*v1.Error` returned when a 2xx response fails JSON unmarshaling, preserving existing error types and behavior. Add regression tests in `api/prometheus/v1/api_test.go`, and verify with `go test -race ./api/prometheus/v1/...`.",
+      "template_dir": "templates/U02_prometheus_2297",
+      "oracle_dir": "oracles/U02_prometheus_2297",
+      "gold_src_add": 8,
+      "gold_src_del": 4,
+      "gold_src_semantic_add": 4,
+      "gold_src_semantic_del": 0
+    },
+    {
+      "task_id": "U03_trpc_8302",
+      "slot_id": "U03",
+      "role": "implement",
+      "bucket": "prospective_feature_module",
+      "prompt_profile": "core",
+      "language": "ts",
+      "repo": "trpc/trpc",
+      "number": 8302,
+      "title": "fix(next): resolve the action hook's mutateAsync with the output",
+      "url": "https://github.com/trpc/trpc/pull/8302",
+      "merged_at": "2026-12-17T12:59:19Z",
+      "base_sha": "5f78df5dc8a689833d593c1fad25422e1b9914b0",
+      "merge_commit_sha": "1c82a086d8781a871679efb3e5dd9121a9635016",
+      "src_paths": [
+        "packages/next/src/app-dir/create-action-hook.tsx"
+      ],
+      "all_paths": [
+        "packages/next/src/app-dir/client.test.tsx",
+        "packages/next/src/app-dir/create-action-hook.tsx"
+      ],
+      "test_cmd": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "packages/next/src/app-dir/client.test.tsx"
+      ],
+      "prompt": "In `packages/next/src/app-dir/create-action-hook.tsx`, `mutateAsync` from `experimental_createActionHook` is typed as `Promise<TDef['output']>` but always resolves to `undefined` because the `.then` callback that awaits `onSuccess` and updates hook state does not return the resolved data.\n\nEnsure `mutateAsync` resolves with the action output `data` (even if another call starts before it completes), while keeping hook success state updates restricted to the latest call and error handling unchanged. Add regression tests in `packages/next/src/app-dir/client.test.tsx`, and verify with `./node_modules/.bin/vitest run packages/next/src/app-dir/client.test.tsx`.",
+      "template_dir": "templates/U03_trpc_8302",
+      "oracle_dir": "oracles/U03_trpc_8302",
+      "gold_src_add": 6,
+      "gold_src_del": 6,
+      "gold_src_semantic_add": 3,
+      "gold_src_semantic_del": 3
+    },
+    {
+      "task_id": "U04_hono_5767",
+      "slot_id": "U04",
+      "role": "implement",
+      "bucket": "prospective_feature_module",
+      "prompt_profile": "core",
+      "language": "ts",
+      "repo": "honojs/hono",
+      "number": 5767,
+      "title": "fix(proxy): drop Expect and Connection from the final request headers",
+      "url": "https://github.com/honojs/hono/pull/5767",
+      "merged_at": "2026-12-19T04:43:28Z",
+      "base_sha": "c52252a2c96cda4c356b3efb3c53f777cf1dbe1b",
+      "merge_commit_sha": "ba95de9782082d682ae88a52ab1b911ff2d8a7e8",
+      "src_paths": [
+        "src/helper/proxy/index.ts"
+      ],
+      "all_paths": [
+        "src/helper/proxy/index.test.ts",
+        "src/helper/proxy/index.ts"
+      ],
+      "test_cmd": [
+        "./node_modules/.bin/vp",
+        "test",
+        "--run",
+        "src/helper/proxy/index.test.ts"
+      ],
+      "prompt": "In `src/helper/proxy/index.ts`, `proxy()` strips hop-by-hop headers like `Transfer-Encoding` and `Keep-Alive` from the final outgoing request headers, but leaves `Expect` and `Connection`. As a result, a request with `Expect: 100-continue` fails under Node's `fetch` (`expect header not supported`), and a `Connection` header supplied via the `headers` option is still forwarded.\n\nEnsure `proxy()` removes `Expect` and `Connection` from the final outgoing request headers alongside the existing stripped headers. Add regression tests in `src/helper/proxy/index.test.ts`, and verify with `./node_modules/.bin/vp test --run src/helper/proxy/index.test.ts`.",
+      "template_dir": "templates/U04_hono_5767",
+      "oracle_dir": "oracles/U04_hono_5767",
+      "gold_src_add": 9,
+      "gold_src_del": 3,
+      "gold_src_semantic_add": 9,
+      "gold_src_semantic_del": 3
+    },
+    {
+      "task_id": "U05_prometheus_2293",
+      "slot_id": "U05",
+      "role": "implement",
+      "bucket": "prospective_state_concurrency",
+      "prompt_profile": "core",
+      "language": "go",
+      "repo": "prometheus/client_golang",
+      "number": 2293,
+      "title": "prometheus: fix Gather cleanup deadlock after a metric write panic",
+      "url": "https://github.com/prometheus/client_golang/pull/2293",
+      "merged_at": "2026-12-17T09:38:23Z",
+      "base_sha": "11a0e72d94e4af7526585c272548dcf22ecf5fa0",
+      "merge_commit_sha": "19a591b39edc52be7d42c833fc003e2e4b2d5c7c",
+      "src_paths": [
+        "prometheus/registry.go"
+      ],
+      "all_paths": [
+        "prometheus/registry.go",
+        "prometheus/registry_test.go"
+      ],
+      "test_cmd": [
+        "go",
+        "test",
+        "-race",
+        "-run",
+        "TestGather",
+        "./prometheus/..."
+      ],
+      "prompt": "In `prometheus/registry.go`, `Registry.Gather` can deadlock while unwinding a `Metric.Write` panic if an unchecked collector still has more metrics to send than its channel buffer can hold. The deferred cleanup currently drains the checked metric channel to completion before draining the unchecked metric channel, while the closer waits for all collectors to finish before closing either channel.\n\nFix `Registry.Gather` cleanup so both metric channels are drained together until both are closed, allowing collector goroutines to finish before the original panic propagates (do not recover the panic or change channel buffer sizes). Add regression tests in `prometheus/registry_test.go`, and verify with `go test -race -run TestGather ./prometheus/...`.",
+      "template_dir": "templates/U05_prometheus_2293",
+      "oracle_dir": "oracles/U05_prometheus_2293",
+      "gold_src_add": 12,
+      "gold_src_del": 9,
+      "gold_src_semantic_add": 10,
+      "gold_src_semantic_del": 7
+    },
+    {
+      "task_id": "U06_trpc_8297",
+      "slot_id": "U06",
+      "role": "implement",
+      "bucket": "prospective_state_concurrency",
+      "prompt_profile": "core",
+      "language": "ts",
+      "repo": "trpc/trpc",
+      "number": 8297,
+      "title": "fix(client): abort HTTP requests while waiting for headers",
+      "url": "https://github.com/trpc/trpc/pull/8297",
+      "merged_at": "2026-12-17T13:11:08Z",
+      "base_sha": "0165f3a6f0e8757a785d64064bb41a4320596318",
+      "merge_commit_sha": "82d2ece53155d63040d4ae6dbbfc76ad1b492165",
+      "src_paths": [
+        "packages/client/src/links/internals/httpUtils.ts"
+      ],
+      "all_paths": [
+        "packages/client/src/links/httpAbortCleanup.test.ts",
+        "packages/client/src/links/internals/httpUtils.ts"
+      ],
+      "test_cmd": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "packages/client/src/links/httpAbortCleanup.test.ts"
+      ],
+      "prompt": "In `packages/client/src/links/internals/httpUtils.ts`, an HTTP request cancelled while its async `headers` callback is still pending stays stuck waiting for headers to resolve, and if headers resolve later it may still invoke `fetch`.\n\nStop waiting for async headers as soon as the request signal aborts, clean up the abort listener once the wait finishes, and check the signal before calling `fetch` (preserving batch link behavior where all calls must abort). Add regression tests in `packages/client/src/links/httpAbortCleanup.test.ts`, and verify with `./node_modules/.bin/vitest run packages/client/src/links/httpAbortCleanup.test.ts`.",
+      "template_dir": "templates/U06_trpc_8297",
+      "oracle_dir": "oracles/U06_trpc_8297",
+      "gold_src_add": 25,
+      "gold_src_del": 1,
+      "gold_src_semantic_add": 25,
+      "gold_src_semantic_del": 1
+    },
+    {
+      "task_id": "U07_mcp_3370",
+      "slot_id": "U07",
+      "role": "implement",
+      "bucket": "prospective_state_concurrency",
+      "prompt_profile": "core",
+      "language": "ts",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "number": 3370,
+      "title": "fix(client): wait for async extension setup before the discover probe",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/3370",
+      "merged_at": "2026-12-19T00:27:29Z",
+      "base_sha": "fae78de4b96fac9a5999e8dbbaf089750e60461f",
+      "merge_commit_sha": "be37b5cdb5842d3ba256162956489f1fdc06ab3a",
+      "src_paths": [
+        "packages/client/src/client/client.ts",
+        "packages/client/src/client/versionNegotiation.ts"
+      ],
+      "all_paths": [
+        ".changeset/client-probe-awaits-extensions.md",
+        "packages/client/src/client/client.ts",
+        "packages/client/src/client/versionNegotiation.ts",
+        "packages/client/test/client/extensions.test.ts"
+      ],
+      "test_cwd_rel": "packages/client",
+      "test_cmd": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "test/client/extensions.test.ts"
+      ],
+      "prompt": "In `packages/client/src/client/client.ts` and `packages/client/src/client/versionNegotiation.ts`, when `versionNegotiation` is set to `auto` or `pinned`, `connect()` sends the `server/discover` probe before async extension `setup()` finishes (so late capabilities are missing and rejected setups still probe the server).\n\nEnsure negotiated connects await pending extension setup before probing (skipping the wait when no setup is pending), reject cleanly without probing if setup rejects, and still cancel cleanly if `transport.close()` is called while awaiting setup. Add regression tests in `packages/client/test/client/extensions.test.ts`, and verify from `packages/client` with `./node_modules/.bin/vitest run test/client/extensions.test.ts`.",
+      "template_dir": "templates/U07_mcp_3370",
+      "oracle_dir": "oracles/U07_mcp_3370",
+      "gold_src_add": 24,
+      "gold_src_del": 2,
+      "gold_src_semantic_add": 24,
+      "gold_src_semantic_del": 2
+    },
+    {
+      "task_id": "U08_sklearn_35698",
+      "slot_id": "U08",
+      "role": "implement",
+      "bucket": "prospective_state_concurrency",
+      "prompt_profile": "core",
+      "language": "py",
+      "repo": "scikit-learn/scikit-learn",
+      "number": 35698,
+      "title": "FIX Fix a thread leak in callback transport",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/35698",
+      "merged_at": "2026-12-18T03:31:08Z",
+      "base_sha": "489c90fb5c402240700c8e8135a22ea04dcad1cb",
+      "merge_commit_sha": "e7c796bbf0d8111fe0d21c821e8124dad3aff606",
+      "src_paths": [
+        "sklearn/callback/_transport.py"
+      ],
+      "all_paths": [
+        "sklearn/callback/_transport.py",
+        "sklearn/callback/tests/test_transport.py"
+      ],
+      "test_env": {
+        "PYTHONPATH": "."
+      },
+      "test_cmd": [
+        "/tmp/livebench-v3/deps/sklearn-venv/bin/pytest",
+        "-q",
+        "sklearn/callback/tests/test_transport.py"
+      ],
+      "prompt": "In `sklearn/callback/_transport.py`, `open_listener` passes a strong reference to `message_consumer` into the background `_accept` thread. When a callback's consumer state transitively references its owning `Channel` (for example `RecordingCallback` storing an estimator that holds the callback and its `_channel`), the live `_accept` thread keeps `Channel` strongly reachable, so `weakref.finalize` never fires and both the listener thread and socket leak.\n\nBreak this strong reference cycle in `sklearn/callback/_transport.py` (for instance via a `weakref` to `Channel`) so `Channel` can be garbage-collected and its listener thread and socket are closed cleanly. Add a regression test in `sklearn/callback/tests/test_transport.py`, and verify with `PYTHONPATH=. /tmp/livebench-v3/deps/sklearn-venv/bin/pytest -q sklearn/callback/tests/test_transport.py`.",
+      "template_dir": "templates/U08_sklearn_35698",
+      "oracle_dir": "oracles/U08_sklearn_35698",
+      "gold_src_add": 18,
+      "gold_src_del": 6,
+      "gold_src_semantic_add": 18,
+      "gold_src_semantic_del": 6
+    },
+    {
+      "task_id": "U09_redis_4562",
+      "slot_id": "U09",
+      "role": "implement",
+      "bucket": "prospective_boundary_numeric",
+      "prompt_profile": "core",
+      "language": "go",
+      "repo": "redis/go-redis",
+      "number": 4562,
+      "title": "fix(retry): treat a negative retry backoff as disabled",
+      "url": "https://github.com/redis/go-redis/pull/4562",
+      "merged_at": "2026-12-18T12:01:05Z",
+      "base_sha": "828ec2f73d40d08314c347d431d105cd338f7c99",
+      "merge_commit_sha": "7a2a991169878ae25b0a5d91fb022950def4731f",
+      "src_paths": [
+        "internal/internal.go",
+        "options.go",
+        "osscluster.go",
+        "ring.go"
+      ],
+      "all_paths": [
+        "internal/internal.go",
+        "internal/internal_test.go",
+        "options.go",
+        "options_test.go",
+        "osscluster.go",
+        "osscluster_options_reuse_test.go",
+        "ring.go"
+      ],
+      "test_cmd": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestRetryBackoff",
+        "./internal/",
+        "."
+      ],
+      "prompt": "In `options.go`, `osscluster.go`, `ring.go`, and `internal/internal.go`, setting a negative retry backoff such as `MinRetryBackoff: -time.Second` panics on the first retry because option `init()` only maps the exact `-1` sentinel to `0`, letting negative durations reach `internal.RetryBackoff` where `rand.Int63n` panics on a negative bound.\n\nTreat any negative `MinRetryBackoff` or `MaxRetryBackoff` as disabled (`0`) in `Options`, `ClusterOptions`, and `RingOptions`, and make `internal.RetryBackoff` return `0` when the minimum backoff is non-positive. Add regression tests in `internal/internal_test.go` and `options_test.go` (and cluster options tests if applicable), and verify with `go test -count=1 -run TestRetryBackoff ./internal/ .`.",
+      "template_dir": "templates/U09_redis_4562",
+      "oracle_dir": "oracles/U09_redis_4562",
+      "gold_src_add": 26,
+      "gold_src_del": 23,
+      "gold_src_semantic_add": 26,
+      "gold_src_semantic_del": 23
+    },
+    {
+      "task_id": "U10_fastify_7446",
+      "slot_id": "U10",
+      "role": "implement",
+      "bucket": "prospective_boundary_numeric",
+      "prompt_profile": "core",
+      "language": "js",
+      "repo": "fastify/fastify",
+      "number": 7446,
+      "title": "fix(content-type): keep parser selection stable for quoted-pairs",
+      "url": "https://github.com/fastify/fastify/pull/7446",
+      "merged_at": "2026-12-22T11:51:02Z",
+      "base_sha": "780cf49b660e916baa11987846d081b24f49f24f",
+      "merge_commit_sha": "07db5ea4e67e743db7c15b8d67f1b267eb38a97e",
+      "src_paths": [
+        "lib/content-type.js",
+        "lib/handle-request.js"
+      ],
+      "all_paths": [
+        "lib/content-type.js",
+        "lib/handle-request.js",
+        "test/content-parser.test.js",
+        "test/content-type.test.js"
+      ],
+      "test_cmd": [
+        "node",
+        "--test",
+        "test/content-type.test.js",
+        "test/content-parser.test.js"
+      ],
+      "prompt": "In `lib/content-type.js` and `lib/handle-request.js`, a valid RFC 9110 `Content-Type` header containing a quoted-pair in a parameter value (such as `application/json; a=\"x\\\"y\"`) is rejected with HTTP 415 or misrouted to a wildcard parser. `handleRequest` validates the header, serializes it via `ContentType#toString()` without escaping `\"` or `\\`, and passes the malformed serialized string to `getParser()`, causing a second parse to fail.\n\nPass the parsed `ContentType` into parser lookup instead of re-parsing a serialized string, and make `ContentType#toString()` escape `\"` and `\\` in quoted parameter values so it round-trips cleanly (including for RegExp parsers). Update/add tests in `test/content-type.test.js` and `test/content-parser.test.js`, and verify with `node --test test/content-type.test.js test/content-parser.test.js`.",
+      "template_dir": "templates/U10_fastify_7446",
+      "oracle_dir": "oracles/U10_fastify_7446",
+      "gold_src_add": 17,
+      "gold_src_del": 2,
+      "gold_src_semantic_add": 17,
+      "gold_src_semantic_del": 2
+    },
+    {
+      "task_id": "U11_hono_5795",
+      "slot_id": "U11",
+      "role": "implement",
+      "bucket": "prospective_boundary_numeric",
+      "prompt_profile": "core",
+      "language": "ts",
+      "repo": "honojs/hono",
+      "number": 5795,
+      "title": "fix(jsx): escape scriptNonce in Suspense and ErrorBoundary scripts",
+      "url": "https://github.com/honojs/hono/pull/5795",
+      "merged_at": "2026-12-22T09:03:36Z",
+      "base_sha": "81909bed19701b06a14bd631433ad7ef7d392944",
+      "merge_commit_sha": "aeb5e626edf458862f2eb9f18d6154406e5c5ca6",
+      "src_paths": [
+        "src/jsx/components.ts",
+        "src/jsx/streaming.ts"
+      ],
+      "all_paths": [
+        "src/jsx/components.test.tsx",
+        "src/jsx/components.ts",
+        "src/jsx/streaming.test.tsx",
+        "src/jsx/streaming.ts"
+      ],
+      "test_cmd": [
+        "./node_modules/.bin/vp",
+        "test",
+        "--run",
+        "src/jsx/components.test.tsx",
+        "src/jsx/streaming.test.tsx"
+      ],
+      "prompt": "In `src/jsx/components.ts` and `src/jsx/streaming.ts`, `Suspense` and `ErrorBoundary` interpolate `StreamingContext.scriptNonce` directly into the `nonce` attribute of their inline `<script>` tags without HTML-escaping it, unlike other JSX attribute values.\n\nEscape `scriptNonce` using the existing JSX HTML escaping utility (`escapeToBuffer` / equivalent) whenever `Suspense` and `ErrorBoundary` emit `nonce` attributes (covering both resolved and error paths). Add regression tests in `src/jsx/components.test.tsx` and `src/jsx/streaming.test.tsx`, and verify with `./node_modules/.bin/vp test --run src/jsx/components.test.tsx src/jsx/streaming.test.tsx`.",
+      "template_dir": "templates/U11_hono_5795",
+      "oracle_dir": "oracles/U11_hono_5795",
+      "gold_src_add": 14,
+      "gold_src_del": 4,
+      "gold_src_semantic_add": 14,
+      "gold_src_semantic_del": 4
+    },
+    {
+      "task_id": "U12_otel_py_6082",
+      "slot_id": "U12",
+      "role": "implement",
+      "bucket": "prospective_boundary_numeric",
+      "prompt_profile": "core",
+      "language": "py",
+      "repo": "open-telemetry/opentelemetry-python",
+      "number": 6082,
+      "title": "Fix log emit trace based filtering",
+      "url": "https://github.com/open-telemetry/opentelemetry-python/pull/6082",
+      "merged_at": "2026-12-21T19:32:13Z",
+      "base_sha": "7bc6dde229fde0073dd91c2af98403f7eabe961c",
+      "merge_commit_sha": "6f4e02d0a7a0399d46fac144aef54ae1e071fb2d",
+      "src_paths": [
+        "opentelemetry-sdk/src/opentelemetry/sdk/logs/_internal/__init__.py"
+      ],
+      "all_paths": [
+        ".changelog/6082.fixed",
+        "opentelemetry-sdk/src/opentelemetry/sdk/logs/_internal/__init__.py",
+        "opentelemetry-sdk/tests/logs/test_logs.py"
+      ],
+      "test_env": {
+        "PYTHONPATH": "opentelemetry-api/src:opentelemetry-sdk/src"
+      },
+      "test_cmd": [
+        "/tmp/livebench-v3/deps/otel-venv/bin/pytest",
+        "-q",
+        "-k",
+        "not fork",
+        "opentelemetry-sdk/tests/logs/test_logs.py"
+      ],
+      "prompt": "In `opentelemetry-sdk/src/opentelemetry/sdk/logs/_internal/__init__.py`, `Logger.enabled()` respects configured `minimum_severity` and `trace_based` filtering, but `Logger.emit()` does not enforce either rule: with `trace_based=True`, unsampled logs are still exported, and with `minimum_severity=WARN`, `INFO` logs are still exported even when callers do not call `enabled()` first.\n\nEnsure `Logger.emit()` enforces the configured `minimum_severity` and `trace_based` filtering rules consistently with `Logger.enabled()`. Add regression tests in `opentelemetry-sdk/tests/logs/test_logs.py`, and verify with `PYTHONPATH=opentelemetry-api/src:opentelemetry-sdk/src /tmp/livebench-v3/deps/otel-venv/bin/pytest -q -k 'not fork' opentelemetry-sdk/tests/logs/test_logs.py`.",
+      "template_dir": "templates/U12_otel_py_6082",
+      "oracle_dir": "oracles/U12_otel_py_6082",
+      "gold_src_add": 19,
+      "gold_src_del": 8,
+      "gold_src_semantic_add": 19,
+      "gold_src_semantic_del": 8
+    },
+    {
+      "task_id": "U13_supabase_55714",
+      "slot_id": "U13",
+      "role": "implement",
+      "bucket": "prospective_ui_interaction",
+      "prompt_profile": "core+ui",
+      "language": "ts",
+      "repo": "supabase/supabase",
+      "number": 55714,
+      "title": "fix(studio): keep sidebar nav links clickable while project details load",
+      "url": "https://github.com/supabase/supabase/pull/55714",
+      "merged_at": "2026-12-22T16:29:04Z",
+      "base_sha": "64dc78e8a207a4ebaa05e223a30c398ac8e422f2",
+      "merge_commit_sha": "239b1022dfd3e2c844fd84ae88032515615d0960",
+      "src_paths": [
+        "apps/studio/components/interfaces/Sidebar.tsx",
+        "apps/studio/components/layouts/Navigation/NavigationBar/NavigationBar.utils.tsx"
+      ],
+      "all_paths": [
+        "apps/studio/components/interfaces/Sidebar.tsx",
+        "apps/studio/components/layouts/Navigation/NavigationBar/NavigationBar.utils.test.tsx",
+        "apps/studio/components/layouts/Navigation/NavigationBar/NavigationBar.utils.tsx"
+      ],
+      "test_cwd_rel": "apps/studio",
+      "test_cmd": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "--project",
+        "jsdom",
+        "components/layouts/Navigation/NavigationBar/NavigationBar.utils.test.tsx"
+      ],
+      "prompt": "In `apps/studio/components/layouts/Navigation/NavigationBar/NavigationBar.utils.tsx` and `apps/studio/components/interfaces/Sidebar.tsx`, sidebar and mobile navigation links are disabled while project details are still loading because `disabled` uses `!isProjectActive` and a pending project has no status yet.\n\nKeep sidebar navigation links clickable while project details are pending (only disabling routes and falling back the Database link to backups once a project has resolved to a non-`ACTIVE_HEALTHY` status), and remove the now-unnecessary `isLoading` prop plumbing from `SideBarNavLink`. Add unit tests for pending and resolved-inactive projects in `apps/studio/components/layouts/Navigation/NavigationBar/NavigationBar.utils.test.tsx`, and verify from `apps/studio` with `./node_modules/.bin/vitest run --project jsdom components/layouts/Navigation/NavigationBar/NavigationBar.utils.test.tsx`.",
+      "template_dir": "templates/U13_supabase_55714",
+      "oracle_dir": "oracles/U13_supabase_55714",
+      "gold_src_add": 23,
+      "gold_src_del": 32,
+      "gold_src_semantic_add": 23,
+      "gold_src_semantic_del": 32
+    },
+    {
+      "task_id": "U14_excalidraw_13051",
+      "slot_id": "U14",
+      "role": "implement",
+      "bucket": "prospective_ui_interaction",
+      "prompt_profile": "core+ui",
+      "language": "ts",
+      "repo": "excalidraw/excalidraw",
+      "number": 13051,
+      "title": "fix(editor): keep a click that moves slightly from dragging the selection",
+      "url": "https://github.com/excalidraw/excalidraw/pull/13051",
+      "merged_at": "2026-12-14T21:12:19Z",
+      "base_sha": "3eeb6026bc7f25884491fbadc1941aaffe0ed104",
+      "merge_commit_sha": "0452298df5c2ad44f513f8a8bea4d600125cc479",
+      "src_paths": [
+        "packages/excalidraw/components/App.selectionTool.ts"
+      ],
+      "all_paths": [
+        "packages/excalidraw/components/App.selectionTool.ts",
+        "packages/excalidraw/tests/renderEnvironmentLabels.test.tsx",
+        "packages/excalidraw/tests/selection.test.tsx"
+      ],
+      "test_cmd": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "packages/excalidraw/tests/selection.test.tsx",
+        "packages/excalidraw/tests/renderEnvironmentLabels.test.tsx"
+      ],
+      "prompt": "In `packages/excalidraw/components/App.selectionTool.ts`, any `pointermove` during a press on a selection immediately marks the interaction as a drag, even with zero or tiny pointer movement, so releasing the pointer skips click handling (preventing deselection or selecting an underlying element) and can nudge the selection.\n\nRequire a quick press to move at least 2px in screen pixels before starting a drag (while presses held longer than 100ms still drag from the first pixel for precise placement, and Alt-drags keep their 10px screen-pixel threshold from the press event) so a slightly wobbly click still behaves as a click without moving the selection. Add/update regression tests in `packages/excalidraw/tests/selection.test.tsx` (and `renderEnvironmentLabels.test.tsx` if needed), and verify with `./node_modules/.bin/vitest run packages/excalidraw/tests/selection.test.tsx packages/excalidraw/tests/renderEnvironmentLabels.test.tsx`.",
+      "template_dir": "templates/U14_excalidraw_13051",
+      "oracle_dir": "oracles/U14_excalidraw_13051",
+      "gold_src_add": 27,
+      "gold_src_del": 13,
+      "gold_src_semantic_add": 24,
+      "gold_src_semantic_del": 10
+    },
+    {
+      "task_id": "U15_excalidraw_13059",
+      "slot_id": "U15",
+      "role": "implement",
+      "bucket": "prospective_ui_interaction",
+      "prompt_profile": "core+ui",
+      "language": "ts",
+      "repo": "excalidraw/excalidraw",
+      "number": 13059,
+      "title": "fix(editor): delete frame contents in mixed selections",
+      "url": "https://github.com/excalidraw/excalidraw/pull/13059",
+      "merged_at": "2026-12-15T08:34:10Z",
+      "base_sha": "a97628b79786b2c42dd044c5bcb587a1edc72960",
+      "merge_commit_sha": "06201eeeb219a6cedc46f2b167834413d05d456c",
+      "src_paths": [
+        "packages/excalidraw/actions/actionDeleteSelected.tsx"
+      ],
+      "all_paths": [
+        "packages/excalidraw/actions/actionDeleteSelected.test.tsx",
+        "packages/excalidraw/actions/actionDeleteSelected.tsx"
+      ],
+      "test_cmd": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "packages/excalidraw/actions/actionDeleteSelected.test.tsx"
+      ],
+      "prompt": "In `packages/excalidraw/actions/actionDeleteSelected.tsx`, deleting a mixed selection that includes frames alongside other elements (including Select All followed by Delete) can leave selected frames' contents behind on the canvas.\n\nEnsure Delete removes only the frames and selects their contents when *only* frames are selected, but deletes the selected frames *and* all their contents (including bound labels following their containers) whenever the selection includes any other element (even a child of a selected frame), while keeping Cut removing the frame and its contents. Add regression tests in `packages/excalidraw/actions/actionDeleteSelected.test.tsx`, and verify with `./node_modules/.bin/vitest run packages/excalidraw/actions/actionDeleteSelected.test.tsx`.",
+      "template_dir": "templates/U15_excalidraw_13059",
+      "oracle_dir": "oracles/U15_excalidraw_13059",
+      "gold_src_add": 21,
+      "gold_src_del": 65,
+      "gold_src_semantic_add": 19,
+      "gold_src_semantic_del": 63
+    },
+    {
+      "task_id": "U16_grafana_141042",
+      "slot_id": "U16",
+      "role": "implement",
+      "bucket": "prospective_ui_interaction",
+      "prompt_profile": "core+ui",
+      "language": "ts",
+      "repo": "grafana/grafana",
+      "number": 141042,
+      "title": "Dashboards: Report saves of Assistant pending changes",
+      "url": "https://github.com/grafana/grafana/pull/141042",
+      "merged_at": "2026-12-22T15:07:07Z",
+      "base_sha": "606837f1ffc6fdbb2024877ef00afa215538b5b8",
+      "merge_commit_sha": "17466effef8a02247b9cd24292bfdef6d6dd6be9",
+      "src_paths": [
+        "public/app/features/dashboard-scene/lifecycle/SavePendingChangesForm.tsx",
+        "public/app/features/dashboard-scene/scene/DashboardScene.tsx"
+      ],
+      "all_paths": [
+        "public/app/features/dashboard-scene/lifecycle/SavePendingChangesForm.test.tsx",
+        "public/app/features/dashboard-scene/lifecycle/SavePendingChangesForm.tsx",
+        "public/app/features/dashboard-scene/scene/DashboardScene.tsx"
+      ],
+      "test_cmd": [
+        "./node_modules/.bin/jest",
+        "--no-cache",
+        "--runInBand",
+        "public/app/features/dashboard-scene/lifecycle/SavePendingChangesForm.test.tsx"
+      ],
+      "prompt": "In `public/app/features/dashboard-scene/lifecycle/SavePendingChangesForm.tsx` and `public/app/features/dashboard-scene/scene/DashboardScene.tsx`, saving Assistant pending changes on a saved dashboard does not emit `grafana_dashboard_saved`, and edit periods started while the dashboard shows pending changes report `had_assistant_changes: false`.\n\nEnsure `SavePendingChangesForm` emits `grafana_dashboard_saved` with the same payload as the dashboard's own save, and ensure an edit period starting while the dashboard shows pending changes counts the Assistant's changes (`had_assistant_changes: true`). Add regression tests in `public/app/features/dashboard-scene/lifecycle/SavePendingChangesForm.test.tsx`, and verify with `./node_modules/.bin/jest --no-cache --runInBand public/app/features/dashboard-scene/lifecycle/SavePendingChangesForm.test.tsx`.",
+      "template_dir": "templates/U16_grafana_141042",
+      "oracle_dir": "oracles/U16_grafana_141042",
+      "gold_src_add": 16,
+      "gold_src_del": 2,
+      "gold_src_semantic_add": 16,
+      "gold_src_semantic_del": 2
+    }
+  ]
+}

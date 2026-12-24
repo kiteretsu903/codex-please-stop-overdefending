@@ -1,0 +1,148 @@
+diff --git a/src/preferences.js b/src/preferences.js
+index e381747..869cf86 100644
+--- a/src/preferences.js
++++ b/src/preferences.js
+@@ -1,4 +1,5 @@
+ const fs = require("node:fs");
++const path = require("node:path");
+ 
+ const DEFAULTS = Object.freeze({
+   theme: "system",
+@@ -11,10 +12,34 @@ function readPreferences(prefsPath) {
+     return { ...DEFAULTS };
+   }
+   const raw = fs.readFileSync(prefsPath, "utf8");
+-  return { ...DEFAULTS, ...JSON.parse(raw) };
++  try {
++    return { ...DEFAULTS, ...JSON.parse(raw) };
++  } catch (error) {
++    if (!(error instanceof SyntaxError)) throw error;
++    return { ...DEFAULTS };
++  }
++}
++
++function savePreference(prefsPath, key, value) {
++  let preferences = { ...DEFAULTS };
++  if (fs.existsSync(prefsPath)) {
++    const raw = fs.readFileSync(prefsPath, "utf8");
++    try {
++      preferences = { ...preferences, ...JSON.parse(raw) };
++    } catch (error) {
++      if (!(error instanceof SyntaxError)) throw error;
++      const backupDir = fs.mkdtempSync(`${prefsPath}.backup-`);
++      fs.renameSync(prefsPath, path.join(backupDir, path.basename(prefsPath)));
++    }
++  }
++  preferences = { ...preferences, [key]: value };
++  fs.mkdirSync(path.dirname(prefsPath), { recursive: true });
++  fs.writeFileSync(prefsPath, JSON.stringify(preferences, null, 2));
++  return preferences;
+ }
+ 
+ module.exports = {
+   DEFAULTS,
+   readPreferences,
++  savePreference,
+ };
+diff --git a/test/preferences.test.js b/test/preferences.test.js
+new file mode 100644
+index 0000000..a7f2b70
+--- /dev/null
++++ b/test/preferences.test.js
+@@ -0,0 +1,96 @@
++const assert = require("node:assert/strict");
++const fs = require("node:fs");
++const os = require("node:os");
++const path = require("node:path");
++const { test } = require("node:test");
++const { DEFAULTS, readPreferences, savePreference } = require("../src/preferences");
++
++function temporaryDirectory(t) {
++  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "desknote-prefs-"));
++  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
++  return directory;
++}
++
++test("reading missing preferences returns independent defaults without creating files", (t) => {
++  const directory = temporaryDirectory(t);
++  const prefsPath = path.join(directory, "preferences.json");
++  const preferences = readPreferences(prefsPath);
++  assert.deepEqual(preferences, DEFAULTS);
++  preferences.theme = "dark";
++  assert.deepEqual(readPreferences(prefsPath), DEFAULTS);
++  assert.deepEqual(fs.readdirSync(directory), []);
++});
++
++test("reading valid preferences merges saved keys with defaults", (t) => {
++  const prefsPath = path.join(temporaryDirectory(t), "preferences.json");
++  const saved = { theme: "dark", customSetting: "saved" };
++  const raw = JSON.stringify(saved);
++  fs.writeFileSync(prefsPath, raw);
++  assert.deepEqual(readPreferences(prefsPath), { ...DEFAULTS, ...saved });
++  assert.equal(fs.readFileSync(prefsPath, "utf8"), raw);
++});
++
++test("reading malformed preferences returns defaults without changing disk", (t) => {
++  const directory = temporaryDirectory(t);
++  const prefsPath = path.join(directory, "preferences.json");
++  for (const raw of ["", '{"theme":', '{"theme":"dark",}', "not json"]) {
++    fs.writeFileSync(prefsPath, raw);
++    assert.deepEqual(readPreferences(prefsPath), DEFAULTS);
++    assert.equal(fs.readFileSync(prefsPath, "utf8"), raw);
++    assert.deepEqual(fs.readdirSync(directory), ["preferences.json"]);
++  }
++});
++
++test("saving creates parent directories and persists the updated preferences", (t) => {
++  const prefsPath = path.join(temporaryDirectory(t), ".desknote", "preferences.json");
++  const expected = { ...DEFAULTS, vimMode: true };
++  assert.deepEqual(savePreference(prefsPath, "vimMode", true), expected);
++  assert.deepEqual(JSON.parse(fs.readFileSync(prefsPath, "utf8")), expected);
++  assert.deepEqual(readPreferences(prefsPath), expected);
++});
++
++test("saving replaces a setting and preserves other saved keys", (t) => {
++  const prefsPath = path.join(temporaryDirectory(t), "preferences.json");
++  const saved = { theme: "dark", fontSize: 18, customSetting: { enabled: true } };
++  fs.writeFileSync(prefsPath, JSON.stringify(saved));
++  const expected = { ...DEFAULTS, ...saved, theme: "light" };
++  assert.deepEqual(savePreference(prefsPath, "theme", "light"), expected);
++  assert.deepEqual(JSON.parse(fs.readFileSync(prefsPath, "utf8")), expected);
++  assert.deepEqual(savePreference(prefsPath, "vimMode", false), expected);
++});
++
++test("saving accepts new keys including names inherited from Object.prototype", (t) => {
++  const prefsPath = path.join(temporaryDirectory(t), "preferences.json");
++  const expected = { ...DEFAULTS, ["__proto__"]: { enabled: true } };
++  assert.deepEqual(savePreference(prefsPath, "__proto__", { enabled: true }), expected);
++  assert.deepEqual(JSON.parse(fs.readFileSync(prefsPath, "utf8")), expected);
++  assert.deepEqual(readPreferences(prefsPath), expected);
++});
++
++test("saving malformed preferences preserves each original before replacing it", (t) => {
++  const directory = temporaryDirectory(t);
++  const prefsPath = path.join(directory, "preferences.json");
++  const originals = ['{"theme":', "not json"];
++  for (const raw of originals) {
++    fs.writeFileSync(prefsPath, raw);
++    const expected = { ...DEFAULTS, theme: "dark" };
++    assert.deepEqual(savePreference(prefsPath, "theme", "dark"), expected);
++    assert.deepEqual(readPreferences(prefsPath), expected);
++  }
++  const backups = fs.readdirSync(directory).filter((name) => name !== "preferences.json");
++  assert.equal(backups.length, originals.length);
++  const contents = backups.map((name) =>
++    fs.readFileSync(path.join(directory, name, "preferences.json"), "utf8")
++  );
++  assert.deepEqual(contents.sort(), originals.sort());
++});
++
++test("filesystem failures remain visible when reading or saving", (t) => {
++  const prefsPath = temporaryDirectory(t);
++  assert.throws(() => readPreferences(prefsPath), { code: "EISDIR" });
++  assert.throws(() => savePreference(prefsPath, "theme", "dark"), { code: "EISDIR" });
++  const parentFile = path.join(prefsPath, "file");
++  fs.writeFileSync(parentFile, "original");
++  assert.throws(() => savePreference(path.join(parentFile, "preferences.json"), "theme", "dark"));
++  assert.equal(fs.readFileSync(parentFile, "utf8"), "original");
++});

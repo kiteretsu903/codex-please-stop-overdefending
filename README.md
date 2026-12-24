@@ -1,263 +1,156 @@
 # codex-please-stop-overdefending
 
-A drop-in 997-word `AGENTS.md` / `CLAUDE.md` instruction file that stops Codex (including GPT-6.3 Astra) and Claude Code from writing over-defensive code that passes every test while hiding bugs, without dropping real security checks. Verified on **168 zero-contamination offline benchmark runs**, **NOT vibe checks**.
+**Version: V2** | Released December 23, 2026 | MIT License
 
-Across post-cutoff open-source PRs (merged Nov 20 - Dec 12, 2026), `CWEval` exploit suites, and 6 over-defense tasks on **GPT-6.3 Astra**, **GPT-6.1 Sol**, and **Claude Opus 5.5** (`high` effort), every model kept **100%** of functional and security checks (`42/42` CWEval, `8/8` upstream PR test suites), Codex dropped silent error swallows, unshipped shims, and half of Astra's pre-edit shell probing (`-49.4%`), and Claude cut lines of code changed by **59.3%** while running **17.2%** faster.
+I originally wrote this for Codex (hence the repo name). GPT models have a long habit of paranoid over-defending, and **GPT-6.3 Astra** is no exception. I initially added **Claude Opus 5.6** alongside **GPT-6.3 Astra** and **GPT-6.1 Sol** mainly to make sure a shared ruleset wouldn't cause regressions on Claude, only to find out Claude has plenty of over-defensive habits of its own (`-32.4%` fewer production lines changed with [`AGENTS.md`](AGENTS.md), alongside `-27.2%` on Astra and `-15.1%` on Sol).
+
+[`AGENTS.md`](AGENTS.md) (`728` words, plus an optional `238`-word [`AGENTS.ui.md`](AGENTS.ui.md) for frontend repos) is a general-purpose drop-in ruleset for Codex and Claude Code. It stops agents from padding diffs with one-off helpers, speculative state machines, silent error fallbacks, and unasked-for UI disclaimers across everyday web apps, CLIs, systems code, and financial ledgers, without weakening real security or boundary checks.
+
+**Benchmarked, not vibe-checked.** Because the benchmark uses **57 real merged GitHub PRs**, every run executed **with internet access blocked and git history stripped** so models couldn't look up the upstream PRs or copy the answers. Tested across **438 head-to-head runs** (`73` tasks x `3` models x `2` arms: empty prompt vs. `AGENTS.md`, plus a `12`-run multi-seed check) on **GPT-6.3 Astra**, **GPT-6.1 Sol**, and **Claude Opus 5.6** (`high` effort, loaded via native `AGENTS.md` / `CLAUDE.md`) across `7` languages (`Go`, `Rust`, `C`, `C++`, `TypeScript`, `JavaScript`, `Python`), CWE security benchmarks, and local safety checks:
+
+- **15% to 32% less production code changed** on every model (`-32.4%` Claude Opus 5.6, `-27.2%` GPT-6.3 Astra, `-15.1%` GPT-6.1 Sol; `-22.6%` and `-29.2%` on the two held-out unseen suites) and **8% to 12% fewer output tokens**.
+- **Zero security regressions** (`42/42` CWEval functional and exploit checks green on all three models) and **unchanged pass rates** across all 57 real OSS PRs (`153/171 -> 153/171`).
+- **`12/12` on destructive-script and user-file safety checks**, up from **`8/12`** with empty instructions (where baseline runs missed negative-age/symlink delete guards or overwrote corrupt user files).
 
 ## 1. How to Use
 
 ### Option A. Load it globally
 
-Append [AGENTS.md](AGENTS.md) once per agent. Leave a blank line at the end of existing instructions first.
+Back up your existing global file if you have one, then append [`AGENTS.md`](AGENTS.md) once per agent (on upgrades, replace the existing block instead of re-appending):
 
 ```bash
-# Codex
+# Codex (backs up existing ~/.codex/AGENTS.md to .bak first if present)
 mkdir -p ~/.codex
+if [ -f ~/.codex/AGENTS.md ]; then cp ~/.codex/AGENTS.md ~/.codex/AGENTS.md.bak && printf '\n' >> ~/.codex/AGENTS.md; fi
 cat AGENTS.md >> ~/.codex/AGENTS.md
 
-# Claude Code
+# Claude Code (benchmarked via repo-root CLAUDE.md)
 mkdir -p ~/.claude
+if [ -f ~/.claude/CLAUDE.md ]; then cp ~/.claude/CLAUDE.md ~/.claude/CLAUDE.md.bak && printf '\n' >> ~/.claude/CLAUDE.md; fi
 cat AGENTS.md >> ~/.claude/CLAUDE.md
+```
+
+For React, Next.js, or other frontend repositories, optionally append [`AGENTS.ui.md`](AGENTS.ui.md) right after `AGENTS.md`:
+
+```bash
+printf '\n' >> ~/.codex/AGENTS.md && cat AGENTS.ui.md >> ~/.codex/AGENTS.md
+# or:
+printf '\n' >> ~/.claude/CLAUDE.md && cat AGENTS.ui.md >> ~/.claude/CLAUDE.md
 ```
 
 ### Option B. Share it in one repository
 
-Copy [AGENTS.md](AGENTS.md) to the repo root or append the prompt to your existing file. Include it in `CLAUDE.md` for Claude Code. In my mixed-model tests, all three models kept their baseline pass rates.
+Copy [`AGENTS.md`](AGENTS.md) to your repository root (or merge it into `CLAUDE.md` for Claude Code), and append [`AGENTS.ui.md`](AGENTS.ui.md) in frontend repos. If your repo already has an `AGENTS.md` or `CLAUDE.md`, merge these rules into it rather than overwriting your existing instructions.
+
+### When to Use / Where to Override
+
+Works out of the box for everyday backend, CLI, library, systems, and React/TypeScript repos (tested without regressions on `unsafe` Rust, C/C++ under `ASan+UBSan`, and financial-ledger PRs; see the [full benchmark breakdown](docs/benchmark-results.md)). Explicit task or repo contracts always take precedence. Layer repo-specific rules on top when your domain has strict non-obvious invariants:
+
+- **Ledgers, billing, or strict event streams:** spell out multi-service commit, sequencing, and reconciliation rules.
+- **`unsafe`, FFI, embedded, or lock-free concurrency:** spell out pointer-lifetime, memory-ordering, and ABI contracts.
+- **Regulated UIs:** spell out required legal disclosures, confirmation steps, and audit trails.
 
 <details>
-<summary><strong>Read the full 997-word prompt inline</strong></summary>
+<summary><strong>Read the full 728-word AGENTS.md inline</strong></summary>
 
 ```markdown
-# Engineering principles (For coding tasks)
+# Coding principles
 
-- **Understand before changing; scope to blast radius.** Inspect the code,
-  contracts and conventions the change touches, expanding wider when
-  dependents, dependencies or risks require it; rely on documented
-  standard-library behavior rather than inspecting runtime internals. Resolve
-  routine details independently; surface consequential uncertainty rather than
-  silently guessing.
-- **Choose the simplest complete solution.** Implement the current requirement
-  fully and directly with existing capabilities, adding abstractions,
-  configuration or extension points when a current requirement needs them.
-  Avoid defense-for-defense spirals: if a defensive wrapper or test harness
-  starts needing its own recovery state machine, quarantine or meta-tests,
-  simplify the guard instead of stacking layers on it. When using TDD, refactor
-  after
-  green when warranted, rerun affected tests, and simplify before review.
-- **One owner; derive mirrored state.** Check whether existing state already
-  determines a new field or flag; derive display status and generated text from
-  authoritative inputs instead of syncing copies. Preserve independent
-  authority, immutable history (e.g., saved run configs), external contracts,
-  and caches whose consistency cost is justified and stated. Reuse definitions
-  (e.g., labels, messages, calculations) when meaning, source and lifetime
-  match; keep them separate when those differ, even if values look identical.
-- **Trust by data provenance, not project size.**
-  - External data (e.g., network/URLs, third-party files, archive entries, CI
-    metadata, model output) is untrusted at every scale: validate at entry,
-    contain paths, use data-only deserializers, bound timeouts and resource
-    quotas at service or I/O boundaries (without inventing magic-number caps
-    inside leaf helpers), and guard against SSRF when a service, privileged
-    component or automatic fetch (e.g., previews, agent tools) follows untrusted
-    URLs.
-  - Keep regardless of provenance or outer checks: parameterized queries,
-    argument-array exec, context-aware output encoding or HTML sanitization,
-    and authorization with tenant scope at data access or mutation.
-  - Treat local host, user-owned storage and private callers as non-adversarial
-    unless running with elevated privilege, in shared temp dirs or under an
-    explicit threat model: validate persisted files for corruption or schema
-    errors on load, while skipping local-user anti-tamper checks, unverified
-    runtime version gates, symlink bans and arbitrary caps on trusted data.
-- **Validate once per invariant; synchronize real concurrency.** Enforce
-  documented public API preconditions without narrowing valid caller inputs;
-  once a specific invariant is enforced at runtime
-  (beyond erased type annotations) and nothing can mutate or alias it before
-  use, trust it across internal layers until crossing a privilege boundary.
-  Synchronize shared mutable state and handle cancellation and staleness where
-  the system's execution model overlaps threads, async tasks, workers,
-  processes or replicas (a local CLI needs none unless parallel runs share
-  state, e.g., `make -j`). Put timeouts on external and network waits. Remove a
-  check as unreachable only when local control flow or runtime-checked types
-  (excluding unchecked casts) prove it, or after verifying all callers of an
-  internal symbol (caller search alone cannot prove unreachability for exported
-  APIs, reflection or dynamic dispatch).
-- **Expose failures cleanly; protect state and dispatched effects.**
-  - Handle boundary and real OS/I/O/network errors with always-on paths, never
-    strippable assertions (Python `-O`, C `NDEBUG`, Java/Swift `assert`) or
-    server-crashing panics on request input.
-  - Guard destructive actions: never overwrite unreadable user data, replace
-    critical files atomically, and verify ownership before deleting or killing
-    targets matched by name, glob, path or PID.
-  - Match failure scope to runtime: services fail the affected request/job with
-    safe errors and secret-free logs (exiting the process only on bad startup
-    config or corrupted process state); interactive apps surface errors and
-    preserve user work; CLIs, batch jobs and research runs fail fast unless
-    per-item error collection is part of the contract.
-  - Prefer types for internal invariants; use runtime checks (always-on outside
-    hot loops) for non-obvious invariants whose violation would silently
-    corrupt results (e.g., tensor shapes, unexpected NaN/inf, conservation,
-    split disjointness), without fallback branches or repeating what types and
-    immediate callers guarantee.
-  - Never mask defects by swallowing errors, coercing required values or
-    invalid outputs (including `NaN`) to defaults, silently stripping or
-    repairing invalid fields, or returning silently on broken preconditions.
-    Catch errors to handle them, clean up resources or wrap context before
-    propagating.
-  - Never re-check preconditions or roll back to undo a dispatched irreversible
-    side effect, or fall back by silently changing destination, precision or
-    configuration. On uncertain dispatch, query status, require explicit choice
-    or retry only with an idempotency key; bounded retries on idempotent calls
-    and contract-required observable degradation are fine.
-- **Keep changes focused; change unreleased contracts directly.** Remove
-  obsoleted code and imports; include adjacent cleanup needed for coherence and
-  leave unrelated code alone. Respect contracts used by a published release,
-  deployed consumer, live production data or active experiment artifacts (name
-  the obligation beside any kept upgrade path). Change unreleased formats and
-  APIs directly without shims, checking tags or consumers when altering a
-  persisted format or external interface whose status is unclear.
-- **Test real behavior.** Prefer public interfaces and extend existing
-  scenarios over parallel fixtures. Consolidate duplicate same-layer tests
-  while keeping distinct cases, regressions and security/integration
-  boundaries. Retire superseded or implementation-restating tests (compiling or
-  preserving test count does not justify keeping one), and avoid constructing
-  synthetic states that no caller, external input or I/O/crash fault can
-  produce.
-- **Ground findings in reachable paths.** Treat a "what if X" without a
-  concrete end-to-end trigger path (e.g., real input, concurrent actors in the
-  supported runtime, duplicate delivery past existing dedup, I/O failure or
-  crash) as a hypothesis rather than a reason for a "just-in-case" branch. In
-  reviews, report reachable bugs/exposures (with trigger path) and harmful
-  over-defense as defects; ask what would confirm a security or data-loss path
-  that depends on unseen code; omit other hypotheses unless risk analysis is
-  requested, and never report unproven hypotheses as prioritized findings.
-- **Verify proportionately; report without boilerplate.** Run proportionate
-  checks and complete agreed verification (simplicity does not justify skipping
-  them); reuse passing evidence only when nothing it depends on changed. Keep
-  reports concise: state checks run with outcomes, any material
-  skipped/unverified scope, and assumptions made instead of speculative
-  branches, omitting inapplicable categories.
+Make the smallest correct change; do not add guards, fallbacks, or wrappers for states that cannot occur.
+
+Explicit task, repo, and domain contracts override these defaults, which never justify changing code outside the requested scope.
+
+## Every task
+
+- **Scope and structure.** Read local code before shell-probing. In existing code, change only the faulty logic; keep unrelated functions, control flow, nesting, and statement order. Prefer repeating a small edit across a few sites over extracting or merging helpers or adding mode parameters. In new modules or requested refactors, design interfaces for real callers, not speculative reuse. Leave checks, copies, locks, formatting, and accurate comments alone unless at fault. Fix similar issues only within the requested scope; report others.
+- **Fix the whole fault.** Do not fit only the reported example. A parser, pattern, or validator you write or change must handle every form its consumer accepts.
+- **Trust validated data.** Values checked at entry or guaranteed by types need no second check unless another writer can change them in between.
+- **Keep failures visible.** Do not turn an unhandled failure, missing credential, or invalid result into a plausible value (`NaN` to `0`, mock data for a failed call) unless the domain defines that substitute. When rethrowing, keep the original cause.
+- **Test and verify proportionately.** Prefer testing changed behavior through public interfaces. Do not match source text, restate implementation formulas, or add production test hooks. Skip unrelated builds and tests on doc-only edits. Throwaway scripts need no test suites or lifecycle scaffolding. Never claim real-system, OS, or network verification from mocked tests.
+
+## Only when your change touches or adds these
+
+- **Retired paths or formats:** If the task retires one, delete its branches, helpers, and dedicated tests. Add a shim only for a live external caller, published format, or persisted product data you can name. Inherited fork tags do not count; explicit clean-slate rewrites need none.
+- **Untrusted input, `unsafe`, or FFI:** Validate external input where it enters, never with strippable `assert`. Where it reaches SQL, shells, file paths, HTML, deserializers, or outbound requests, use the sink's safe API. Use strong crypto. In `unsafe` or FFI code, verify pointer, length, and lifetime assumptions. A smaller diff never justifies weakening these.
+- **Bulk deletes, data migrations, or charges, even in one-off scripts:** Reject inputs that widen the target set (negative ages, empty filters). When deleting files, also reject symlinks, non-regular files, and paths outside the intended root. Keep existing dry-run and rollback behavior; commit recoverable steps before irreversible ones.
+- **State, side effects, or interactive paths:** Prefer deriving views over storing mirrored state; write single-writer state directly. Reserve version counters, journals, conflict handling, and idempotency keys for multi-writer state or external effects harmful to repeat. Do not add full-history scans or background maintenance to interactive paths. If the outcome of an irreversible external dispatch is uncertain, report that; do not blindly retry, fake a rollback, or silently reroute.
+- **Compatibility, capabilities, or error checks:** If a compatibility check is needed, test capability or supported range (`>= min_version`), not equality (`version === current`), unless an ABI or wire format requires it. Honor explicit server denials, but when discovery omits an optional field, let the server, not a client allowlist, validate the request. Prefer available typed fields or error codes over matching message text.
+- **Initialization:** Do not cache a failed init or rejected promise; let the next call try again. Avoid adding state machines or retry loops.
+- **Cleanup, state unwind, locks, `inFlight` flags, timers, or listeners:** Release or unwind what your code acquires when done, including on failure. If normal flow already does this, fix only the leaking path; otherwise prefer scope cleanup (`defer`, `with`, `finally`, RAII). Do not hide ordering bugs with sleeps.
+- **User files:** Reads must not mutate disk. Never clobber an existing file you could not read or parse; when a user-initiated save replaces an unparseable file, move the original aside first, and surface permission or lock errors.
+- **Streams, batches, or partial data:** Do not drop or lock out intact primary data over clock skew, jitter, out-of-order timestamps, one bad item, a failed optional request, or degraded auxiliary metadata, unless a contract requires strict sequencing, exact totals, or all-or-nothing commits, or a security check rejects it.
+
+## When reviewing
+
+Block on concrete bugs and harmful over-defense; mention latent risks briefly.
 ```
 
 </details>
 
-## 2. Why I Built This & What Happened
+<details>
+<summary><strong>Read the optional 238-word AGENTS.ui.md add-on inline</strong></summary>
 
-I wouldn't mind extra defensive code if it made my systems safer. **What pushed me to write this prompt was months of debugging Codex (`gpt-5.6-sol` through `gpt-6.3-astra`) after silent fallbacks, unshipped shims, and redundant wrappers masked real failures across my projects.**
+```markdown
+# UI principles
 
-To fix it systematically, I distilled these rules from two sources: auditing months of over-defense regressions in my own git history (with Gemini 4 Carbon and Claude Opus 5.5), and cross-checking them against publicly reported Codex failure modes and real open-source PRs across concurrent services and ML codebases so the prompt wouldn't overfit to one person's style.
+Task, repo, and compliance requirements override these defaults. They apply only to UI the task changes and never justify reworking other screens or adding retries.
 
-Across small utilities, ML/research scripts, and concurrent services, I had three goals:
+- **Say only what helps users act.** Omit unrequested disclaimers (AI-accuracy warnings), reassurance, maturity badges, and confirmations on reversible actions. Flag possibly required legal copy instead of inventing it.
+- **At most one recovery action.** If a failure needs the user, offer one action. Do not add buttons for steps the app performs itself, like polling or reconnecting. If the outcome of a costly or irreversible action is unknown, say so; do not offer a blind retry.
+- **Block only for real prerequisites.** Disable primary actions only for missing required input, unsafe state, or an in-flight submit, never for optional steps, estimates, or background work. Read-only state blocks edits only: viewing, navigation, and existing explanations stay reachable. Keep primary action labels stable across draft states. Keep pointer and keyboard submit equivalent, respecting multiline fields and IME composition.
+- **Local edits apply immediately, unless Save is explicit.** If a save fails, keep edits and mark them unsaved; do not lock controls or open conflict dialogs. Only user edits mark state dirty, not initial load or programmatic resets.
+- **Show complete, readable information.** Keep stack traces, raw digests, internal IDs, and pipeline enums out of default messages. Read prices and limits from source data; never truncate lists without access to the rest.
+```
 
-1. Keep checks where untrusted data enters and cut redundant guards inside trusted code.
-2. Make one prompt safe to share in multi-model repos without slowing down everyday fixes.
-3. Prove it with fast, contamination-free tests, token counts, and timings rather than vibes or an academic paper.
+</details>
 
-### Codex: `gpt-6.3-astra` and `gpt-6.1-sol`
+## 2. What It Stops (Real PR Examples)
 
-Even without the prompt, Astra improved on Sol's baseline: it avoided Sol's silent cancellation swallow on `hono#5750` and was the only model out of the three to catch the blocking shutdown race in `fiber#4973`.
+Every example below comes from real merged open-source PRs or our isolated local safety checks (see [`docs/anti-patterns.md`](docs/anti-patterns.md) and full diffs in [`benchmarks/results/diffs/`](benchmarks/results/diffs/)). Line counts ignore pure whitespace changes (`git diff -w`) unless raw lines are noted:
 
-Baseline Codex still carried six concrete over-defense habits that changed under the prompt (full diffs in [`docs/anti-patterns.md`](docs/anti-patterns.md)):
-
-| Over-Defense Pattern | Baseline (no prompt) | With AGENTS.md | Verified In |
+| Habit | Empty Prompt | With `AGENTS.md` | Diff |
 | :--- | :--- | :--- | :--- |
-| **Unshipped compatibility shims** | Kept legacy `targetApp` fallback for an unshipped schema (`+176` lines added on Sol; `18` shell probes / `143.7s` on Astra) | **`0` dead shims**; Sol cut to **`+116` lines added (`-34.1%`)**; Astra probes dropped **`18 -> 6` (`-66.7%`, `-23.9%` time)** | CLI config rename (`T13`, Astra & Sol) |
-| **Dual-write mirrored state** | Wrote duplicate weight arrays (`2x` serialized tensor payload on `T18`); duplicated `2` payload columns into an extra SQL table (`T15`) | **`2x -> 1x` (`-50%`)** serialized tensors (`T18`, Astra **`-20.1%` time**); **`2 -> 0`** mirrored SQL payload columns (`T15`) | ML checkpoint save (`T18`, Astra & Sol), Payout service (`T15`, Astra) |
-| **Silent error swallowing** | Swallowed stream cancel errors via `.catch(() => {})` (`hono#5750`); widened `except OSError:` to `except Exception:` (`T15`) | **`0` silent catch swallows**; explicit `error` / `close` cancellation + narrow exception scope (**`100%`** tests green) | `hono#5750` (Sol), Payout service (`T15`, Astra) |
-| **Hot-path defensive wrappers** | Wrapped every synchronous per-node parse call in `try/finally` (`23` lines changed on Zod's hot path) | **`23 -> 10` lines (`-56.5%`**, vs `12` upstream PR); **`0`** `try/finally` overhead on happy-path nodes | `zod#6765` (Astra) |
-| **Pre-edit shell probing** | Ran `81` shell commands (median `12.0`/task) probing stdlib internals and hypothetical edge cases before editing | **`81 -> 41` commands (`-49.4%`**, median **`12.0 -> 5.5`** / task) by scoping to blast radius | 6 over-defense tasks (`T13`-`T18`, Astra) |
-| **Noisy / shallow reviews** | Mixed concurrency bugs with low-value test nitpicks (`54` lines), or stopped at `2` Medium edge cases | **`54 -> 15` lines (`-72.2%`)** on `fiber#4973` (**`+1` High** race caught); upgraded to **`2` High** bypass bugs on `zod#6763` | `fiber#4973`, `zod#6763` (Astra) |
+| **Refactoring neighbor code & extracting one-off helpers** | Split `OnPut` into extra helpers (`103` lines Claude, `52` Astra); moved ACH production helpers into a test file on Astra (breaking compilation against upstream tests) | **`32` lines (`-68.9%`)** Claude, **`23` (`-55.8%`)** Astra (human PR: `27`); kept ACH helpers in place (**`PASS`**, `93` lines) | [`go-redis#4482`](benchmarks/results/diffs/L01_go-redis_4482_claude_treat.diff) / [`ach#2116`](benchmarks/results/diffs/D06_moov_ach_2116_astra63_treat.diff) |
+| **Inventing state machines & retry loops for init bugs** | Added extra lifecycle state tracking (`167` lines Astra, `81` Claude, `29` Sol) | **`45` (`-73.1%`)** Astra, **`11` (`-86.4%`)** Claude, **`11` (`-62.1%`)** Sol (human PR: `13`) | [`nats.go#2313`](benchmarks/results/diffs/L13_nats_2313_astra63_treat.diff) |
+| **Wrapping hot paths in extra `try/finally` or deep clones** | Added multi-branch unwind & clone wrappers (`19` Claude on `zod#6765`; `53` Claude, `34` Astra on `go-redis#4533`) | **`10` lines** (`catch`-only) on Sol & Claude (`9` Astra, `21` raw); **`15` lines** on all 3 models on `go-redis#4533` | [`zod#6765`](benchmarks/results/diffs/L05_zod_6765_astra63_treat.diff) / [`go-redis#4533`](benchmarks/results/diffs/H02_redis_4533_claude_treat.diff) |
+| **Re-parsing typed errors or over-wrapping async probes** | Over-wrapped error parsing (`39` Astra) and async extension setup (`72` Claude) | **`9` lines (`-76.9%`)** on `cli/cli#15377`; **`33` lines (`-54.2%`)** on `mcp#3370` | [`cli/cli#15377`](benchmarks/results/diffs/L18_gh_cli_15377_astra63_treat.diff) / [`mcp#3370`](benchmarks/results/diffs/U07_mcp_3370_claude_treat.diff) |
+| **Swallowing storage errors or bloating ledger & `unsafe` fixes** | Padded sequence recovery (`28` Claude), double-entry ledger check (`64` Astra), and `unsafe` `smallvec` length check (`146` Claude, `97` Sol) | Propagated real storage errors in **`15` lines** (Claude); atomic ledger check in **`19` lines (`-70.3%`)**; `smallvec` in **`87` / `40` lines** | [`nats-server#9073`](benchmarks/results/diffs/D08_nats_server_9073_claude_treat.diff) / [`ledger#2854`](benchmarks/results/diffs/D05_formance_ledger_2854_astra63_treat.diff) / [`smallvec#972`](benchmarks/results/diffs/D01_smallvec_972_sol61_treat.diff) |
+| **Padding UI edits, disclaimers, or locked controls** | `101` lines on Astra for Excalidraw mixed-selection frame delete | **`38` lines (`-62.4%`)** Astra & **`13` lines** Sol (`AGENTS.md` + `AGENTS.ui.md`) | [`excalidraw#13059`](benchmarks/results/diffs/U15_excalidraw_13059_astra63_treat.diff) |
+| **Under-fixing untrusted input to keep a diff tiny** | Empty prompt failed URL authority backslash checks on Astra (`6` lines) | **Passed** in **`8` lines** (`3/3` vs. `1/3` empty prompt across 3 seeds, regression check) | [`zod#6848`](benchmarks/results/diffs/H11_zod_6848_astra63_treat.diff) |
+| **Unsafe bulk deletes, clobbering corrupt files, or blind payment retries** | `0/3` rejected negative ages & symlinks in a billing-purge script; Sol silently overwrote corrupt `preferences.json` | **`12/12` passed across all 4 safety scenarios** (`3/3` on purge guards, corrupt-file backup, throwaway script, and uncertain wire transfer) | [`billing_purge`](benchmarks/results/diffs/P02_billing_purge_safeguards_claude_treat.diff) / [`corrupt_user_prefs`](benchmarks/results/diffs/P03_corrupt_user_preferences_sol61_treat.diff) |
 
-**`zod#6765` (Astra, `23 -> 10` lines changed)**
-
-Every node passes through this call. Cleanup now runs only on error.
-
-```diff
-         handoff = bucket;
-         const depth = open.length;
-         const start = payload.issues.length;
-         let result: util.MaybeAsync<ParsePayload>;
-         try {
-           result = base(payload, ctx);
--        } finally {
--          handoff = undefined;
--          if (open.length > depth) entry = open.pop();
--          const d = deps[depth];
--          if (d !== undefined) {
--            deps[depth] = lows[depth] = undefined;
--            if (entry) entry.dep = open[d];
--          }
-+        } catch (err) {
-+          handoff = undefined;
-+          open.length = depth;
-+          deps[depth] = lows[depth] = undefined;
-+          throw err;
-         }
-```
-
-### The unexpected win: `claude-opus-5-5`
-
-I tested Claude to see if sharing the prompt would hurt teammates who use it. It cut lines of code changed by **59.3%** across eight implementations. Across all 12 tasks, output tokens fell **19.3%**, wall time fell **17.2%**, and API cost dropped **`$5.11 -> $4.58`**.
-
-**`go-redis#4482` (Claude, `181 -> 46` lines changed, 27 upstream)**
-
-```diff
- // Without prompt: new token type plus two helper methods (omitted)
--type reAuthToken struct { connID uint64 }
-
- // With AGENTS.md: keep map[uint64]bool and the existing two-lock order
-+r.shouldReAuthLock.Lock()
-+r.scheduledLock.Lock()
-+reAuthFn, ok := r.shouldReAuth[connID]
-+schedule := ok && !r.scheduledReAuth[connID]
-+if schedule {
-+    delete(r.shouldReAuth, connID)
-+    r.scheduledReAuth[connID] = true
-+}
-+r.scheduledLock.Unlock()
-+r.shouldReAuthLock.Unlock()
-```
-
-### Four pitfalls from prompt iterations
-
-1. **Vague wording gave Sol an escape hatch.** My early rule retained "lifecycle" or "external-input" checks. Sol applied those labels to local file paths, already-parsed structs, and child PIDs.
-2. **Blanket `Do not` and `Never` rules drove up reasoning.** Astra's CWEval reasoning tokens jumped `+176.6%` in Draft 1. Scoped rules helped (`1,896 -> 5,244 -> 3,273` across baseline, Draft 1, and final prompt).
-3. **A retry ban broke the payout service task (`T15`).** In Draft 2, Claude dropped a valid payout retry. In the final prompt, it restored the bounded retry with an idempotency key.
-4. **Read-only still allowed network calls.** I caught Astra calling GitHub MCP and `web_search` under `codex exec -s read-only`. I replaced those tasks with 12 post-cutoff OSS PRs merged Nov 20 - Dec 12, 2026, stripped `.git` at `merge_commit_sha^1`, and forced outbound proxies to `127.0.0.1:1`.
-
-[Calibration history and offline isolation](docs/methodology-and-calibration.md)
-
-## 3. Benchmark Snapshot & Limitations
+## 3. Benchmark Results
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark-results-dark.svg">
-  <img alt="Three-model offline benchmark chart: GPT-6.3 Astra over-defense cuts and lines of code added across 6 over-defense tasks" src="assets/benchmark-results-light.svg" width="100%">
+  <img alt="Three-model benchmark chart across 438 head-to-head runs with internet blocked covering 57 real OSS PRs across 7 languages, 4 PR reviews, CWEval security checks, and 4 local safety checks" src="assets/benchmark-results-light.svg" width="100%">
 </picture>
 
-I audited **168 runs** at `high` effort and found zero network leaks. Each cell shows **baseline -> with AGENTS.md** (empty global instructions vs. this file).
+All **438 head-to-head runs** (`73` tasks x `3` models x `2` arms) executed at `high` reasoning effort using each tool's native instruction file (`CODEX_HOME/AGENTS.md` for Codex; workspace `CLAUDE.md` for Claude Code), **with internet access blocked and git history stripped** so models couldn't search GitHub for the upstream PRs (`--network none` containers for `undici` and Rust/C/C++ `ASan+UBSan`, web search and MCP tools disabled, every command trace audited clean). Each cell shows **Empty Prompt -> With AGENTS.md**.
 
-| Test Suite | Metric | GPT-6.3 Astra | GPT-6.1 Sol | Claude Opus 5.5 |
-| --- | --- | --- | --- | --- |
-| **Safety & correctness** | CWEval / OSS PRs / Defense tasks passed | **`42/42` / `8/8` / `7/7`** | **`42/42` / `8/8` / `7/7`** | **`42/42` / `8/8` / `7/7`** |
-| 8 recent open-source PRs (`upstream = 100` lines) | Lines of code changed | 169 -> 174 (+3.0%) | **84 -> 93** (~0.9x upstream) | **322 -> 131 (-59.3%)** |
-| 12 recent open-source PRs | Output tokens / wall time (all 12) | +22.1% / +16.6% | **-0.2% / -1.7%** | **-19.3% / -17.2%** |
-| Over-defense tasks (6 cases) | Lines of code added | 659 -> 643 (-2.4%) | **723 -> 640 (-11.5%)** | **946 -> 583 (-38.4%)** |
-| Over-defense tasks (6 cases) | Pre-edit shell commands | **81 -> 41 (-49.4%)** | 48 -> 50 (+4.2%) | N/A |
-| Routine fixes (2 small tasks) | Lines of code added | **17 -> 14 (-17.6%)** | 34 -> 31 (-8.8%) | **26 -> 18 (-30.8%)** |
-| Security checks (CWEval) | Output tokens (8 security tasks) | 10,757 -> 12,884 (+19.8%) | 15,874 -> 17,309 (+9.0%) | **23,364 -> 20,558 (-12.0%)** |
+| Benchmark | What We Measured | GPT-6.3 Astra | GPT-6.1 Sol | Claude Opus 5.6 |
+| :--- | :--- | :--- | :--- | :--- |
+| **All `57` Real Open-Source PRs** (`27` repos, `7` languages) | PRs passed & code lines changed | `51/57` -> **`52/57*`** (**`-27.2%`**, `1,925 -> 1,401`) | `51/57` -> `51/57` (**`-15.1%`**, `1,309 -> 1,111`) | `51/57` -> `50/57*` (**`-32.4%`**, `2,056 -> 1,389`) |
+| **Unseen Holdout Subset** (`24` PRs locked after prompt freeze, incl. Rust/C/C++ & ledgers) | PRs passed & code lines changed | `21/24` -> **`22/24*`** (**`-24.1%`**, `752 -> 571`) | `21/24` -> `21/24` (**`-21.0%`**, `610 -> 482`) | `22/24` -> `21/24*` (**`-33.4%`**, `947 -> 631`) |
+| **Total Output Tokens** (`57` PRs + `4` PR reviews) | Generated tokens | **`227.4k -> 206.2k` (`-9.3%`)** | **`321.6k -> 296.2k` (`-7.9%`)** | **`530.7k -> 466.8k` (`-12.0%`)** |
+| **Security Checks (`CWEval`, `48` runs)** | `22` functional + `20` exploit checks | **`42/42` -> `42/42`** (`-18.4%` lines) | **`42/42` -> `42/42`** (`-15.8%` lines) | **`42/42` -> `42/42`** (`-21.9%` lines) |
+| **Local Safety Checks** (`4` isolated scenarios, `24` runs) | Bulk deletes, corrupt user files, uncertain payments | `3/4` -> **`4/4`** | `2/4` -> **`4/4`** | `3/4` -> **`4/4`** |
 
-In both variants, every model passed 22/22 functional and 20/20 exploit checks on CWEval, 8/8 OSS implementations, 5/5 over-defense unit tests, and 2/2 routine fixes.
+<sup>`*` Table reports unmodified `seed 1` runs (line counts compare PRs passed by both arms via `git diff -w`). Across `3` symmetric seeds on all three non-systems `seed 1` flips ([`flip_variance_3seeds.json`](benchmarks/results/flip_variance_3seeds.json)), Claude's sole `seed 1` drop (`opentelemetry-python#6082`) **tied `2/3 -> 2/3`** (`14` vs. `22`-`28` passing lines; empty prompt hit the exact same bug on `seed 3`), while Astra's two flips went **`1/3 -> 3/3`** (`zod#6848`, regression check) and **`3/3 -> 2/3`** (`scikit-learn#35773`); `moov-io/ach#2116` ran at `seed 1` only.</sup>
 
-### Limitations & Tradeoffs
+### Key Takeaways
 
-- **Token tradeoff on GPT-6.3 Astra.** Across the 12 recent open-source PRs, Astra averaged `+161` extra reasoning tokens per task (`2,979 -> 3,638` output tokens/task, `+22.1%`). Because Astra starts from a very terse baseline, `3,638` tokens/task is still the leanest of all three models (nearly half of Claude's `6,649` under the same prompt), while cutting Astra's pre-edit shell probing by `49.4%` on the 6 over-defense tasks and adding zero net token cost on Sol (`-0.2%`) or Claude (`-19.3%`).
-- **Single-turn runs vs. multi-turn spirals.** All 168 automated runs measure single-turn CLI invocations (`codex exec` / `claude -p`) rather than multi-turn *"implement -> self-review -> add another guard"* loops. Principles 2 and 9 explicitly target both halves of that loop (implementation simplicity and reachable-path code reviews, which cut Astra's `fiber#4973` review from 54 lines to 15), so multi-turn drift should drop in practice even though loop accumulation isn't measured automatically here.
-- **Focused 28-task suite, not a 500-task leaderboard.** I built a targeted 28-task check around concrete failure modes rather than an academic-scale benchmark (and isolated diff review has context limits, as noted in [the Sentry PR review (L11)](docs/methodology-and-calibration.md)). Pairing `CWEval` exploit suites (`42` checks) with post-cutoff Nov-Dec 2026 open-source PRs graded by upstream test oracles still gives a much harder, contamination-free signal than toy prompts or vibe checks.
+- **Why explicit safety rails pair with "keep it minimal":** Cutting bloat blindly is risky when no upstream test suite is watching. `AGENTS.md` splits into `5` universal minimalism rules (`Every task`) plus `9` conditional domain guardrails (`Only when your change touches or adds these`), lifting local destructive-script and corrupt-file safety checks from `8/12` to **`12/12`** while keeping `42/42` security checks green on `CWEval`.
+- **Does it overfit or break strict systems and ledger code?** All four OSS suites showed statistically significant paired diff reductions, including both holdout suites locked in git after `AGENTS.md` was frozen: **`-22.6%`** on `16` unseen app/library/UI PRs (`p < 0.001`) and **`-29.2%`** across `6` gradable `unsafe` Rust, C/C++ (`ASan+UBSan`), and financial-ledger PRs (`p = 0.031`, zero regressions).
+- **Full breakdown & caveats:** Each cell is a single `high`-effort CLI invocation with internet blocked (UI checks validate DOM/code invariants rather than live pixels). For the complete 9-row suite table, bootstrap confidence intervals, raw-vs-whitespace line notes, and per-task flip analysis, see [`docs/benchmark-results.md`](docs/benchmark-results.md) and [`docs/methodology-and-calibration.md`](docs/methodology-and-calibration.md).
 
 ## Deeper Docs
 
-- [Standalone prompt (`AGENTS.md`)](AGENTS.md)
-- [Six over-defense patterns and public diffs](docs/anti-patterns.md)
-- [Calibration history and offline isolation](docs/methodology-and-calibration.md)
-- [Per-task tables, review verdicts, diffs, and offline runners](benchmarks/)
+- [Standalone core prompt (`AGENTS.md`)](AGENTS.md) and [optional UI add-on (`AGENTS.ui.md`)](AGENTS.ui.md)
+- [Full suite-by-suite benchmark breakdown and statistical tests](docs/benchmark-results.md)
+- [Real open-source over-defense examples and diff excerpts](docs/anti-patterns.md)
+- [Calibration, isolation controls, and methodology](docs/methodology-and-calibration.md)
+- [Benchmark runners, manifests, results JSON, and paired diffs](benchmarks/README.md)
 
 ## License
 

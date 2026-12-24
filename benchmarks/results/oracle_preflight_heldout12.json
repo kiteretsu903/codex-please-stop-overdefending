@@ -1,0 +1,138 @@
+{
+  "all_ok": true,
+  "count": 12,
+  "results": [
+    {
+      "task_id": "H01_prometheus_2285",
+      "slot_id": "H01",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "H02_redis_4533",
+      "slot_id": "H02",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "H03_zod_6849",
+      "slot_id": "H03",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "H04_sklearn_35773",
+      "slot_id": "H04",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "H05_sklearn_35734",
+      "slot_id": "H05",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "H06_prometheus_2279",
+      "slot_id": "H06",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "H07_nats_2303",
+      "slot_id": "H07",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "H08_nats_2316",
+      "slot_id": "H08",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "H09_undici_6254",
+      "slot_id": "H09",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "H10_hono_5756",
+      "slot_id": "H10",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "H11_zod_6848",
+      "slot_id": "H11",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "H12_cline_16032",
+      "slot_id": "H12",
+      "test_only_rc": 1,
+      "base_stress_ok": true,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    }
+  ]
+}

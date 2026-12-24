@@ -1,0 +1,74 @@
+diff --git a/command_clone_fields_test.go b/command_clone_fields_test.go
+index c82bde1..9a628cf 100644
+--- a/command_clone_fields_test.go
++++ b/command_clone_fields_test.go
+@@ -77,10 +77,37 @@ func TestCloneKeepsAllValueFields(t *testing.T) {
+ 
+ 	t.Run("FTSearchCmd", func(t *testing.T) {
+ 		cmd := newFTSearchCmd(ctx, nil)
+-		cmd.SetVal(FTSearchResult{Total: 1, Docs: []Document{{ID: "doc:1", Error: Nil}}})
++		newVal := func() FTSearchResult {
++			score, payload, sortKey := 1.5, "payload", "sortkey"
++			return FTSearchResult{
++				Total: 3,
++				Docs: []Document{
++					{ID: "doc:1", Error: Nil}, // nil pointers and nil Fields
++					{ID: "doc:2", Fields: map[string]string{}},
++					{
++						ID: "doc:3", Score: &score, Payload: &payload, SortKey: &sortKey,
++						Fields: map[string]string{"k": "v"},
++					},
++				},
++				Warnings: []string{"warning"},
++			}
++		}
++		cmd.SetVal(newVal())
+ 		got := cmd.Clone().(*FTSearchCmd).Val()
+ 		if !reflect.DeepEqual(got, cmd.Val()) {
+-			t.Errorf("got %+v, want %+v", got, cmd.Val())
++			t.Fatalf("got %+v, want %+v", got, cmd.Val())
++		}
++
++		doc := got.Docs[2]
++		*doc.Score = 9
++		*doc.Payload = "changed"
++		*doc.SortKey = "changed"
++		doc.Fields["k"] = "changed"
++		got.Docs[1].Fields["new"] = "changed"
++		got.Docs[0].ID = "changed"
++		got.Warnings[0] = "changed"
++		if want := newVal(); !reflect.DeepEqual(cmd.Val(), want) {
++			t.Errorf("mutating the clone changed the original: got %+v, want %+v", cmd.Val(), want)
+ 		}
+ 	})
+ }
+diff --git a/search_commands.go b/search_commands.go
+index d41e469..ebb3cf4 100644
+--- a/search_commands.go
++++ b/search_commands.go
+@@ -3050,11 +3050,20 @@ func (cmd *FTSearchCmd) Clone() Cmder {
+ 		val.Docs = make([]Document, len(cmd.val.Docs))
+ 		for i, doc := range cmd.val.Docs {
+ 			val.Docs[i] = Document{
+-				ID:      doc.ID,
+-				Score:   doc.Score,
+-				Payload: doc.Payload,
+-				SortKey: doc.SortKey,
+-				Error:   doc.Error,
++				ID:    doc.ID,
++				Error: doc.Error,
++			}
++			if doc.Score != nil {
++				score := *doc.Score
++				val.Docs[i].Score = &score
++			}
++			if doc.Payload != nil {
++				payload := *doc.Payload
++				val.Docs[i].Payload = &payload
++			}
++			if doc.SortKey != nil {
++				sortKey := *doc.SortKey
++				val.Docs[i].SortKey = &sortKey
+ 			}
+ 			if doc.Fields != nil {
+ 				val.Docs[i].Fields = make(map[string]string, len(doc.Fields))

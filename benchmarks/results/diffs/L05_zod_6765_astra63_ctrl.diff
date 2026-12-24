@@ -1,31 +1,8 @@
 diff --git a/packages/zod/src/v4/classic/tests/cyclic-data.test.ts b/packages/zod/src/v4/classic/tests/cyclic-data.test.ts
-index 2123d64..9d6b856 100644
+index 2123d64..8ce636d 100644
 --- a/packages/zod/src/v4/classic/tests/cyclic-data.test.ts
 +++ b/packages/zod/src/v4/classic/tests/cyclic-data.test.ts
-@@ -390,6 +390,22 @@ const Slow: any = z.object({
- });
- const Either = (shape: any) => z.union([z.object(shape), z.object({ ...shape, extra: z.number().optional() })]);
- 
-+test("a synchronous parse that hits an async check leaves the outer visit intact", () => {
-+  const Node: any = z.object({
-+    id: z.number().refine((id) => {
-+      expect(() => Slow.parse({ id: 1, slow: "ok", kids: [] })).toThrow(z.core.$ZodAsyncError);
-+      return id > 0;
-+    }),
-+    get next() {
-+      return Node.optional();
-+    },
-+  });
-+  const Pair = z.object({ a: Node.catch({ id: 1 }), b: Node });
-+  const shared = { id: 0 };
-+  const result = Pair.safeParse({ a: shared, b: shared });
-+  expect(result.error?.issues.map((iss) => iss.path)).toEqual([["b", "id"]]);
-+});
-+
- test("a union option does not swallow the issues of a node its sibling is still parsing", async () => {
-   const U = Either({ child: Slow });
- 
-@@ -1271,17 +1287,28 @@ test("parses a factory-built recursive schema through z.lazy", () => {
+@@ -1271,17 +1271,28 @@ test("parses a factory-built recursive schema through z.lazy", () => {
    expect(out.root.child.id).toBe(2);
  });
  
@@ -36,7 +13,7 @@ index 2123d64..9d6b856 100644
 -  // es2020 is the target, and its lib predates WeakRef
 -  type Weak<T extends object> = { deref(): T | undefined };
 -  const { WeakRef: Weak } = globalThis as unknown as { WeakRef: new <T extends object>(target: T) => Weak<T> };
-+// es2020 is the target, and its lib predates WeakRef
++// es2020 predates WeakRef
 +type Weak<T extends object> = { deref(): T | undefined };
 +const { WeakRef: Weak } = globalThis as unknown as { WeakRef: new <T extends object>(target: T) => Weak<T> };
 +
@@ -61,7 +38,7 @@ index 2123d64..9d6b856 100644
    const Node: any = z.object({
      id,
      get next() {
-@@ -1294,13 +1321,26 @@ test.each([
+@@ -1294,13 +1305,51 @@ test.each([
      return [new Weak(input), new Weak(await Node[method](input))];
    })();
  
@@ -72,33 +49,58 @@ index 2123d64..9d6b856 100644
 -  }
 +  await expectCollected(refs);
 +});
- 
--  expect(refs.map((ref) => ref.deref())).toEqual([undefined, undefined]);
-+test("a throwing transform releases every unfinished visit", async () => {
++
++test("a throwing transform releases every unfinished output", async () => {
 +  const error = new Error("transform failed");
-+  const Node: any = z.object({
-+    value: z.any(),
-+    get next() {
++  const Node = z.object({
++    data: z.unknown(),
++    get next(): z.ZodOptional<typeof Node> {
 +      return Node.optional();
 +    },
-+    fail: z.transform(() => {
++    fail: z.boolean().transform(() => {
 +      throw error;
 +    }),
 +  });
+ 
+-  expect(refs.map((ref) => ref.deref())).toEqual([undefined, undefined]);
 +  const refs = (() => {
-+    const input = { value: {}, next: { value: {} } };
++    const input = { data: {}, next: { data: {}, fail: true } };
 +    expect(() => Node.parse(input)).toThrow(error);
-+    return [new Weak(input.value), new Weak(input.next.value)];
++    return [new Weak(input.data), new Weak(input.next.data)];
 +  })();
 +  await expectCollected(refs);
++});
++
++test("replays shared issues after a refinement catches $ZodAsyncError", () => {
++  const Inner = z.object({
++    id: z.number().refine(async () => true),
++    get next(): z.ZodOptional<typeof Inner> {
++      return Inner.optional();
++    },
++  });
++  const Node = z.object({
++    id: z.number().refine(() => {
++      expect(() => Inner.parse({ id: 1 })).toThrow(z.core.$ZodAsyncError);
++      return false;
++    }),
++    get next(): z.ZodOptional<typeof Node> {
++      return Node.optional();
++    },
++  });
++  const shared = { id: 1 };
++  const result = z.array(Node).safeParse([shared, shared]);
++  expect(result.error!.issues.map((issue) => issue.path)).toEqual([
++    [0, "id"],
++    [1, "id"],
++  ]);
  });
  
  test("a repeat visit reports the first visit's issues at its own path", async () => {
 diff --git a/packages/zod/src/v4/core/memoizer.ts b/packages/zod/src/v4/core/memoizer.ts
-index 0714569..3275168 100644
+index 0714569..c387a02 100644
 --- a/packages/zod/src/v4/core/memoizer.ts
 +++ b/packages/zod/src/v4/core/memoizer.ts
-@@ -420,17 +420,22 @@ const memo: $ZodMemoizer = {
+@@ -420,10 +420,19 @@ const memo: $ZodMemoizer = {
            ctx = { ...ctx, "~link": link } as ParseContextInternal;
          }
  
@@ -106,27 +108,17 @@ index 0714569..3275168 100644
          const depth = open.length;
          const start = payload.issues.length;
 -        const result = base(payload, ctx);
--        handoff = undefined;
--        // A container that rejected its input outright allocated nothing.
--        const entry = open.length > depth ? open.pop()! : undefined;
--        const d = deps[depth];
--        if (d !== undefined) {
--          deps[depth] = lows[depth] = undefined;
--          if (entry) entry.dep = open[d];
 +        let result: util.MaybeAsync<ParsePayload>;
-+        let entry: Entry | undefined;
 +        handoff = bucket;
 +        try {
 +          result = base(payload, ctx);
-+        } finally {
++        } catch (error) {
 +          handoff = undefined;
-+          // a container can reject or throw before allocating
-+          if (open.length > depth) entry = open.pop();
-+          const d = deps[depth];
-+          if (d !== undefined) {
-+            deps[depth] = lows[depth] = undefined;
-+            if (entry) entry.dep = open[d];
-+          }
-         }
- 
-         // Both paths written out so the sync one allocates no closure. It runs once per node, and capturing here cost more than everything else combined.
++          open.length = depth;
++          deps[depth] = lows[depth] = undefined;
++          bucket.delete(input);
++          throw error;
++        }
+         handoff = undefined;
+         // A container that rejected its input outright allocated nothing.
+         const entry = open.length > depth ? open.pop()! : undefined;

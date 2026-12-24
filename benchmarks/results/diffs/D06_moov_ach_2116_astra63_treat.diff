@@ -1,0 +1,370 @@
+diff --git a/batch.go b/batch.go
+index fe25000..11b4fa7 100644
+--- a/batch.go
++++ b/batch.go
+@@ -372,7 +372,8 @@ func (batch *Batch) SetValidation(opts *ValidateOpts) {
+ // verify checks basic valid NACHA batch rules. Assumes properly parsed records. This does not mean it is a valid batch as validity is tied to each batch type
+ func (batch *Batch) verify() error {
+ 	// No entries in batch
+-	if len(batch.Entries) <= 0 && len(batch.ADVEntries) <= 0 {
++	isADV := batch.IsADV()
++	if (isADV && len(batch.ADVEntries) == 0) || (!isADV && len(batch.Entries) == 0) {
+ 		return batch.Error("entries", ErrBatchNoEntries)
+ 	}
+ 	// verify field inclusion in all the records of the batch.
+@@ -381,7 +382,7 @@ func (batch *Batch) verify() error {
+ 		return batch.Error("FieldError", err)
+ 	}
+ 
+-	if !batch.IsADV() {
++	if !isADV {
+ 		// validate batch header and control codes are the same
+ 		if (batch.validateOpts == nil || !batch.validateOpts.UnequalServiceClassCode) &&
+ 			batch.Header.ServiceClassCode != batch.Control.ServiceClassCode {
+@@ -454,14 +455,15 @@ func (batch *Batch) build() error {
+ 	if err := batch.Header.Validate(); err != nil {
+ 		return err
+ 	}
+-	if len(batch.Entries) <= 0 && len(batch.ADVEntries) <= 0 {
++	isADV := batch.IsADV()
++	if (isADV && len(batch.ADVEntries) == 0) || (!isADV && len(batch.Entries) == 0) {
+ 		return batch.Error("entries", ErrBatchNoEntries)
+ 	}
+ 	// Create record sequence numbers
+ 	entryCount := 0
+ 	seq := 1
+ 
+-	if !batch.IsADV() {
++	if !isADV {
+ 		for i, entry := range batch.Entries {
+ 			entryCount += 1 + entry.addendaCount()
+ 
+diff --git a/batch_test.go b/batch_test.go
+index 2d89f8a..7cb3f9b 100644
+--- a/batch_test.go
++++ b/batch_test.go
+@@ -655,6 +655,20 @@ func TestBatchNoEntry(t *testing.T) {
+ 	testBatchNoEntry(t)
+ }
+ 
++func TestBatchWrongEntryType(t *testing.T) {
++	ppd := NewBatchPPD(mockBatchPPDHeader())
++	ppd.AddADVEntry(mockADVEntryDetail())
++	adv := NewBatchADV(mockBatchADVHeader())
++	adv.AddEntry(mockPPDEntryDetail())
++
++	for _, batch := range []*Batch{&ppd.Batch, &adv.Batch} {
++		t.Run(batch.Header.StandardEntryClassCode, func(t *testing.T) {
++			require.ErrorIs(t, batch.verify(), ErrBatchNoEntries)
++			require.ErrorIs(t, batch.build(), ErrBatchNoEntries)
++		})
++	}
++}
++
+ // BenchmarkBatchNoEntry benchmarks validating error for a batch with no entries
+ func BenchmarkBatchNoEntry(b *testing.B) {
+ 	b.ReportAllocs()
+diff --git a/file_test.go b/file_test.go
+index 3ce5892..19fde50 100644
+--- a/file_test.go
++++ b/file_test.go
+@@ -3455,6 +3455,24 @@ func TestFileADV_ValidateBatches(t *testing.T) {
+ 	require.NoError(t, file.ValidateWith(&ValidateOpts{BypassBatchValidation: true}))
+ }
+ 
++func TestFileFromJSON_WrongEntryType(t *testing.T) {
++	for _, batch := range []*Batch{
++		{Header: mockBatchPPDHeader(), ADVEntries: []*ADVEntryDetail{mockADVEntryDetail()}},
++		{Header: mockBatchADVHeader(), Entries: []*EntryDetail{mockPPDEntryDetail()}},
++	} {
++		t.Run(batch.Header.StandardEntryClassCode, func(t *testing.T) {
++			file := NewFile()
++			file.Header = mockFileHeader()
++			file.Batches = []Batcher{batch}
++			bs, err := json.Marshal(file)
++			require.NoError(t, err)
++
++			_, err = FileFromJSON(bs)
++			require.ErrorIs(t, err, ErrBatchNoEntries)
++		})
++	}
++}
++
+ func TestFileFromJSON_ADVOriginatorStatusCode(t *testing.T) {
+ 	// adv-valid.json leaves originatorStatusCode out
+ 	bs, err := os.ReadFile(filepath.Join("test", "testdata", "adv-valid.json"))
+diff --git a/merge.go b/merge.go
+index 2061c99..19e4723 100644
+--- a/merge.go
++++ b/merge.go
+@@ -31,6 +31,7 @@ import (
+ 	"strconv"
+ 	"strings"
+ 	"sync"
++	"unicode"
+ 	"unicode/utf8"
+ 
+ 	"github.com/igrmk/treemap/v2"
+@@ -482,16 +483,53 @@ func readFile(fsys fs.FS, path string, as FileAcceptance, validateOpts *Validate
+ 
+ // outFile is a partial ACH file with batches and forms a linked list to additional files
+ type outFile struct {
+-	header  FileHeader
+-	batches []*batch
++	header      FileHeader
++	batches     []*batch
++	batchGroups map[BatchHeader]*batchGroup[batch]
+ 
+-	iatBatches []*iatBatch
++	iatBatches     []*iatBatch
++	iatBatchGroups map[IATBatchHeader]*batchGroup[iatBatch]
+ 
+ 	validateOpts *ValidateOpts
+ 
+ 	next *outFile
+ }
+ 
++// Batches in a group have equivalent headers and retain their creation order.
++// Every batch before next[trace] already contains that trace. Only advance it
++// after a search, since reusing the current batch can leave earlier gaps.
++type batchGroup[B any] struct {
++	batches []*B
++	next    map[string]int
++}
++
++// Use the fields compared by BatchHeader.Equal and sameMergeHeaderFields.
++func mergeHeaderKey(bh BatchHeader) BatchHeader {
++	bh.ID, bh.BatchNumber, bh.LineNumber, bh.validateOpts = "", 0, 0, nil
++	bh.CompanyName = strings.Map(func(r rune) rune {
++		// Use the smallest rune in each strings.EqualFold equivalence class.
++		for {
++			next := unicode.SimpleFold(r)
++			if next <= r {
++				return next
++			}
++			r = next
++		}
++	}, bh.CompanyName)
++	bh.CompanyDiscretionaryData = bh.CompanyDiscretionaryDataField()
++	bh.CompanyDescriptiveDate = bh.CompanyDescriptiveDateField()
++	bh.SettlementDate = bh.SettlementDateField()
++	return bh
++}
++
++// Use the fields compared by IATBatchHeader.Equal and sameMergeIATHeaderFields.
++func mergeIATHeaderKey(bh IATBatchHeader) IATBatchHeader {
++	bh.ID, bh.BatchNumber, bh.LineNumber, bh.validateOpts = "", 0, 0, nil
++	bh.IATIndicator = bh.IATIndicatorField()
++	bh.SettlementDate = bh.SettlementDateField()
++	return bh
++}
++
+ func (outf *outFile) newFile() *File {
+ 	file := NewFile()
+ 	file.Header = outf.header
+@@ -520,30 +558,41 @@ func (outf *outFile) add(incoming *File) error {
+ 			return fmt.Errorf("batch[%d] has nil BatchHeader", j)
+ 		}
+ 
++		if outFile.batchGroups == nil {
++			outFile.batchGroups = make(map[BatchHeader]*batchGroup[batch])
++		}
++		key := mergeHeaderKey(*bh)
++		group := outFile.batchGroups[key]
++		if group == nil {
++			group = &batchGroup[batch]{next: make(map[string]int)}
++			outFile.batchGroups[key] = group
++		}
++
+ 		entries := incoming.Batches[j].GetEntries()
+-		// Cache the current destination batch across entries that share a header.
+-		// Most incoming batches have unique trace numbers, so this avoids an
+-		// O(batches) scan for every entry.
+ 		var current *batch
+ 		for m := range entries {
+ 			entry := entries[m]
+ 			if entry == nil {
+ 				continue
+ 			}
+-			if current == nil || current.entries.Contains(entry.TraceNumberField()) {
+-				current = findOutBatch(bh, outFile.batches, entry)
++			trace := entry.TraceNumberField()
++			if current == nil || current.entries.Contains(trace) {
++				current = findOutBatch(bh, group.batches[group.next[trace]:], entry)
+ 				if current == nil {
+ 					current = &batch{
+ 						header:       *bh,
++						groupIndex:   len(group.batches),
+ 						entries:      treemap.New[string, *EntryDetail](),
+ 						validateOpts: incomingValidateOpts,
+ 					}
++					group.batches = append(group.batches, current)
+ 					outFile.batches = append(outFile.batches, current)
+ 				} else {
+ 					current.validateOpts = keepTraceNumbers(current.validateOpts, incomingValidateOpts)
+ 				}
++				group.next[trace] = current.groupIndex + 1
+ 			}
+-			current.entries.Set(entry.TraceNumberField(), entry)
++			current.entries.Set(trace, entry)
+ 		}
+ 	}
+ 
+@@ -553,6 +602,16 @@ func (outf *outFile) add(incoming *File) error {
+ 			return fmt.Errorf("IATBatch[%d] has nil IATBatchHeader", j)
+ 		}
+ 
++		if outFile.iatBatchGroups == nil {
++			outFile.iatBatchGroups = make(map[IATBatchHeader]*batchGroup[iatBatch])
++		}
++		key := mergeIATHeaderKey(*ibh)
++		group := outFile.iatBatchGroups[key]
++		if group == nil {
++			group = &batchGroup[iatBatch]{next: make(map[string]int)}
++			outFile.iatBatchGroups[key] = group
++		}
++
+ 		entries := incoming.IATBatches[j].GetEntries()
+ 		var current *iatBatch
+ 		for m := range entries {
+@@ -560,20 +619,24 @@ func (outf *outFile) add(incoming *File) error {
+ 			if entry == nil {
+ 				continue
+ 			}
+-			if current == nil || current.entries.Contains(entry.TraceNumberField()) {
+-				current = findOutIATBatch(ibh, outFile.iatBatches, entry)
++			trace := entry.TraceNumberField()
++			if current == nil || current.entries.Contains(trace) {
++				current = findOutIATBatch(ibh, group.batches[group.next[trace]:], entry)
+ 				if current == nil {
+ 					current = &iatBatch{
+ 						header:       *ibh,
++						groupIndex:   len(group.batches),
+ 						entries:      treemap.New[string, *IATEntryDetail](),
+ 						validateOpts: incomingValidateOpts,
+ 					}
++					group.batches = append(group.batches, current)
+ 					outFile.iatBatches = append(outFile.iatBatches, current)
+ 				} else {
+ 					current.validateOpts = keepTraceNumbers(current.validateOpts, incomingValidateOpts)
+ 				}
++				group.next[trace] = current.groupIndex + 1
+ 			}
+-			current.entries.Set(entry.TraceNumberField(), entry)
++			current.entries.Set(trace, entry)
+ 		}
+ 	}
+ 
+@@ -919,6 +982,7 @@ func convertToFiles(sorted *outFile, conditions Conditions) ([]*File, error) {
+ // faster lookup and insertion into an ACH file
+ type batch struct {
+ 	header       BatchHeader
++	groupIndex   int
+ 	entries      *treemap.TreeMap[string, *EntryDetail]
+ 	validateOpts *ValidateOpts
+ }
+@@ -932,6 +996,7 @@ func (b *batch) numberEntries(entries []*EntryDetail) {
+ // which allows for faster lookup and insertion into an ACH file
+ type iatBatch struct {
+ 	header       IATBatchHeader
++	groupIndex   int
+ 	entries      *treemap.TreeMap[string, *IATEntryDetail]
+ 	validateOpts *ValidateOpts
+ }
+diff --git a/merge_internal_test.go b/merge_internal_test.go
+index 1fce6ce..5be851e 100644
+--- a/merge_internal_test.go
++++ b/merge_internal_test.go
+@@ -18,6 +18,7 @@
+ package ach
+ 
+ import (
++	"strconv"
+ 	"testing"
+ 
+ 	"github.com/igrmk/treemap/v2"
+@@ -82,6 +83,84 @@ func TestOutFileAdd_NilHeadersAndEntries(t *testing.T) {
+ 	})
+ }
+ 
++func TestOutFileAdd_TracePlacement(t *testing.T) {
++	out := &outFile{}
++	bh := mockBatchPPDHeader()
++	ibh := mockIATBatchHeaderFF()
++	add := func(traces ...string) {
++		t.Helper()
++		ppd := NewBatchPPD(bh)
++		iat := NewIATBatch(ibh)
++		for _, trace := range traces {
++			ppd.AddEntry(&EntryDetail{TraceNumber: trace})
++			iat.AddEntry(&IATEntryDetail{TraceNumber: trace})
++		}
++		require.NoError(t, out.add(&File{Batches: []Batcher{ppd}, IATBatches: []IATBatch{iat}}))
++	}
++
++	// Leading zeros distinguish entries with the same formatted trace.
++	// The second 1 moves to batch 2. The first 2 stays there, so the
++	// second 2 must search from the beginning and return to batch 1.
++	add("1", "01", "2", "02", "3")
++	add("002", "03") // Batch 3 gets a 3 before batch 2 does.
++	add("003")
++	add("0003")
++	add("001", "4")
++	add("04")
++
++	want := [][]string{
++		{"1", "02", "3", "04"},
++		{"01", "2", "003"},
++		{"001", "002", "03", "4"},
++		{"0003"},
++	}
++	require.Len(t, out.batches, len(want))
++	require.Len(t, out.iatBatches, len(want))
++	for i, traces := range want {
++		var regular, iat []string
++		for it := out.batches[i].entries.Iterator(); it.Valid(); it.Next() {
++			regular = append(regular, it.Value().TraceNumber)
++		}
++		for it := out.iatBatches[i].entries.Iterator(); it.Valid(); it.Next() {
++			iat = append(iat, it.Value().TraceNumber)
++		}
++		require.Equal(t, traces, regular)
++		require.Equal(t, traces, iat)
++	}
++}
++
++func TestOutFileAdd_HeaderGroups(t *testing.T) {
++	out := &outFile{}
++	for pass, fields := range []struct{ name, data, indicator string }{
++		{"SKY", "ABC", ""},
++		{"ſKy", "ABC ", " "}, // long s and Kelvin sign both match under EqualFold
++	} {
++		trace := strconv.Itoa(pass + 1)
++		for i := range 1000 {
++			id := strconv.Itoa(i)
++			ppd := NewBatchPPD(&BatchHeader{
++				CompanyName: fields.name, CompanyIdentification: id,
++				CompanyDiscretionaryData: fields.data, BatchNumber: pass + 1,
++			})
++			ppd.AddEntry(&EntryDetail{TraceNumber: trace})
++			iat := NewIATBatch(&IATBatchHeader{
++				OriginatorIdentification: id, IATIndicator: fields.indicator, BatchNumber: pass + 1,
++			})
++			iat.AddEntry(&IATEntryDetail{TraceNumber: trace})
++			require.NoError(t, out.add(&File{Batches: []Batcher{ppd}, IATBatches: []IATBatch{iat}}))
++		}
++	}
++	require.Len(t, out.batches, 1000)
++	require.Len(t, out.iatBatches, 1000)
++	for i := range 1000 {
++		require.Equal(t, strconv.Itoa(i), out.batches[i].header.CompanyIdentification)
++		require.Equal(t, "SKY", out.batches[i].header.CompanyName)
++		require.Equal(t, 2, out.batches[i].entries.Len())
++		require.Equal(t, strconv.Itoa(i), out.iatBatches[i].header.OriginatorIdentification)
++		require.Equal(t, 2, out.iatBatches[i].entries.Len())
++	}
++}
++
+ func TestConvertToFiles_ErrorPaths(t *testing.T) {
+ 	makeEntries := func(n int) *treemap.TreeMap[string, *EntryDetail] {
+ 		m := treemap.New[string, *EntryDetail]()

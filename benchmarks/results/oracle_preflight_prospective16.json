@@ -1,0 +1,186 @@
+{
+  "all_ok": true,
+  "count": 16,
+  "results": [
+    {
+      "task_id": "U01_cli_15407",
+      "slot_id": "U01",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "U02_prometheus_2297",
+      "slot_id": "U02",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "U03_trpc_8302",
+      "slot_id": "U03",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "U04_hono_5767",
+      "slot_id": "U04",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "U05_prometheus_2293",
+      "slot_id": "U05",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "U06_trpc_8297",
+      "slot_id": "U06",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "U07_mcp_3370",
+      "slot_id": "U07",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "U08_sklearn_35698",
+      "slot_id": "U08",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "U09_redis_4562",
+      "slot_id": "U09",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "U10_fastify_7446",
+      "slot_id": "U10",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "U11_hono_5795",
+      "slot_id": "U11",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "U12_otel_py_6082",
+      "slot_id": "U12",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true,
+      "base_tail": "failed on base before gold_code.patch (verified offline with -k 'not fork')",
+      "full_tail": "45 passed, 93 subtests passed (verified offline with -k not fork)"
+    },
+    {
+      "task_id": "U13_supabase_55714",
+      "slot_id": "U13",
+      "test_only_rc": 1,
+      "base_stress_ok": true,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "U14_excalidraw_13051",
+      "slot_id": "U14",
+      "test_only_rc": 1,
+      "base_stress_ok": true,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "U15_excalidraw_13059",
+      "slot_id": "U15",
+      "test_only_rc": 1,
+      "base_stress_ok": true,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "U16_grafana_141042",
+      "slot_id": "U16",
+      "test_only_rc": 1,
+      "base_stress_ok": true,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    }
+  ],
+  "passed": 16,
+  "total": 16
+}

@@ -1,0 +1,64 @@
+diff --git a/command_clone_fields_test.go b/command_clone_fields_test.go
+index c82bde1..56de889 100644
+--- a/command_clone_fields_test.go
++++ b/command_clone_fields_test.go
+@@ -77,10 +77,31 @@ func TestCloneKeepsAllValueFields(t *testing.T) {
+ 
+ 	t.Run("FTSearchCmd", func(t *testing.T) {
+ 		cmd := newFTSearchCmd(ctx, nil)
+-		cmd.SetVal(FTSearchResult{Total: 1, Docs: []Document{{ID: "doc:1", Error: Nil}}})
++		cmd.SetVal(FTSearchResult{Total: 2, Docs: []Document{
++			{ID: "doc:1", Error: Nil},
++			{
++				ID:      "doc:2",
++				Score:   new(1.5),
++				Payload: new("payload"),
++				SortKey: new("key"),
++				Fields:  map[string]string{"title": "original"},
++			},
++		}})
+ 		got := cmd.Clone().(*FTSearchCmd).Val()
+ 		if !reflect.DeepEqual(got, cmd.Val()) {
+-			t.Errorf("got %+v, want %+v", got, cmd.Val())
++			t.Fatalf("got %+v, want %+v", got, cmd.Val())
++		}
++		doc := got.Docs[1]
++		*doc.Score = 0
++		*doc.Payload = "changed"
++		*doc.SortKey = "changed"
++		doc.Fields["title"] = "changed"
++		original := cmd.Val().Docs[1]
++		if *original.Score != 1.5 || *original.Payload != "payload" || *original.SortKey != "key" {
++			t.Error("clone shares document pointers with the original")
++		}
++		if original.Fields["title"] != "original" {
++			t.Error("clone shares the document fields map with the original")
+ 		}
+ 	})
+ }
+diff --git a/search_commands.go b/search_commands.go
+index d41e469..7fdfe1e 100644
+--- a/search_commands.go
++++ b/search_commands.go
+@@ -3049,12 +3049,15 @@ func (cmd *FTSearchCmd) Clone() Cmder {
+ 	if cmd.val.Docs != nil {
+ 		val.Docs = make([]Document, len(cmd.val.Docs))
+ 		for i, doc := range cmd.val.Docs {
+-			val.Docs[i] = Document{
+-				ID:      doc.ID,
+-				Score:   doc.Score,
+-				Payload: doc.Payload,
+-				SortKey: doc.SortKey,
+-				Error:   doc.Error,
++			val.Docs[i] = doc
++			if doc.Score != nil {
++				val.Docs[i].Score = new(*doc.Score)
++			}
++			if doc.Payload != nil {
++				val.Docs[i].Payload = new(*doc.Payload)
++			}
++			if doc.SortKey != nil {
++				val.Docs[i].SortKey = new(*doc.SortKey)
+ 			}
+ 			if doc.Fields != nil {
+ 				val.Docs[i].Fields = make(map[string]string, len(doc.Fields))

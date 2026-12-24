@@ -1,0 +1,50 @@
+diff --git a/packages/zod/src/v4/classic/tests/string.test.ts b/packages/zod/src/v4/classic/tests/string.test.ts
+index 27dc46d..f014e52 100644
+--- a/packages/zod/src/v4/classic/tests/string.test.ts
++++ b/packages/zod/src/v4/classic/tests/string.test.ts
+@@ -454,6 +454,21 @@ test("url trims whitespace", () => {
+   expect(url.parse("https://example.com/path")).toBe("https://example.com/path");
+ });
+ 
++test("url rejects backslashes in the authority unless normalized", () => {
++  const input = "http://example.com\\@127.0.0.1/";
++  const url = z.url();
++  expect(url.safeParse(input).success).toBe(false);
++  expect(z.url({ normalize: false, hostname: /^example\.com$/ }).safeParse(input).success).toBe(false);
++  expect(z.httpUrl().safeParse("https://example.com\\path").success).toBe(false);
++  expect(url.safeParse("https:/\n/example.com\\@other.com").success).toBe(false);
++  expect(z.url({ normalize: true }).parse(input)).toBe("http://example.com/@127.0.0.1/");
++
++  for (const suffix of ["/a\\b", "?a=\\b", "#a\\b"]) {
++    const value = `https://example.com${suffix}`;
++    expect(url.parse(value)).toBe(value);
++  }
++});
++
+ test("url returns the string the parser validated", () => {
+   // The URL parser deletes ASCII tab, LF and CR instead of failing, so `new URL()` reports on a string that is not the one it was given. The host is the consequential case: this validated example.com and used to hand back a URL naming a different host.
+   expect(z.url().parse("https://exa\nmple.com")).toBe("https://example.com");
+diff --git a/packages/zod/src/v4/core/schemas.ts b/packages/zod/src/v4/core/schemas.ts
+index 58e2691..f4e2711 100644
+--- a/packages/zod/src/v4/core/schemas.ts
++++ b/packages/zod/src/v4/core/schemas.ts
+@@ -516,7 +516,7 @@ export interface $ZodURL extends $ZodType {
+   _zod: $ZodURLInternals;
+ }
+ 
+-/** The `://` guard rejected the input before the URL constructor saw it. */
++/** The URL failed a format check before parsing. */
+ export const URL_BAD_FORMAT = 1;
+ /** The URL parser rejected the input. */
+ export const URL_UNPARSEABLE = 2;
+@@ -535,6 +535,10 @@ export function validateURL(
+   trimmed: string,
+   def: Pick<$ZodURLDef, "protocol" | "hostname" | "normalize">
+ ): URL | true | typeof URL_BAD_FORMAT | typeof URL_UNPARSEABLE {
++  // WHATWG can end the authority at a backslash where other clients keep reading the host
++  if (trimmed.includes("\\") && !def.normalize && /^[^:]+:\/\/[^/?#\\]*\\/.test(stripTabAndNewline(trimmed))) {
++    return URL_BAD_FORMAT;
++  }
+   if (!("normalize" in def) && !("hostname" in def) && !("protocol" in def)) {
+     return canParseURL(trimmed) || URL_UNPARSEABLE;
+   }

@@ -1,0 +1,160 @@
+diff --git a/opentelemetry-sdk/src/opentelemetry/sdk/logs/_internal/__init__.py b/opentelemetry-sdk/src/opentelemetry/sdk/logs/_internal/__init__.py
+index 2e7b153..afea250 100644
+--- a/opentelemetry-sdk/src/opentelemetry/sdk/logs/_internal/__init__.py
++++ b/opentelemetry-sdk/src/opentelemetry/sdk/logs/_internal/__init__.py
+@@ -633,6 +633,21 @@ class Logger(APILogger):
+     ) -> bool:
+         if not self._logger_config.is_enabled:
+             return False
++        if not self._passes_config_filters(context, severity_number):
++            return False
++        return self._multi_log_record_processor.enabled(
++            context=context,
++            instrumentation_scope=self._instrumentation_scope,
++            severity_number=severity_number,
++            event_name=event_name,
++        )
++
++    def _passes_config_filters(
++        self,
++        context: Context | None,
++        severity_number: SeverityNumber | None,
++    ) -> bool:
++        """Applies the ``minimum_severity`` and ``trace_based`` rules of the logger config."""
+         if (
+             severity_number is not None
+             and severity_number is not SeverityNumber.UNSPECIFIED
+@@ -643,12 +658,7 @@ class Logger(APILogger):
+             span_context = get_current_span(context).get_span_context()
+             if span_context.is_valid and not span_context.trace_flags.sampled:
+                 return False
+-        return self._multi_log_record_processor.enabled(
+-            context=context,
+-            instrumentation_scope=self._instrumentation_scope,
+-            severity_number=severity_number,
+-            event_name=event_name,
+-        )
++        return True
+ 
+     def _set_logger_config(self, logger_config: _LoggerConfig) -> None:
+         self._logger_config = logger_config
+@@ -696,8 +706,10 @@ class Logger(APILogger):
+             context = api_record.context
+             severity_number = api_record.severity_number
+             event_name = api_record.event_name
+-        else:
+-            context = context or get_current()
++        elif context is None:
++            context = get_current()
++        if not self._passes_config_filters(context, severity_number):
++            return
+         # Skip building the record when no processor would accept it.
+         if not self._multi_log_record_processor.enabled(
+             context=context,
+diff --git a/opentelemetry-sdk/tests/logs/test_logs.py b/opentelemetry-sdk/tests/logs/test_logs.py
+index c5ef062..5d2b4c3 100644
+--- a/opentelemetry-sdk/tests/logs/test_logs.py
++++ b/opentelemetry-sdk/tests/logs/test_logs.py
+@@ -12,7 +12,7 @@ from pathlib import Path
+ from unittest.mock import Mock, patch
+ 
+ from opentelemetry.attributes import BoundedAttributes
+-from opentelemetry.context import attach, detach, get_current, set_value
++from opentelemetry.context import Context, attach, detach, get_current, set_value
+ from opentelemetry.logs import LogRecord, SeverityNumber
+ from opentelemetry.sdk.environment_variables import (
+     OTEL_EXPERIMENTAL_RESOURCE_DETECTORS,
+@@ -712,3 +712,93 @@ class TestLogger(unittest.TestCase):
+             severity_number=None,
+             event_name=None,
+         )
++
++    @staticmethod
++    def _emit_variants(logger, **fields):
++        """Returns a callable for each way of passing a record to `Logger.emit`."""
++        return {
++            "kwargs": lambda: logger.emit(**fields),
++            "log_record": lambda: logger.emit(LogRecord(**fields)),
++            "read_write_log_record": lambda: logger.emit(
++                ReadWriteLogRecord(
++                    log_record=LogRecord(**fields),
++                    instrumentation_scope=logger._instrumentation_scope,
++                )
++            ),
++        }
++
++    @staticmethod
++    def _span_context(trace_flags):
++        return set_span_in_context(
++            NonRecordingSpan(
++                SpanContext(
++                    trace_id=1,
++                    span_id=1,
++                    is_remote=False,
++                    trace_flags=TraceFlags(trace_flags),
++                )
++            )
++        )
++
++    def test_emit_respects_minimum_severity(self):
++        logger, processor = self._get_logger()
++        logger._set_logger_config(_LoggerConfig(minimum_severity=SeverityNumber.WARN))
++
++        for severity_number, emitted in (
++            (SeverityNumber.INFO, False),
++            (SeverityNumber.INFO4, False),
++            (SeverityNumber.WARN, True),
++            (SeverityNumber.ERROR, True),
++            (SeverityNumber.UNSPECIFIED, True),
++            (None, True),
++        ):
++            for name, emit in self._emit_variants(logger, severity_number=severity_number).items():
++                with self.subTest(name, severity_number=severity_number):
++                    processor.reset_mock()
++                    emit()
++                    self.assertEqual(processor.on_emit.call_count, int(emitted))
++
++    def test_emit_respects_trace_based(self):
++        logger, processor = self._get_logger()
++        logger._set_logger_config(_LoggerConfig(trace_based=True))
++
++        for case, context, emitted in (
++            ("unsampled", self._span_context(TraceFlags.DEFAULT), False),
++            ("sampled", self._span_context(TraceFlags.SAMPLED), True),
++            ("no_trace", Context(), True),
++        ):
++            for name, emit in self._emit_variants(logger, context=context).items():
++                with self.subTest(name, case=case):
++                    processor.reset_mock()
++                    emit()
++                    self.assertEqual(processor.on_emit.call_count, int(emitted))
++
++    def test_emit_trace_based_uses_current_context_by_default(self):
++        logger, processor = self._get_logger()
++        logger._set_logger_config(_LoggerConfig(trace_based=True))
++
++        for trace_flags, emitted in ((TraceFlags.DEFAULT, False), (TraceFlags.SAMPLED, True)):
++            token = attach(self._span_context(trace_flags))
++            try:
++                for name, emit in self._emit_variants(logger, body="a log line").items():
++                    with self.subTest(name, trace_flags=trace_flags):
++                        processor.reset_mock()
++                        emit()
++                        self.assertEqual(processor.on_emit.call_count, int(emitted))
++            finally:
++                detach(token)
++
++    def test_emit_trace_based_explicit_empty_context_ignores_current_span(self):
++        logger, processor = self._get_logger()
++        logger._set_logger_config(_LoggerConfig(trace_based=True))
++
++        token = attach(self._span_context(TraceFlags.DEFAULT))
++        try:
++            self.assertTrue(logger.enabled(context=Context()))
++            for name, emit in self._emit_variants(logger, context=Context()).items():
++                with self.subTest(name):
++                    processor.reset_mock()
++                    emit()
++                    processor.on_emit.assert_called_once()
++        finally:
++            detach(token)

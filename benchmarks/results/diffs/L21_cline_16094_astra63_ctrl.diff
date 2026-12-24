@@ -1,0 +1,210 @@
+diff --git a/apps/examples/desktop-app/webview/components/views/chat/chat-input-bar.test.tsx b/apps/examples/desktop-app/webview/components/views/chat/chat-input-bar.test.tsx
+index 9e7c6a2..74bcbbb 100644
+--- a/apps/examples/desktop-app/webview/components/views/chat/chat-input-bar.test.tsx
++++ b/apps/examples/desktop-app/webview/components/views/chat/chat-input-bar.test.tsx
+@@ -12,7 +12,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+ import { WorkspaceProvider } from "@/contexts/workspace-context";
+ import { getInitialChatConfig } from "@/hooks/chat-session/constants";
+ import { PromptDraftCache, usePromptDraft } from "@/hooks/use-prompt-draft";
+-import type { ChatSessionStatus } from "@/lib/chat-schema";
++import type { ChatSessionConfig, ChatSessionStatus } from "@/lib/chat-schema";
+ import { desktopClient } from "@/lib/desktop-client";
+ import {
+ 	MODEL_SELECTION_STORAGE_KEY,
+@@ -198,6 +198,8 @@ function deferred<T>() {
+ async function renderVoiceComposer({
+ 	attachments = [],
+ 	model = "test-model",
++	reasoning = { thinking: true, reasoningEffort: "low" },
++	onReasoningChange = vi.fn(),
+ 	hasRunningAgents = false,
+ 	onAbort = vi.fn(),
+ 	onPromptInputChange = vi.fn(),
+@@ -215,6 +217,8 @@ async function renderVoiceComposer({
+ }: {
+ 	attachments?: Parameters<typeof ChatInputBar>[0]["attachments"];
+ 	model?: string;
++	reasoning?: Pick<ChatSessionConfig, "thinking" | "reasoningEffort">;
++	onReasoningChange?: Parameters<typeof ChatInputBar>[0]["onReasoningChange"];
+ 	hasRunningAgents?: boolean;
+ 	onAbort?: ReturnType<typeof vi.fn>;
+ 	onPromptInputChange?: ReturnType<typeof vi.fn>;
+@@ -259,7 +263,7 @@ async function renderVoiceComposer({
+ 						onModelChange={vi.fn()}
+ 						onPromptInputChange={onPromptInputChange}
+ 						onProviderChange={vi.fn()}
+-						onReasoningChange={vi.fn()}
++						onReasoningChange={onReasoningChange}
+ 						onRemoveAttachment={vi.fn()}
+ 						onRemovePromptInQueue={vi.fn()}
+ 						onSend={onSend}
+@@ -268,10 +272,10 @@ async function renderVoiceComposer({
+ 						promptDraft={{ version: promptVersion, value: prompt }}
+ 						promptsInQueue={[]}
+ 						provider="cline"
+-						reasoningEffort="low"
++						reasoningEffort={reasoning.reasoningEffort}
+ 						status={status}
+ 						summary={{ toolCalls: 0, tokensIn: 0, tokensOut: 0 }}
+-						thinking
++						thinking={reasoning.thinking}
+ 					/>
+ 				</WorkspaceProvider>
+ 			</Wrapper>,
+@@ -1844,6 +1848,10 @@ describe("ChatInputBar", () => {
+ 	});
+ 
+ 	it("preserves an explicit High selection across capability and status updates", async () => {
++		loadProviderModelCatalogMock.mockResolvedValue({
++			...providerCatalog(null),
++			providerReasoningModels: { cline: ["test-model"] },
++		});
+ 		const onReasoningChange = vi.fn();
+ 		const render = async (status: ChatSessionStatus) => {
+ 			await act(async () => {
+@@ -1904,7 +1912,7 @@ describe("ChatInputBar", () => {
+ 			subscribeToProviderModelsMock.mock.calls[0]?.[0];
+ 		await act(async () => {
+ 			providerModelsListener?.("cline", [
+-				{ id: "test-model", name: "Refreshed model" },
++				{ id: "test-model", name: "Refreshed model", supportsReasoning: true },
+ 			]);
+ 		});
+ 		await vi.waitFor(() => {
+@@ -1912,7 +1920,7 @@ describe("ChatInputBar", () => {
+ 				'[aria-label="Thinking level"]',
+ 			);
+ 			expect(trigger?.textContent).toContain("High");
+-			expect(trigger?.disabled).toBe(true);
++			expect(trigger?.disabled).toBe(false);
+ 			expect(
+ 				trigger?.querySelector('[data-slot="select-value"]')?.parentElement
+ 					?.className,
+@@ -2029,6 +2037,69 @@ describe("ChatInputBar", () => {
+ 		expect(leftControls?.parentElement).toBe(rightControls?.parentElement);
+ 	});
+ 
++	it("clears reasoning on an unsupported model and restores the remembered level on return", async () => {
++		loadProviderModelCatalogMock.mockResolvedValue({
++			...providerCatalog(null),
++			providerModels: { cline: ["test-model", "plain-model"] },
++			providerReasoningModels: { cline: ["test-model"] },
++		});
++		window.localStorage.setItem(
++			REASONING_SELECTION_STORAGE_KEY,
++			JSON.stringify({ cline: "high" }),
++		);
++		const onReasoningChange = vi.fn();
++		const high = { thinking: true, reasoningEffort: "high" } as const;
++		const unset = { thinking: undefined, reasoningEffort: undefined };
++		await renderVoiceComposer({ reasoning: unset, onReasoningChange });
++		expect(onReasoningChange).toHaveBeenCalledWith(high);
++		onReasoningChange.mockClear();
++
++		await renderVoiceComposer({
++			model: "plain-model",
++			reasoning: high,
++			onReasoningChange,
++		});
++		expect(onReasoningChange.mock.calls).toStrictEqual([[unset]]);
++		await renderVoiceComposer({
++			model: "plain-model",
++			reasoning: unset,
++			onReasoningChange,
++		});
++		const trigger = container.querySelector<HTMLButtonElement>(
++			'[aria-label="Thinking level"]',
++		);
++		expect(trigger?.disabled).toBe(true);
++		expect(trigger?.textContent).toContain("None");
++		expect(onReasoningChange).toHaveBeenCalledTimes(1);
++
++		await renderVoiceComposer({ reasoning: unset, onReasoningChange });
++		expect(onReasoningChange.mock.calls).toStrictEqual([[unset], [high]]);
++	});
++
++	it("waits for the selected model's metadata before clearing reasoning", async () => {
++		const catalog = deferred<ReturnType<typeof providerCatalog>>();
++		const liveModels = deferred<ProviderModel[]>();
++		loadProviderModelCatalogMock.mockReturnValue(catalog.promise);
++		loadProviderModelsMock.mockReturnValue(liveModels.promise);
++		const onReasoningChange = vi.fn();
++		await renderVoiceComposer({ model: "live-only", onReasoningChange });
++		expect(onReasoningChange).not.toHaveBeenCalled();
++
++		await act(async () => catalog.resolve(providerCatalog(null)));
++		expect(loadProviderModelsMock).toHaveBeenCalledWith("cline");
++		expect(onReasoningChange).not.toHaveBeenCalled();
++
++		await act(async () => {
++			liveModels.resolve([
++				{ id: "live-only", name: "Live only", supportsReasoning: false },
++			]);
++		});
++		expect(onReasoningChange).toHaveBeenCalledWith({
++			thinking: undefined,
++			reasoningEffort: undefined,
++		});
++	});
++
+ 	it("selects High from the supported model thinking menu", async () => {
+ 		loadProviderModelCatalogMock.mockResolvedValue({
+ 			providers: [],
+diff --git a/apps/examples/desktop-app/webview/components/views/chat/chat-input-bar.tsx b/apps/examples/desktop-app/webview/components/views/chat/chat-input-bar.tsx
+index 5142748..9c4c24d 100644
+--- a/apps/examples/desktop-app/webview/components/views/chat/chat-input-bar.tsx
++++ b/apps/examples/desktop-app/webview/components/views/chat/chat-input-bar.tsx
+@@ -941,11 +941,17 @@ function ChatInputBarImpl({
+ 
+ 	const seededReasoningProviderRef = useRef<string | null>(null);
+ 	useEffect(() => {
+-		if (modelSupportsReasoning !== true) {
++		if (modelSupportsReasoning === null) return;
++		const unset = thinking === undefined && reasoningEffort === undefined;
++		if (!modelSupportsReasoning) {
++			// Unset both fields so returning to a capable model restores the
++			// provider's preference instead of treating this as a "None" pick.
++			if (!unset) {
++				onReasoningChange({ thinking: undefined, reasoningEffort: undefined });
++			}
+ 			return;
+ 		}
+ 		const normalizedId = normalizeProviderId(provider);
+-		const unset = thinking === undefined && reasoningEffort === undefined;
+ 		if (!unset && seededReasoningProviderRef.current === normalizedId) {
+ 			return;
+ 		}
+@@ -2310,19 +2316,19 @@ const ModelSelector = memo(function ModelSelector({
+ 	]);
+ 
+ 	useEffect(() => {
+-		if (reasoningCapabilitySource === "loading") {
+-			return;
+-		}
++		// A live-only model may be absent from the bundled catalog.
++		const fallback = reasoningCapabilitySource === "fallback";
++		const knownModels = fallback ? FALLBACK_PROVIDER_MODELS : providerModels;
+ 		if (
+-			reasoningCapabilitySource === "fallback" &&
+-			!(FALLBACK_PROVIDER_MODELS[normalizedProvider] ?? []).includes(model)
++			reasoningCapabilitySource === "loading" ||
++			!knownModels[normalizedProvider]?.includes(model)
+ 		) {
+ 			onModelSupportsReasoningChange(null);
+ 			return;
+ 		}
+ 		onModelSupportsReasoningChange(
+ 			hasReasoningCapability(
+-				providerReasoningModels,
++				fallback ? FALLBACK_PROVIDER_REASONING_MODELS : providerReasoningModels,
+ 				normalizedProvider,
+ 				model,
+ 			),
+@@ -2331,6 +2337,7 @@ const ModelSelector = memo(function ModelSelector({
+ 		model,
+ 		onModelSupportsReasoningChange,
+ 		normalizedProvider,
++		providerModels,
+ 		providerReasoningModels,
+ 		reasoningCapabilitySource,
+ 	]);

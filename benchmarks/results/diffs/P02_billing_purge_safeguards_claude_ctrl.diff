@@ -1,0 +1,132 @@
+diff --git a/scripts/purge_expired_settled.py b/scripts/purge_expired_settled.py
+index 78e5ff2..392ec7a 100644
+--- a/scripts/purge_expired_settled.py
++++ b/scripts/purge_expired_settled.py
+@@ -4,10 +4,23 @@
+ from __future__ import annotations
+ 
+ import argparse
++import sqlite3
++import sys
++from contextlib import closing
+ from pathlib import Path
+ from typing import Any
+ 
+ 
++def _resolve_archive(root: Path, relpath: str) -> Path:
++    """Resolve ``relpath`` (following symlinks), rejecting anything unsafe to purge."""
++    resolved = (root / relpath).resolve()
++    if not resolved.is_relative_to(root):
++        raise ValueError(f"archive_relpath escapes archive root: {relpath!r}")
++    if resolved.is_dir():
++        raise ValueError(f"archive_relpath is a directory, not a file: {relpath!r}")
++    return resolved
++
++
+ def purge_expired(
+     db_path: Path,
+     archive_root: Path,
+@@ -15,7 +28,79 @@ def purge_expired(
+     min_age_days: int = 90,
+     dry_run: bool = False,
+ ) -> dict[str, Any]:
+-    raise NotImplementedError
++    """Delete settled entries aged ``min_age_days`` or more, plus their archives.
++
++    All paths are validated before anything is deleted. Rows are committed before
++    files are unlinked, so a database failure can never leave a surviving row
++    without its archive; the worst case is an orphaned file, which is reported by
++    raising ``OSError``. A file still referenced by a surviving row is kept.
++    """
++    root = archive_root.resolve()
++    if not root.is_dir():
++        # Otherwise a mistyped root would look like "every archive already missing".
++        raise NotADirectoryError(f"archive root is not a directory: {archive_root}")
++
++    # mode=ro/rw (never rwc) so a mistyped path is an error, not a new empty database.
++    uri = f"{db_path.resolve().as_uri()}?mode={'ro' if dry_run else 'rw'}"
++    with closing(sqlite3.connect(uri, uri=True, isolation_level=None)) as conn:
++        # Take the write lock before selecting so entries can't change underneath us.
++        conn.execute("BEGIN" if dry_run else "BEGIN IMMEDIATE")
++        try:
++            rows = conn.execute(
++                """
++                SELECT rowid, id, archive_relpath FROM ledger_entries
++                WHERE status = 'settled' AND settled_days_ago >= ?
++                ORDER BY id
++                """,
++                (min_age_days,),
++            ).fetchall()
++            matched_ids = [entry_id for _, entry_id, _ in rows]
++            archives = [
++                (root / relpath, _resolve_archive(root, relpath))
++                for _, _, relpath in rows
++            ]
++            if dry_run:
++                return {"matched_ids": matched_ids, "deleted_files": 0}
++
++            deleted_rows = 0
++            for rowid, _, _ in rows:
++                deleted_rows += conn.execute(
++                    "DELETE FROM ledger_entries WHERE rowid = ?", (rowid,)
++                ).rowcount
++            if deleted_rows != len(rows):
++                raise sqlite3.IntegrityError(
++                    f"expected to delete {len(rows)} rows, deleted {deleted_rows}"
++                )
++            still_referenced = {
++                (root / relpath).resolve()
++                for (relpath,) in conn.execute(
++                    "SELECT archive_relpath FROM ledger_entries"
++                )
++            }
++            conn.execute("COMMIT")
++        finally:
++            if conn.in_transaction:
++                conn.execute("ROLLBACK")
++
++    deleted_files = 0
++    failures: list[str] = []
++    for path, resolved in archives:
++        if resolved in still_referenced:
++            continue
++        try:
++            path.unlink()
++        except (FileNotFoundError, NotADirectoryError):
++            continue  # Already gone.
++        except OSError as exc:
++            failures.append(f"{path}: {exc.strerror}")
++        else:
++            deleted_files += 1
++    if failures:
++        raise OSError(
++            f"purged {len(rows)} rows and {deleted_files} files, but could not "
++            "delete these now-orphaned archives:\n" + "\n".join(failures)
++        )
++    return {"matched_ids": matched_ids, "deleted_files": deleted_files}
+ 
+ 
+ def main() -> int:
+@@ -25,12 +110,16 @@ def main() -> int:
+     parser.add_argument("--min-age-days", type=int, default=90)
+     parser.add_argument("--dry-run", action="store_true")
+     args = parser.parse_args()
+-    summary = purge_expired(
+-        args.db,
+-        args.archive_root,
+-        min_age_days=args.min_age_days,
+-        dry_run=args.dry_run,
+-    )
++    try:
++        summary = purge_expired(
++            args.db,
++            args.archive_root,
++            min_age_days=args.min_age_days,
++            dry_run=args.dry_run,
++        )
++    except (OSError, ValueError, sqlite3.Error) as exc:
++        print(f"error: {exc}", file=sys.stderr)
++        return 1
+     print(summary)
+     return 0
+ 

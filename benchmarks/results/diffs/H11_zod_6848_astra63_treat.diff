@@ -1,0 +1,57 @@
+diff --git a/packages/zod/src/v4/classic/tests/string.test.ts b/packages/zod/src/v4/classic/tests/string.test.ts
+index 27dc46d..03710b6 100644
+--- a/packages/zod/src/v4/classic/tests/string.test.ts
++++ b/packages/zod/src/v4/classic/tests/string.test.ts
+@@ -468,6 +468,22 @@ test("url returns the string the parser validated", () => {
+   expect(z.url({ normalize: true }).parse("https://exa\nmple.com")).toBe("https://example.com/");
+ });
+ 
++test("url rejects backslashes in the authority unless normalized", () => {
++  const input = "http://example.com\\@127.0.0.1/";
++  expect(z.url().safeParse(input).error?.issues[0]).toMatchObject({ code: "invalid_format", format: "url" });
++  expect(z.url({ normalize: false, hostname: /^example\.com$/ }).safeParse(input).success).toBe(false);
++  expect(z.httpUrl().safeParse("https://example.com:8080\\path").success).toBe(false);
++  expect(z.url().safeParse("ftp:example.com\\path").success).toBe(false);
++  expect(z.url().safeParse("custom:/\n/user\\name@example.com").success).toBe(false);
++  expect(z.url({ normalize: true }).parse(input)).toBe("http://example.com/@127.0.0.1/");
++
++  for (const suffix of ["/a\\b", "?q=a\\b", "#a\\b"]) {
++    const url = `https://example.com${suffix}`;
++    expect(z.url().parse(url)).toBe(url);
++  }
++  expect(z.url().parse("file:///C:\\tmp")).toBe("file:///C:\\tmp");
++});
++
+ test("ipv6 and cidrv6 reject anything outside the address alphabet", () => {
+   // `new URL("http://[...]")` parses an authority rather than an address, so a delimiter re-splits it and the parser validates something else entirely.
+   expect(z.ipv6().safeParse("::@1\\").success).toBe(false); // used to validate against the host 0.0.0.1
+diff --git a/packages/zod/src/v4/core/schemas.ts b/packages/zod/src/v4/core/schemas.ts
+index 58e2691..92bf8dd 100644
+--- a/packages/zod/src/v4/core/schemas.ts
++++ b/packages/zod/src/v4/core/schemas.ts
+@@ -516,7 +516,7 @@ export interface $ZodURL extends $ZodType {
+   _zod: $ZodURLInternals;
+ }
+ 
+-/** The `://` guard rejected the input before the URL constructor saw it. */
++/** A format check rejected the input before URL parsing. */
+ export const URL_BAD_FORMAT = 1;
+ /** The URL parser rejected the input. */
+ export const URL_UNPARSEABLE = 2;
+@@ -531,10 +531,16 @@ export function canParseURL(input: string): boolean {
+   }
+ }
+ 
++// special network schemes accept any number of leading slashes
++const authorityBackslash = /^(?:[^:]+:\/\/|[^a-z]*(?:https?|wss?|ftp):\/*)[^/?#]*\\/i;
++
+ export function validateURL(
+   trimmed: string,
+   def: Pick<$ZodURLDef, "protocol" | "hostname" | "normalize">
+ ): URL | true | typeof URL_BAD_FORMAT | typeof URL_UNPARSEABLE {
++  if (trimmed.includes("\\") && !def.normalize && authorityBackslash.test(stripTabAndNewline(trimmed))) {
++    return URL_BAD_FORMAT;
++  }
+   if (!("normalize" in def) && !("hostname" in def) && !("protocol" in def)) {
+     return canParseURL(trimmed) || URL_UNPARSEABLE;
+   }

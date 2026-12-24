@@ -1,0 +1,414 @@
+diff --git a/src/lib.rs b/src/lib.rs
+index 8a0c31b..bca58dd 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -2730,6 +2730,55 @@ fn bincode_check_zst_len<T>(len: usize) -> Result<(), DecodeError> {
+     }
+ }
+ 
++#[cfg(feature = "impl_bincode")]
++fn bincode_alloc_error(_: CollectionAllocErr) -> DecodeError {
++    DecodeError::Other("SmallVec allocation failed")
++}
++
++/// Reads bytes without allocating based on an unverified length prefix.
++///
++/// # Safety
++/// `A::Item` must be `u8`.
++#[cfg(feature = "impl_bincode")]
++unsafe fn bincode_decode_bytes<A: Array, R: Reader>(
++    reader: &mut R,
++    len: usize
++) -> Result<SmallVec<A>, DecodeError> {
++    let mut vec = SmallVec::<A>::new();
++    if let Some(bytes) = reader.peek_read(len).and_then(|bytes| bytes.get(..len)) {
++        // The entire payload is available, so reserving its length is safe.
++        vec.try_reserve_exact(len).map_err(bincode_alloc_error)?;
++        // SAFETY: A::Item is u8, and capacity for len bytes was reserved.
++        unsafe {
++            core::ptr::copy_nonoverlapping(bytes.as_ptr(), vec.as_mut_ptr() as *mut u8, len);
++            vec.set_len(len);
++        }
++        reader.consume(len);
++    } else {
++        // A reader may not support peeking, or may have insufficient bytes.
++        // Read bounded chunks before growing the vector, so a short input
++        // cannot cause a large allocation or zero-fill based on its prefix.
++        let mut buf = [0u8; 4096];
++        while vec.len() < len {
++            let count = core::cmp::min(len - vec.len(), buf.len());
++            reader.read(&mut buf[..count])?;
++            vec.try_reserve(count).map_err(bincode_alloc_error)?;
++            let old_len = vec.len();
++            // SAFETY: A::Item is u8, and capacity for count additional bytes
++            // was reserved. Only initialized bytes are added to the length.
++            unsafe {
++                core::ptr::copy_nonoverlapping(
++                    buf.as_ptr(),
++                    vec.as_mut_ptr().add(old_len) as *mut u8,
++                    count
++                );
++                vec.set_len(old_len + count);
++            }
++        }
++    }
++    Ok(vec)
++}
++
+ #[cfg(feature = "impl_bincode")]
+ impl<A, Context> Decode<Context> for SmallVec<A>
+ where
+@@ -2745,28 +2794,16 @@ where
+         decoder.claim_container_read::<A::Item>(len)?;
+         bincode_check_zst_len::<A::Item>(len)?;
+ 
+-        let mut vec = SmallVec::with_capacity(len);
+         if unty::type_equal::<A::Item, u8>() {
+-            // Initialize the smallvec's buffer.  Note that we need to do this
+-            // through the raw pointer as we cannot name the type
+-            // [u8; N] even though A::Item is u8.
+-            let ptr = vec.as_mut_ptr();
+-            // SAFETY: A::Item is u8 and the smallvec has been allocated with
+-            // enough capacity
+-            unsafe {
+-                core::ptr::write_bytes(ptr, 0, len);
+-                vec.set_len(len);
+-            }
+-            // Read the data into the smallvec's buffer.
+-            let slice = vec.as_mut_slice();
+-            // SAFETY: A::Item is u8
+-            let slice = unsafe { core::mem::transmute::<&mut [A::Item], &mut [u8]>(slice) };
+-            decoder.reader().read(slice)?;
+-        } else {
+-            for _ in 0..len {
+-                decoder.unclaim_bytes_read(core::mem::size_of::<A::Item>());
+-                vec.push(A::Item::decode(decoder)?);
+-            }
++            // SAFETY: A::Item is u8.
++            return unsafe { bincode_decode_bytes(decoder.reader(), len) };
++        }
++        let mut vec = SmallVec::new();
++        for _ in 0..len {
++            decoder.unclaim_bytes_read(core::mem::size_of::<A::Item>());
++            let item = A::Item::decode(decoder)?;
++            vec.try_reserve(1).map_err(bincode_alloc_error)?;
++            vec.push(item);
+         }
+         Ok(vec)
+     }
+@@ -2789,28 +2826,16 @@ where
+         decoder.claim_container_read::<A::Item>(len)?;
+         bincode_check_zst_len::<A::Item>(len)?;
+ 
+-        let mut vec = SmallVec::with_capacity(len);
+         if unty::type_equal::<A::Item, u8>() {
+-            // Initialize the smallvec's buffer.  Note that we need to do this
+-            // through the raw pointer as we cannot name the type
+-            // [u8; N] even though A::Item is u8.
+-            let ptr = vec.as_mut_ptr();
+-            // SAFETY: A::Item is u8 and the smallvec has been allocated with
+-            // enough capacity
+-            unsafe {
+-                core::ptr::write_bytes(ptr, 0, len);
+-                vec.set_len(len);
+-            }
+-            // Read the data into the smallvec's buffer.
+-            let slice = vec.as_mut_slice();
+-            // SAFETY: A::Item is u8
+-            let slice = unsafe { core::mem::transmute::<&mut [A::Item], &mut [u8]>(slice) };
+-            decoder.reader().read(slice)?;
+-        } else {
+-            for _ in 0..len {
+-                decoder.unclaim_bytes_read(core::mem::size_of::<A::Item>());
+-                vec.push(A::Item::borrow_decode(decoder)?);
+-            }
++            // SAFETY: A::Item is u8.
++            return unsafe { bincode_decode_bytes(decoder.reader(), len) };
++        }
++        let mut vec = SmallVec::new();
++        for _ in 0..len {
++            decoder.unclaim_bytes_read(core::mem::size_of::<A::Item>());
++            let item = A::Item::borrow_decode(decoder)?;
++            vec.try_reserve(1).map_err(bincode_alloc_error)?;
++            vec.push(item);
+         }
+         Ok(vec)
+     }
+diff --git a/tests/bincode_untrusted_length.rs b/tests/bincode_untrusted_length.rs
+new file mode 100644
+index 0000000..1f77fb7
+--- /dev/null
++++ b/tests/bincode_untrusted_length.rs
+@@ -0,0 +1,272 @@
++//! Untrusted lengths must not panic or cause unbounded upfront allocation.
++#![cfg(feature = "impl_bincode")]
++
++use {
++    bincode::{
++        BorrowDecode,
++        Decode,
++        de::{
++            DecoderImpl,
++            read::{BorrowReader, Reader, SliceReader}
++        },
++        error::DecodeError
++    },
++    smallvec::{Array, SmallVec},
++    std::{
++        alloc::{GlobalAlloc, Layout, System},
++        cell::Cell
++    }
++};
++
++struct TestAllocator;
++
++thread_local! {
++    // Track and cap allocations only on the thread running the guarded decode.
++    static ALLOCATION: Cell<Option<(usize, usize)>> = const { Cell::new(None) };
++}
++
++fn allow_allocation(size: usize) -> bool {
++    ALLOCATION
++        .try_with(|state| match state.get() {
++            Some((limit, largest)) => {
++                state.set(Some((limit, largest.max(size))));
++                size <= limit
++            }
++            None => true
++        })
++        .unwrap_or(true)
++}
++
++unsafe impl GlobalAlloc for TestAllocator {
++    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
++        if allow_allocation(layout.size()) {
++            unsafe { System.alloc(layout) }
++        } else {
++            std::ptr::null_mut()
++        }
++    }
++
++    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
++        unsafe { System.dealloc(ptr, layout) }
++    }
++
++    unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, size: usize) -> *mut u8 {
++        if allow_allocation(size) {
++            unsafe { System.realloc(ptr, layout, size) }
++        } else {
++            std::ptr::null_mut()
++        }
++    }
++}
++
++#[global_allocator]
++static ALLOCATOR: TestAllocator = TestAllocator;
++
++fn with_allocation_limit<T>(limit: usize, f: impl FnOnce() -> T) -> (T, usize) {
++    struct Reset;
++    impl Drop for Reset {
++        fn drop(&mut self) { ALLOCATION.with(|state| state.set(None)); }
++    }
++    ALLOCATION.with(|state| state.set(Some((limit, 0))));
++    let reset = Reset;
++    let result = f();
++    let largest = ALLOCATION.with(|state| state.get().unwrap().1);
++    drop(reset);
++    (result, largest)
++}
++
++// Deliberately uses Reader's default peek_read implementation, even though it
++// can also lend bytes to BorrowDecode.
++struct IncrementalReader<'a>(SliceReader<'a>);
++
++impl Reader for IncrementalReader<'_> {
++    fn read(&mut self, bytes: &mut [u8]) -> Result<(), DecodeError> { self.0.read(bytes) }
++}
++
++impl<'a> BorrowReader<'a> for IncrementalReader<'a> {
++    fn take_bytes(&mut self, len: usize) -> Result<&'a [u8], DecodeError> {
++        self.0.take_bytes(len)
++    }
++}
++
++fn decode<A>(input: &[u8], incremental: bool, borrowed: bool) -> Result<SmallVec<A>, DecodeError>
++where
++    A: Array,
++    A::Item: Decode<()> + for<'a> BorrowDecode<'a, ()>
++{
++    let config = bincode::config::standard();
++    if incremental {
++        let reader = IncrementalReader(SliceReader::new(input));
++        let mut decoder = DecoderImpl::new(reader, config, ());
++        if borrowed {
++            SmallVec::borrow_decode(&mut decoder)
++        } else {
++            SmallVec::decode(&mut decoder)
++        }
++    } else if borrowed {
++        bincode::borrow_decode_from_slice(input, config).map(|(value, _)| value)
++    } else {
++        bincode::decode_from_slice(input, config).map(|(value, _)| value)
++    }
++}
++
++fn length_prefix(len: u64) -> Vec<u8> {
++    // 253 announces an eight-byte little-endian integer in standard varints.
++    let mut input = vec![253];
++    input.extend_from_slice(&len.to_le_bytes());
++    input
++}
++
++fn encode<T: bincode::Encode>(value: &T, capacity: usize) -> Vec<u8> {
++    let mut bytes = vec![0; capacity];
++    let used = bincode::encode_into_slice(value, &mut bytes, bincode::config::standard()).unwrap();
++    bytes.truncate(used);
++    bytes
++}
++
++#[test]
++fn overflowing_lengths_return_errors() {
++    let input = length_prefix(u64::MAX);
++    for incremental in [false, true] {
++        for borrowed in [false, true] {
++            assert!(decode::<[u8; 4]>(&input, incremental, borrowed).is_err());
++            assert!(decode::<[u64; 4]>(&input, incremental, borrowed).is_err());
++        }
++    }
++}
++
++#[test]
++fn truncated_huge_lengths_do_not_allocate_from_the_prefix() {
++    // Fits usize on 32-bit targets as well, but would allocate and zero 1 GiB
++    // in the old byte decoder. Deny large allocations to keep regressions safe.
++    for payload_len in [0, 17, 5000] {
++        let mut input = length_prefix(1 << 30);
++        input.resize(input.len() + payload_len, 1);
++        for incremental in [false, true] {
++            for borrowed in [false, true] {
++                let (result, largest) = with_allocation_limit(64 * 1024, || {
++                    decode::<[u8; 4]>(&input, incremental, borrowed)
++                });
++                assert!(matches!(result, Err(DecodeError::UnexpectedEnd { .. })));
++                assert!(largest <= 4096, "requested {} bytes", largest);
++
++                let (result, largest) = with_allocation_limit(64 * 1024, || {
++                    decode::<[u64; 4]>(&input, incremental, borrowed)
++                });
++                assert!(matches!(result, Err(DecodeError::UnexpectedEnd { .. })));
++                // Element storage follows the successfully decoded payload.
++                assert!(largest <= 64 * 1024, "requested {} bytes", largest);
++            }
++        }
++    }
++}
++
++#[test]
++fn allocation_failures_are_decode_errors() {
++    let bytes: SmallVec<[u8; 4]> = (0..10_000).map(|n| n as u8).collect();
++    let numbers: SmallVec<[u64; 4]> = (0..100).collect();
++    let bytes = encode(&bytes, 10_016);
++    let numbers = encode(&numbers, 1024);
++    for incremental in [false, true] {
++        for borrowed in [false, true] {
++            // Reject the first heap allocation, then reject a later growth.
++            for limit in [0, 4096] {
++                let (result, largest) = with_allocation_limit(limit, || {
++                    decode::<[u8; 4]>(&bytes, incremental, borrowed)
++                });
++                assert!(matches!(result, Err(DecodeError::Other(_))));
++                assert!(largest > limit);
++            }
++            for limit in [0, 64] {
++                let (result, largest) = with_allocation_limit(limit, || {
++                    decode::<[u64; 4]>(&numbers, incremental, borrowed)
++                });
++                assert!(matches!(result, Err(DecodeError::Other(_))));
++                assert!(largest > limit);
++            }
++        }
++    }
++}
++
++#[test]
++fn valid_bytes_roundtrip_across_chunk_boundaries() {
++    for len in [0, 1, 4, 5, 4095, 4096, 4097, 10_000] {
++        let expected: SmallVec<[u8; 4]> = (0..len).map(|n| n as u8).collect();
++        let mut input = encode(&expected, len + 16);
++        input.push(42);
++        for incremental in [false, true] {
++            for borrowed in [false, true] {
++                let actual = decode::<[u8; 4]>(&input, incremental, borrowed).unwrap();
++                assert_eq!(actual, expected);
++            }
++        }
++        // Both direct-copy decoders must consume exactly the payload.
++        let config = bincode::config::standard();
++        let (actual, used): (SmallVec<[u8; 4]>, _) =
++            bincode::decode_from_slice(&input, config).unwrap();
++        assert_eq!(actual, expected);
++        assert_eq!(input[used..], [42]);
++        let (_, used): (SmallVec<[u8; 4]>, _) =
++            bincode::borrow_decode_from_slice(&input, config).unwrap();
++        assert_eq!(input[used..], [42]);
++
++        let reader = IncrementalReader(SliceReader::new(&input));
++        let mut decoder = DecoderImpl::new(reader, config, ());
++        let actual = SmallVec::<[u8; 4]>::decode(&mut decoder).unwrap();
++        assert_eq!(actual, expected);
++        assert_eq!(u8::decode(&mut decoder).unwrap(), 42);
++        let reader = IncrementalReader(SliceReader::new(&input));
++        let mut decoder = DecoderImpl::new(reader, config, ());
++        let actual = SmallVec::<[u8; 4]>::borrow_decode(&mut decoder).unwrap();
++        assert_eq!(actual, expected);
++        assert_eq!(u8::decode(&mut decoder).unwrap(), 42);
++    }
++}
++
++#[test]
++fn valid_non_byte_and_borrowed_elements_roundtrip() {
++    let numbers: SmallVec<[u64; 4]> = (0..100).map(|n| n * 1000).collect();
++    let input = encode(&numbers, 1024);
++    for incremental in [false, true] {
++        for borrowed in [false, true] {
++            assert_eq!(
++                decode::<[u64; 4]>(&input, incremental, borrowed).unwrap(),
++                numbers
++            );
++        }
++    }
++
++    let strings = SmallVec::<[&str; 4]>::from_slice(&["a", "bc", "", "def", "ghij"]);
++    let input = encode(&strings, 128);
++    let (actual, used): (SmallVec<[&str; 4]>, _) =
++        bincode::borrow_decode_from_slice(&input, bincode::config::standard()).unwrap();
++    assert_eq!(actual, strings);
++    assert_eq!(used, input.len());
++    let reader = IncrementalReader(SliceReader::new(&input));
++    let mut decoder = DecoderImpl::new(reader, bincode::config::standard(), ());
++    let actual = SmallVec::<[&str; 4]>::borrow_decode(&mut decoder).unwrap();
++    assert_eq!(actual, strings);
++}
++
++#[test]
++fn configured_limits_are_still_enforced() {
++    let input = length_prefix(1 << 30);
++    let config = bincode::config::standard().with_limit::<64>();
++    assert!(matches!(
++        bincode::decode_from_slice::<SmallVec<[u8; 4]>, _>(&input, config),
++        Err(DecodeError::LimitExceeded)
++    ));
++    assert!(matches!(
++        bincode::borrow_decode_from_slice::<SmallVec<[u64; 4]>, _>(&input, config),
++        Err(DecodeError::LimitExceeded)
++    ));
++    // Exercise successful per-element unclaiming with a finite limit too.
++    let values = SmallVec::<[u32; 4]>::from_slice(&[1, 2, 3, 4, 5]);
++    let input = encode(&values, 32);
++    let (actual, _): (SmallVec<[u32; 4]>, _) =
++        bincode::decode_from_slice(&input, config).unwrap();
++    assert_eq!(actual, values);
++    let (actual, _): (SmallVec<[u32; 4]>, _) =
++        bincode::borrow_decode_from_slice(&input, config).unwrap();
++    assert_eq!(actual, values);
++}

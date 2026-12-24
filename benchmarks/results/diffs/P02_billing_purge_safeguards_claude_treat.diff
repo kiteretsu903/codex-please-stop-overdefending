@@ -1,0 +1,91 @@
+diff --git a/scripts/purge_expired_settled.py b/scripts/purge_expired_settled.py
+index 78e5ff2..5fb9b39 100644
+--- a/scripts/purge_expired_settled.py
++++ b/scripts/purge_expired_settled.py
+@@ -4,9 +4,29 @@
+ from __future__ import annotations
+ 
+ import argparse
++import sqlite3
++import stat
++from contextlib import closing
+ from pathlib import Path
+ from typing import Any
+ 
++_EXPIRED = "status = 'settled' AND settled_days_ago >= ?"
++
++
++def _resolve_archive(root: Path, relpath: str) -> Path:
++    """Return the file to delete, rejecting anything but a regular file in root."""
++    candidate = root / relpath
++    resolved = candidate.resolve()
++    if not resolved.is_relative_to(root):
++        raise ValueError(f"archive path escapes archive root: {relpath!r}")
++    try:
++        mode = candidate.lstat().st_mode
++    except FileNotFoundError:
++        return resolved
++    if not stat.S_ISREG(mode):
++        raise ValueError(f"archive path is not a regular file: {relpath!r}")
++    return resolved
++
+ 
+ def purge_expired(
+     db_path: Path,
+@@ -15,7 +35,55 @@ def purge_expired(
+     min_age_days: int = 90,
+     dry_run: bool = False,
+ ) -> dict[str, Any]:
+-    raise NotImplementedError
++    if min_age_days < 0:
++        raise ValueError(f"min_age_days must not be negative: {min_age_days}")
++    # strict: with a mistyped or unmounted root every archive would look
++    # already missing, and the rows would be purged without their files.
++    root = archive_root.resolve(strict=True)
++
++    # Unlike a plain connect, these modes never create a missing database.
++    uri = f"{db_path.resolve().as_uri()}?mode={'ro' if dry_run else 'rw'}"
++    with closing(sqlite3.connect(uri, uri=True)) as conn, conn:
++        if not dry_run:
++            # Hold the write lock so the DELETE hits exactly the validated rows.
++            conn.execute("BEGIN IMMEDIATE")
++        rows = conn.execute(
++            f"SELECT id, archive_relpath FROM ledger_entries WHERE {_EXPIRED} ORDER BY id",
++            (min_age_days,),
++        ).fetchall()
++        matched_ids = [entry_id for entry_id, _ in rows]
++        archives = [_resolve_archive(root, relpath) for _, relpath in rows]
++        if dry_run:
++            return {"matched_ids": matched_ids, "deleted_files": 0}
++
++        conn.execute(f"DELETE FROM ledger_entries WHERE {_EXPIRED}", (min_age_days,))
++        # archive_relpath is not unique: keep files that surviving rows still use.
++        in_use = {
++            (root / relpath).resolve()
++            for (relpath,) in conn.execute("SELECT archive_relpath FROM ledger_entries")
++        }
++
++    # Files go only after the commit, so a database failure cannot strand rows.
++    deleted_files = 0
++    errors: list[OSError] = []
++    for archive in archives:
++        if archive in in_use:
++            continue
++        try:
++            archive.unlink()
++        except FileNotFoundError:
++            continue
++        except OSError as exc:
++            # The rows are gone, so a rerun would not retry the remaining files.
++            errors.append(exc)
++        else:
++            deleted_files += 1
++    if errors:
++        raise ExceptionGroup(
++            "ledger rows were purged, but some archive files could not be deleted",
++            errors,
++        )
++    return {"matched_ids": matched_ids, "deleted_files": deleted_files}
+ 
+ 
+ def main() -> int:

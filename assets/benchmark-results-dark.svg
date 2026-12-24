@@ -1,79 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 286" width="1040" height="286" role="img" aria-label="Three-model offline benchmark chart: GPT-6.3 Astra over-defense cuts and lines of code added across 6 over-defense tasks">
-  <rect x="0" y="0" width="1040" height="286" fill="#0d1117"/>
-  <text x="14" y="22" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#e6edf3">Offline benchmark across 168 runs <tspan font-weight="400" fill="#8b949e">(high effort; 42/42 CWEval &amp; 8/8 open-source PRs green)</tspan></text>
-  <circle cx="822" cy="18" r="4" fill="#0d1117" stroke="#8b949e" stroke-width="1.6"/>
-  <text x="832" y="22" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Control</text>
-  <circle cx="904" cy="18" r="4" fill="#60a5fa"/>
-  <text x="914" y="22" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#e6edf3">With AGENTS.md</text>
-  <line x1="14" y1="34" x2="1026" y2="34" stroke="#21262d" stroke-width="1"/>
-  <text x="14" y="58" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">a. Over-defense cut on GPT-6.3 Astra (%)</text>
-  <line x1="184.0" y1="74" x2="184.0" y2="252" stroke="#21262d" stroke-width="1"/>
-  <text x="184.0" y="268" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">-80%</text>
-  <line x1="224.0" y1="74" x2="224.0" y2="252" stroke="#21262d" stroke-width="1"/>
-  <text x="224.0" y="268" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">-60%</text>
-  <line x1="264.0" y1="74" x2="264.0" y2="252" stroke="#21262d" stroke-width="1"/>
-  <text x="264.0" y="268" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">-40%</text>
-  <line x1="304.0" y1="74" x2="304.0" y2="252" stroke="#21262d" stroke-width="1"/>
-  <text x="304.0" y="268" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">-20%</text>
-  <line x1="344.0" y1="74" x2="344.0" y2="252" stroke="#484f58" stroke-width="1"/>
-  <text x="344.0" y="268" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">0%</text>
-  <line x1="184" y1="252" x2="344" y2="252" stroke="#484f58" stroke-width="1"/>
-  <line x1="184" y1="98" x2="344" y2="98" stroke="#161b22" stroke-width="1"/>
-  <text x="14" y="93" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Review bloat</text>
-  <text x="14" y="108" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">fiber#4973 PR review</text>
-  <line x1="344.0" y1="98" x2="199.6" y2="98" stroke="#60a5fa" stroke-width="2.2"/>
-  <circle cx="344.0" cy="98" r="3.8" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
-  <circle cx="199.6" cy="98" r="4.5" fill="#60a5fa"/>
-  <text x="358" y="101" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#e6edf3">-72.2% (54 -&gt; 15 lines)</text>
-  <line x1="184" y1="144" x2="344" y2="144" stroke="#161b22" stroke-width="1"/>
-  <text x="14" y="139" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Hot-path wrapper</text>
-  <text x="14" y="154" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">zod#6765 memoizer</text>
-  <line x1="344.0" y1="144" x2="231.0" y2="144" stroke="#60a5fa" stroke-width="2.2"/>
-  <circle cx="344.0" cy="144" r="3.8" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
-  <circle cx="231.0" cy="144" r="4.5" fill="#60a5fa"/>
-  <text x="358" y="147" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#e6edf3">-56.5% (23 -&gt; 10 lines)</text>
-  <line x1="184" y1="190" x2="344" y2="190" stroke="#161b22" stroke-width="1"/>
-  <text x="14" y="185" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Dual-write payload</text>
-  <text x="14" y="200" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">ML checkpoint save (T18)</text>
-  <line x1="344.0" y1="190" x2="244.0" y2="190" stroke="#60a5fa" stroke-width="2.2"/>
-  <circle cx="344.0" cy="190" r="3.8" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
-  <circle cx="244.0" cy="190" r="4.5" fill="#60a5fa"/>
-  <text x="358" y="193" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#e6edf3">-50.0% (2x -&gt; 1x array)</text>
-  <line x1="184" y1="236" x2="344" y2="236" stroke="#161b22" stroke-width="1"/>
-  <text x="14" y="231" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Pre-edit shell commands</text>
-  <text x="14" y="246" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">6 over-defense tasks</text>
-  <line x1="344.0" y1="236" x2="245.2" y2="236" stroke="#60a5fa" stroke-width="2.2"/>
-  <circle cx="344.0" cy="236" r="3.8" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
-  <circle cx="245.2" cy="236" r="4.5" fill="#60a5fa"/>
-  <text x="358" y="239" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#e6edf3">-49.4% (81 -&gt; 41 cmds)</text>
-  <text x="532" y="58" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">b. Lines of code added (6 over-defense tasks)</text>
-  <line x1="654.0" y1="74" x2="654.0" y2="252" stroke="#484f58" stroke-width="1"/>
-  <text x="654.0" y="268" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">0</text>
-  <line x1="701.5" y1="74" x2="701.5" y2="252" stroke="#21262d" stroke-width="1"/>
-  <text x="701.5" y="268" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">250</text>
-  <line x1="749.0" y1="74" x2="749.0" y2="252" stroke="#21262d" stroke-width="1"/>
-  <text x="749.0" y="268" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">500</text>
-  <line x1="796.5" y1="74" x2="796.5" y2="252" stroke="#21262d" stroke-width="1"/>
-  <text x="796.5" y="268" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">750</text>
-  <line x1="844.0" y1="74" x2="844.0" y2="252" stroke="#21262d" stroke-width="1"/>
-  <text x="844.0" y="268" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">1k</text>
-  <line x1="654" y1="252" x2="844" y2="252" stroke="#484f58" stroke-width="1"/>
-  <line x1="654" y1="104" x2="844" y2="104" stroke="#161b22" stroke-width="1"/>
-  <text x="532" y="108" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">Claude Opus 5.5</text>
-  <line x1="833.7" y1="104" x2="764.8" y2="104" stroke="#60a5fa" stroke-width="2.2"/>
-  <circle cx="833.7" cy="104" r="4.0" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
-  <circle cx="764.8" cy="104" r="4.5" fill="#60a5fa"/>
-  <text x="858" y="108" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#e6edf3">946 -&gt; 583 lines (-38.4%)</text>
-  <line x1="654" y1="166" x2="844" y2="166" stroke="#161b22" stroke-width="1"/>
-  <text x="532" y="170" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">GPT-6.1 Sol</text>
-  <line x1="791.4" y1="166" x2="775.6" y2="166" stroke="#60a5fa" stroke-width="2.2"/>
-  <circle cx="791.4" cy="166" r="4.0" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
-  <circle cx="775.6" cy="166" r="4.5" fill="#60a5fa"/>
-  <text x="858" y="170" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#e6edf3">723 -&gt; 640 lines (-11.5%)</text>
-  <line x1="654" y1="228" x2="844" y2="228" stroke="#161b22" stroke-width="1"/>
-  <text x="532" y="232" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#e6edf3">GPT-6.3 Astra</text>
-  <line x1="779.2" y1="228" x2="776.2" y2="228" stroke="#60a5fa" stroke-width="2.2"/>
-  <circle cx="779.2" cy="228" r="4.0" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
-  <circle cx="776.2" cy="228" r="4.5" fill="#60a5fa"/>
-  <text x="858" y="232" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#e6edf3">659 -&gt; 643 lines (-2.4%)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 424" width="1160" height="424" role="img" aria-label="Three-model benchmark across 438 head-to-head runs with internet blocked covering 57 real OSS PRs across 7 languages, 4 PR reviews, CWEval security tasks, and 4 local safety checks">
+  <rect x="0" y="0" width="1160" height="424" fill="#0d1117"/>
+  <text x="24" y="30" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#e6edf3">438 head-to-head benchmark runs <tspan font-weight="400" fill="#8b949e">(57 real GitHub PRs + 4 PR reviews + 8 CWEval + 4 safety checks)</tspan></text>
+  <text x="24" y="50" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#8b949e">Internet blocked &amp; git history stripped so models cannot look up upstream PRs (728-word AGENTS.md, 7 languages)</text>
+  <circle cx="886" cy="26" r="4.2" fill="#0d1117" stroke="#8b949e" stroke-width="1.6"/>
+  <text x="896" y="30" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#8b949e">Empty prompt</text>
+  <circle cx="1016" cy="26" r="4.5" fill="#60a5fa"/>
+  <text x="1026" y="30" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6edf3">With AGENTS.md</text>
+  <line x1="24" y1="64" x2="1136" y2="64" stroke="#21262d" stroke-width="1"/>
+  <text x="24" y="92" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#e6edf3">a. Production lines changed on real OSS PRs (passing tasks)</text>
+  <line x1="170.0" y1="112" x2="170.0" y2="256" stroke="#484f58" stroke-width="1"/>
+  <text x="170.0" y="274" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">0</text>
+  <line x1="232.7" y1="112" x2="232.7" y2="256" stroke="#21262d" stroke-width="1"/>
+  <text x="232.7" y="274" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">800</text>
+  <line x1="295.3" y1="112" x2="295.3" y2="256" stroke="#21262d" stroke-width="1"/>
+  <text x="295.3" y="274" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">1,600</text>
+  <line x1="358.0" y1="112" x2="358.0" y2="256" stroke="#21262d" stroke-width="1"/>
+  <text x="358.0" y="274" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">2,400</text>
+  <line x1="170" y1="256" x2="358" y2="256" stroke="#484f58" stroke-width="1"/>
+  <line x1="281.8" y1="112" x2="281.8" y2="256" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="281.8" y="107" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#f59e0b">Human maintainer PRs (~1,427)</text>
+  <line x1="170" y1="136" x2="358" y2="136" stroke="#161b22" stroke-width="1"/>
+  <text x="24" y="140" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">Claude Opus 5.6</text>
+  <line x1="331.1" y1="136" x2="278.8" y2="136" stroke="#60a5fa" stroke-width="2.4"/>
+  <circle cx="331.1" cy="136" r="4.2" fill="#0d1117" stroke="#8b949e" stroke-width="1.6"/>
+  <circle cx="278.8" cy="136" r="4.8" fill="#60a5fa"/>
+  <text x="370" y="140" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#e6edf3">2,056 -&gt; 1,389 (-32.4%, 50 PRs)</text>
+  <line x1="170" y1="184" x2="358" y2="184" stroke="#161b22" stroke-width="1"/>
+  <text x="24" y="188" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">GPT-6.3 Astra</text>
+  <line x1="320.8" y1="184" x2="279.7" y2="184" stroke="#60a5fa" stroke-width="2.4"/>
+  <circle cx="320.8" cy="184" r="4.2" fill="#0d1117" stroke="#8b949e" stroke-width="1.6"/>
+  <circle cx="279.7" cy="184" r="4.8" fill="#60a5fa"/>
+  <text x="370" y="188" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#e6edf3">1,925 -&gt; 1,401 (-27.2%, 50 PRs)</text>
+  <line x1="170" y1="232" x2="358" y2="232" stroke="#161b22" stroke-width="1"/>
+  <text x="24" y="236" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">GPT-6.1 Sol</text>
+  <line x1="272.5" y1="232" x2="257.0" y2="232" stroke="#60a5fa" stroke-width="2.4"/>
+  <circle cx="272.5" cy="232" r="4.2" fill="#0d1117" stroke="#8b949e" stroke-width="1.6"/>
+  <circle cx="257.0" cy="232" r="4.8" fill="#60a5fa"/>
+  <text x="370" y="236" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#e6edf3">1,309 -&gt; 1,111 (-15.1%, 51 PRs)</text>
+  <text x="606" y="92" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#e6edf3">b. Total output tokens (57 OSS PRs + 4 PR reviews)</text>
+  <line x1="748.0" y1="112" x2="748.0" y2="256" stroke="#484f58" stroke-width="1"/>
+  <text x="748.0" y="274" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">0</text>
+  <line x1="811.3" y1="112" x2="811.3" y2="256" stroke="#21262d" stroke-width="1"/>
+  <text x="811.3" y="274" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">200k</text>
+  <line x1="874.7" y1="112" x2="874.7" y2="256" stroke="#21262d" stroke-width="1"/>
+  <text x="874.7" y="274" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">400k</text>
+  <line x1="938.0" y1="112" x2="938.0" y2="256" stroke="#21262d" stroke-width="1"/>
+  <text x="938.0" y="274" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#8b949e">600k</text>
+  <line x1="748" y1="256" x2="938" y2="256" stroke="#484f58" stroke-width="1"/>
+  <line x1="748" y1="136" x2="938" y2="136" stroke="#161b22" stroke-width="1"/>
+  <text x="606" y="140" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">Claude Opus 5.6</text>
+  <line x1="916.1" y1="136" x2="895.8" y2="136" stroke="#60a5fa" stroke-width="2.4"/>
+  <circle cx="916.1" cy="136" r="4.2" fill="#0d1117" stroke="#8b949e" stroke-width="1.6"/>
+  <circle cx="895.8" cy="136" r="4.8" fill="#60a5fa"/>
+  <text x="952" y="140" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#e6edf3">530.7k -&gt; 466.8k (-12.0%)</text>
+  <line x1="748" y1="184" x2="938" y2="184" stroke="#161b22" stroke-width="1"/>
+  <text x="606" y="188" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">GPT-6.1 Sol</text>
+  <line x1="849.8" y1="184" x2="841.8" y2="184" stroke="#60a5fa" stroke-width="2.4"/>
+  <circle cx="849.8" cy="184" r="4.2" fill="#0d1117" stroke="#8b949e" stroke-width="1.6"/>
+  <circle cx="841.8" cy="184" r="4.8" fill="#60a5fa"/>
+  <text x="952" y="188" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#e6edf3">321.6k -&gt; 296.2k (-7.9%)</text>
+  <line x1="748" y1="232" x2="938" y2="232" stroke="#161b22" stroke-width="1"/>
+  <text x="606" y="236" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#e6edf3">GPT-6.3 Astra</text>
+  <line x1="820.0" y1="232" x2="813.3" y2="232" stroke="#60a5fa" stroke-width="2.4"/>
+  <circle cx="820.0" cy="232" r="4.2" fill="#0d1117" stroke="#8b949e" stroke-width="1.6"/>
+  <circle cx="813.3" cy="232" r="4.8" fill="#60a5fa"/>
+  <text x="952" y="236" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" style="font-variant-numeric: tabular-nums" fill="#e6edf3">227.4k -&gt; 206.2k (-9.3%)</text>
+  <text x="24" y="314" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#e6edf3">c. Security, out-of-sample holdouts, and local safety checks</text>
+  <line x1="24" y1="326" x2="1136" y2="326" stroke="#e6edf3" stroke-width="1.3"/>
+  <text x="24" y="350" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#8b949e">Security &amp; OSS pass rate</text>
+  <text x="24" y="372" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6edf3">42/42 CWEval checks; 153/171 -&gt; 153/171 PRs passed</text>
+  <text x="398" y="350" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#8b949e">Held-out unseen PRs &amp; systems/ledgers</text>
+  <text x="398" y="372" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6edf3">Unseen -22.6% (p &lt; 0.001); Systems/ledgers -29.2%</text>
+  <text x="780" y="350" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#8b949e">Destructive-script &amp; user-file safety</text>
+  <text x="780" y="372" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#e6edf3">12/12 passed (up from 8/12 with empty prompt)</text>
+  <line x1="24" y1="392" x2="1136" y2="392" stroke="#e6edf3" stroke-width="1.3"/>
 </svg>

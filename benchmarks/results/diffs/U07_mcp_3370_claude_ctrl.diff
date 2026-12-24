@@ -1,0 +1,260 @@
+diff --git a/.changeset/negotiated-connect-awaits-setup.md b/.changeset/negotiated-connect-awaits-setup.md
+new file mode 100644
+index 0000000..eabbf4c
+--- /dev/null
++++ b/.changeset/negotiated-connect-awaits-setup.md
+@@ -0,0 +1,5 @@
++---
++'@modelcontextprotocol/client': patch
++---
++
++With `versionNegotiation` set to `'auto'` or a pinned version, `connect()` now waits for async extension `setup` before it sends the `server/discover` probe, so the probe carries every capability the extensions set. If a `setup` rejects, `connect()` rejects without starting the transport. Closing the transport during the wait rejects `connect()` with `EraNegotiationFailed`.
+diff --git a/packages/client/src/client/client.ts b/packages/client/src/client/client.ts
+index 1f1b212..d11be60 100644
+--- a/packages/client/src/client/client.ts
++++ b/packages/client/src/client/client.ts
+@@ -60,6 +60,7 @@ import {
+     codecForVersion,
+     DEFAULT_REQUEST_TIMEOUT_MSEC,
+     DiscoverResultSchema,
++    extensionStateOf,
+     HEADER_MISMATCH_ERROR_CODE,
+     instanceLogger,
+     isInputRequiredResult,
+@@ -96,6 +97,7 @@ import type { CacheMode, CacheScope, ResponseCacheStore } from './responseCache'
+ import { ClientResponseCache, InMemoryResponseCacheStore, MAX_CACHE_TTL_MS } from './responseCache';
+ import type { ResolvedVersionNegotiation, VersionNegotiationOptions } from './versionNegotiation';
+ import {
++    awaitSetupBeforeProbe,
+     detectProbeEnvironment,
+     detectProbeTransportKind,
+     disarmSpentCloseGuard,
+@@ -1220,6 +1222,10 @@ export class Client extends Protocol<ClientContext> {
+         // negotiation — every fresh negotiated connect re-runs the probe.
+         this._resetConnectionState();
+ 
++        // The probe carries the client capabilities, so extension setup must finish first.
++        const extensionsReady = extensionStateOf(this)?.ready;
++        if (extensionsReady !== undefined) await awaitSetupBeforeProbe(transport, extensionsReady);
++
+         let result: Awaited<ReturnType<typeof negotiateEra>>;
+         try {
+             const transportKind = detectProbeTransportKind(transport);
+diff --git a/packages/client/src/client/versionNegotiation.ts b/packages/client/src/client/versionNegotiation.ts
+index 5dfced8..7e8241c 100644
+--- a/packages/client/src/client/versionNegotiation.ts
++++ b/packages/client/src/client/versionNegotiation.ts
+@@ -619,22 +619,9 @@ export async function negotiateStdioViaSibling(
+     const SiblingTransport = sessionTransport.constructor as new (params: Record<string, unknown>) => Transport;
+     const sibling = new SiblingTransport({ ...params, stderr: 'ignore' });
+ 
+-    // The session transport is unstarted while the sibling probes, and closing
+-    // an unstarted transport records nothing — so watch its close() for the
+-    // window's duration (raw property saved; identity restored in the finally).
+     // The abort races the probe: a caller close rejects promptly instead of
+     // waiting out the probe timeout.
+-    const originalClose = sessionTransport.close;
+-    let callerClosed = false;
+-    let signalClosed: (() => void) | undefined;
+-    const closedSignal = new Promise<never>((_, reject) => {
+-        signalClosed = () => reject(callerCloseAbortError());
+-    });
+-    sessionTransport.close = async function (): Promise<void> {
+-        callerClosed = true;
+-        signalClosed?.();
+-        return originalClose.call(sessionTransport);
+-    };
++    const closeWatch = watchCallerClose(sessionTransport, 'during the server/discover probe');
+ 
+     let result: NegotiationResult;
+     try {
+@@ -647,28 +634,57 @@ export async function negotiateStdioViaSibling(
+         // The abort may orphan the probe promise; its late settlement (the
+         // disposed sibling's close, a timeout) must not surface anywhere.
+         negotiated.catch(() => {});
+-        result = await Promise.race([negotiated, closedSignal]);
++        result = await Promise.race([negotiated, closeWatch.closed]);
+     } finally {
+         // Dispose FIRST, with the close watch still armed: a caller close()
+         // landing during the disposal window must still trip the abort below —
+         // only once the sibling is reaped does the caller get its close back.
+         await disposeSibling(sibling);
+-        sessionTransport.close = originalClose;
+-    }
+-    if (callerClosed) {
+-        // Checked AFTER the finally so a close during either the probe or the
+-        // disposal window aborts: the session transport is never started.
+-        throw callerCloseAbortError();
++        closeWatch.restore();
+     }
++    // Checked AFTER the finally so a close during either the probe or the
++    // disposal window aborts: the session transport is never started.
++    closeWatch.throwIfClosed();
+     return result;
+ }
+ 
+-/** The typed abort for a caller `close()` landing while the sibling probes. */
+-function callerCloseAbortError(): SdkError {
+-    return new SdkError(
+-        SdkErrorCode.EraNegotiationFailed,
+-        'Version negotiation failed: the transport was closed during the server/discover probe'
+-    );
++/** Wait for pending extension setup; a caller `close()` on the unstarted transport meanwhile aborts with the typed negotiation error. */
++export async function awaitSetupBeforeProbe(transport: Transport, setup: Promise<void>): Promise<void> {
++    const closeWatch = watchCallerClose(transport, 'while waiting for extension setup');
++    try {
++        await Promise.race([setup, closeWatch.closed]);
++    } finally {
++        closeWatch.restore();
++    }
++    closeWatch.throwIfClosed();
++}
++
++/**
++ * Watch an unstarted transport for a caller `close()`, which the transport
++ * itself does not record. `closed` rejects on that close and must be raced;
++ * `restore()` puts the original `close` property back.
++ */
++function watchCallerClose(transport: Transport, when: string): { closed: Promise<never>; throwIfClosed: () => void; restore: () => void } {
++    const originalClose = transport.close;
++    let abortError: SdkError | undefined;
++    let rejectClosed: (error: SdkError) => void;
++    const closed = new Promise<never>((_, reject) => {
++        rejectClosed = reject;
++    });
++    transport.close = async function (): Promise<void> {
++        abortError ??= new SdkError(SdkErrorCode.EraNegotiationFailed, `Version negotiation failed: the transport was closed ${when}`);
++        rejectClosed(abortError);
++        return originalClose.call(transport);
++    };
++    return {
++        closed,
++        throwIfClosed: () => {
++            if (abortError !== undefined) throw abortError;
++        },
++        restore: () => {
++            transport.close = originalClose;
++        }
++    };
+ }
+ 
+ /** Reap a probe sibling — best-effort; a sibling that cannot be reaped must not turn a settled verdict into an error. */
+diff --git a/packages/client/test/client/extensions.test.ts b/packages/client/test/client/extensions.test.ts
+index bc4dc7c..2338b6a 100644
+--- a/packages/client/test/client/extensions.test.ts
++++ b/packages/client/test/client/extensions.test.ts
+@@ -13,11 +13,12 @@ import {
+     LATEST_PROTOCOL_VERSION,
+     SdkErrorCode
+ } from '@modelcontextprotocol/core-internal';
+-import { describe, expect, it } from 'vitest';
++import { describe, expect, it, vi } from 'vitest';
+ import * as z from 'zod/v4';
+ 
+ import { Client } from '../../src/client/client';
+ import type { ClientExtension } from '../../src/client/extension';
++import type { VersionNegotiationOptions } from '../../src/client/versionNegotiation';
+ 
+ const MODERN = '2026-07-28';
+ const EXT_ID = 'com.example/gate';
+@@ -234,6 +235,100 @@ describe('ClientOptions.extensions', () => {
+         expect(written).toEqual([]);
+     });
+ 
++    describe.each([
++        ['auto', { mode: 'auto' }],
++        ['pinned', { mode: { pin: MODERN } }]
++    ] satisfies [string, VersionNegotiationOptions][])('async setup with %s version negotiation', (_name, versionNegotiation) => {
++        /** An extension whose setup blocks until `finish` or `fail` is called, then sets a capability. */
++        function gatedSetup() {
++            let finish!: () => void;
++            let fail!: (error: Error) => void;
++            const gate = new Promise<void>((resolve, reject) => {
++                finish = resolve;
++                fail = reject;
++            });
++            const extension: ClientExtension = {
++                id: 'com.example/slow',
++                async setup(ctx) {
++                    await gate;
++                    ctx.capability({ loaded: true });
++                }
++            };
++            return { extension, finish, fail };
++        }
++
++        it('probes only once setup finishes, with its capability', async () => {
++            const { clientTx, written } = await scriptedServer('modern');
++            const { extension, finish } = gatedSetup();
++            const client = new Client({ name: 'c', version: '1' }, { versionNegotiation, extensions: [extension] });
++            const connecting = client.connect(clientTx);
++            await flush();
++            expect(written).toEqual([]);
++
++            finish();
++            await connecting;
++            expect(written.map(message => (message as { method?: string }).method)).toEqual(['server/discover']);
++            const meta = paramsOf(written[0] as JSONRPCMessage)['_meta'] as Record<string, unknown>;
++            expect(meta[CLIENT_CAPABILITIES_META_KEY]).toMatchObject({ extensions: { 'com.example/slow': { loaded: true } } });
++            await client.close();
++        });
++
++        it('fails connect when setup rejects, without starting the transport or probing', async () => {
++            const { clientTx, written } = await scriptedServer('modern');
++            const start = vi.spyOn(clientTx, 'start');
++            const { close } = clientTx;
++            const { extension, fail } = gatedSetup();
++            const client = new Client({ name: 'c', version: '1' }, { versionNegotiation, extensions: [extension] });
++            const connecting = client.connect(clientTx);
++            fail(new Error('no key'));
++            await expect(connecting).rejects.toThrow('no key');
++            expect(start).not.toHaveBeenCalled();
++            expect(written).toEqual([]);
++            expect(clientTx.close).toBe(close);
++        });
++
++        it.each(['finishes', 'rejects'])(
++            'aborts at once when the transport is closed during setup, even if setup later %s',
++            async later => {
++                const { clientTx, written } = await scriptedServer('modern');
++                const start = vi.spyOn(clientTx, 'start');
++                const { close } = clientTx;
++                const onclose = vi.fn();
++                clientTx.onclose = onclose;
++                const { extension, finish, fail } = gatedSetup();
++                const client = new Client({ name: 'c', version: '1' }, { versionNegotiation, extensions: [extension] });
++                const connecting = client.connect(clientTx);
++                const rejected = expect(connecting).rejects.toMatchObject({
++                    code: SdkErrorCode.EraNegotiationFailed,
++                    message: 'Version negotiation failed: the transport was closed while waiting for extension setup'
++                });
++                await clientTx.close();
++                await rejected;
++
++                if (later === 'finishes') finish();
++                else fail(new Error('no key'));
++                await flush();
++                expect(start).not.toHaveBeenCalled();
++                expect(written).toEqual([]);
++                expect(onclose).toHaveBeenCalledTimes(1);
++                expect(clientTx.close).toBe(close);
++            }
++        );
++
++        it.each([
++            ['without extensions', () => []],
++            ['with a synchronous setup', () => [gateExtension([])]]
++        ] satisfies [string, () => ClientExtension[]][])('starts the transport without waiting %s', async (_case, extensions) => {
++            const { clientTx } = await scriptedServer('modern');
++            const start = vi.spyOn(clientTx, 'start');
++            const client = new Client({ name: 'c', version: '1' }, { versionNegotiation, extensions: extensions() });
++            const connecting = client.connect(clientTx);
++            expect(start).toHaveBeenCalledTimes(1);
++            await connecting;
++            await client.close();
++        });
++    });
++
+     it('refuses capability entries for an installed id set anywhere but the extension', () => {
+         expect(
+             () =>

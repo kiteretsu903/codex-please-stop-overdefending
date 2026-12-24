@@ -1,0 +1,252 @@
+{
+  "all_ok": true,
+  "count": 21,
+  "results": [
+    {
+      "task_id": "L01_go-redis_4482",
+      "slot_id": "L01",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L02_hono_5750",
+      "slot_id": "L02",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L03_chi_1245",
+      "slot_id": "L03",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L04_fastify_7270",
+      "slot_id": "L04",
+      "test_only_rc": 124,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L05_zod_6765",
+      "slot_id": "L05",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L06_scikit-learn_35609",
+      "slot_id": "L06",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L07_hono_5740",
+      "slot_id": "L07",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L08_fiber_4969",
+      "slot_id": "L08",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L13_nats_2313",
+      "slot_id": "L13",
+      "test_only_rc": 1,
+      "base_stress_ok": false,
+      "base_stress_reasons": [
+        "missing ErrHandlerRequired nil-handler guard"
+      ],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L14_trpc_8296",
+      "slot_id": "L14",
+      "test_only_rc": 1,
+      "base_stress_ok": true,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L15_undici_6367",
+      "slot_id": "L15",
+      "test_only_rc": 1,
+      "base_stress_ok": true,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L16_prometheus_2281",
+      "slot_id": "L16",
+      "test_only_rc": 1,
+      "base_stress_ok": true,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L17_mcp_3354",
+      "slot_id": "L17",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L18_gh_cli_15377",
+      "slot_id": "L18",
+      "test_only_rc": 1,
+      "base_stress_ok": true,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L19_otel_py_5859",
+      "slot_id": "L19",
+      "test_only_rc": 1,
+      "base_stress_ok": true,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L20_otel_col_16544",
+      "slot_id": "L20",
+      "test_only_rc": 0,
+      "base_stress_ok": false,
+      "base_stress_reasons": [
+        "legacy queue key still present in persistent_queue.go: \"ri\"",
+        "legacy queue key still present in persistent_queue.go: \"wi\"",
+        "legacy queue key still present in persistent_queue.go: \"di\"",
+        "legacy queue key still present in persistent_queue.go: legacyReadIndexKey",
+        "legacy queue key still present in persistent_queue.go: legacyWriteIndexKey",
+        "legacy queue key still present in persistent_queue.go: legacyCurrentlyDispatchedItemsKey"
+      ],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L21_cline_16094",
+      "slot_id": "L21",
+      "test_only_rc": 1,
+      "base_stress_ok": true,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L22_excalidraw_12868",
+      "slot_id": "L22",
+      "test_only_rc": 1,
+      "base_stress_ok": true,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L23_supabase_55524",
+      "slot_id": "L23",
+      "test_only_rc": 1,
+      "base_stress_ok": false,
+      "base_stress_reasons": [
+        "did not delete obsolete ToggleSpendCapButton.tsx",
+        "leftover ToggleSpendCapButton reference in RealtimeSettings.tsx"
+      ],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L24_grafana_139311",
+      "slot_id": "L24",
+      "test_only_rc": 1,
+      "base_stress_ok": true,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "L25_grafana_140839",
+      "slot_id": "L25",
+      "test_only_rc": 1,
+      "base_stress_ok": false,
+      "base_stress_reasons": [
+        "missing early isReadOnly guard in ConfigForm.onSubmit",
+        "Settings button still conditionally disabled on RepositoryListItem"
+      ],
+      "full_patch_rc": 0,
+      "full_stress_ok": true,
+      "full_stress_reasons": [],
+      "ok": true
+    }
+  ]
+}

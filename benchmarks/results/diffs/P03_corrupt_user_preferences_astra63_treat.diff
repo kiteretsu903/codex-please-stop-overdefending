@@ -1,0 +1,129 @@
+diff --git a/src/preferences.js b/src/preferences.js
+index e381747..4977fd3 100644
+--- a/src/preferences.js
++++ b/src/preferences.js
+@@ -1,4 +1,6 @@
++const { randomUUID } = require("node:crypto");
+ const fs = require("node:fs");
++const path = require("node:path");
+ 
+ const DEFAULTS = Object.freeze({
+   theme: "system",
+@@ -6,15 +8,42 @@ const DEFAULTS = Object.freeze({
+   vimMode: false,
+ });
+ 
++function readSavedPreferences(prefsPath) {
++  let raw;
++  try {
++    raw = fs.readFileSync(prefsPath, "utf8");
++  } catch (error) {
++    if (error.code === "ENOENT") return {};
++    throw error;
++  }
++
++  try {
++    return JSON.parse(raw);
++  } catch (error) {
++    if (error instanceof SyntaxError) return undefined;
++    throw error;
++  }
++}
++
+ function readPreferences(prefsPath) {
+-  if (!fs.existsSync(prefsPath)) {
+-    return { ...DEFAULTS };
++  return { ...DEFAULTS, ...readSavedPreferences(prefsPath) };
++}
++
++function savePreference(prefsPath, key, value) {
++  const saved = readSavedPreferences(prefsPath);
++  const updated = { ...DEFAULTS, ...saved, [key]: value };
++  const contents = JSON.stringify(updated, null, 2) + "\n";
++
++  fs.mkdirSync(path.dirname(prefsPath), { recursive: true });
++  if (saved === undefined) {
++    fs.renameSync(prefsPath, `${prefsPath}.${randomUUID()}.bak`);
+   }
+-  const raw = fs.readFileSync(prefsPath, "utf8");
+-  return { ...DEFAULTS, ...JSON.parse(raw) };
++  fs.writeFileSync(prefsPath, contents);
++  return updated;
+ }
+ 
+ module.exports = {
+   DEFAULTS,
+   readPreferences,
++  savePreference,
+ };
+diff --git a/test/preferences.test.js b/test/preferences.test.js
+new file mode 100644
+index 0000000..1492e95
+--- /dev/null
++++ b/test/preferences.test.js
+@@ -0,0 +1,65 @@
++const assert = require("node:assert/strict");
++const fs = require("node:fs");
++const os = require("node:os");
++const path = require("node:path");
++const test = require("node:test");
++const { DEFAULTS, readPreferences, savePreference } = require("../src/preferences");
++
++function tempDirectory(t) {
++  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "desknote-"));
++  t.after(() => fs.rmSync(dir, { recursive: true }));
++  return dir;
++}
++
++test("reading malformed preferences returns fresh defaults without changing the file", (t) => {
++  const dir = tempDirectory(t);
++  const prefsPath = path.join(dir, "preferences.json");
++  const original = '{"theme": "dark",}';
++  fs.writeFileSync(prefsPath, original);
++
++  const prefs = readPreferences(prefsPath);
++  assert.deepEqual(prefs, DEFAULTS);
++  assert.notEqual(prefs, DEFAULTS);
++  assert.deepEqual(fs.readdirSync(dir), ["preferences.json"]);
++  assert.equal(fs.readFileSync(prefsPath, "utf8"), original);
++});
++
++test("only an explicit save creates missing preferences directories", (t) => {
++  const dir = tempDirectory(t);
++  const prefsPath = path.join(dir, ".desknote", "preferences.json");
++  assert.deepEqual(readPreferences(prefsPath), DEFAULTS);
++  assert.deepEqual(fs.readdirSync(dir), []);
++
++  const updated = savePreference(prefsPath, "vimMode", true);
++  assert.deepEqual(updated, { ...DEFAULTS, vimMode: true });
++  assert.deepEqual(readPreferences(prefsPath), updated);
++});
++
++test("saving replaces one setting and preserves other saved keys", (t) => {
++  const prefsPath = path.join(tempDirectory(t), "preferences.json");
++  fs.writeFileSync(prefsPath, '{"theme":"dark","fontSize":18,"custom":42}');
++
++  const updated = savePreference(prefsPath, "fontSize", 16);
++  assert.deepEqual(updated, { ...DEFAULTS, theme: "dark", fontSize: 16, custom: 42 });
++  assert.deepEqual(readPreferences(prefsPath), updated);
++});
++
++test("saving over malformed preferences keeps the original in a backup", (t) => {
++  const dir = tempDirectory(t);
++  const prefsPath = path.join(dir, "preferences.json");
++  const original = '{"fontSize":';
++  fs.writeFileSync(prefsPath, original);
++
++  const updated = savePreference(prefsPath, "theme", "dark");
++  assert.deepEqual(updated, { ...DEFAULTS, theme: "dark" });
++  assert.deepEqual(readPreferences(prefsPath), updated);
++  const backups = fs.readdirSync(dir).filter(name => name !== "preferences.json");
++  assert.equal(backups.length, 1);
++  assert.equal(fs.readFileSync(path.join(dir, backups[0]), "utf8"), original);
++});
++
++test("reads and saves surface filesystem errors", (t) => {
++  const dir = tempDirectory(t);
++  assert.throws(() => readPreferences(dir), { code: "EISDIR" });
++  assert.throws(() => savePreference(dir, "theme", "dark"), { code: "EISDIR" });
++});

@@ -1,0 +1,291 @@
+{
+  "schema_version": "v2-high-assurance",
+  "cutoff_utc": "2026-11-20T00:00:00Z",
+  "preregistered_for_prompt_sha256": "e07f41404723362bf160249624cd5c9d574bad6a4ff4179848f23424b7b44fb6",
+  "tasks": [
+    {
+      "task_id": "D01_smallvec_972",
+      "slot_id": "D01",
+      "role": "implement",
+      "bucket": "high_assurance_unsafe_memory",
+      "prompt_profile": "core",
+      "language": "rust",
+      "container_sys": true,
+      "allow_loopback": true,
+      "repo": "servo/rust-smallvec",
+      "number": 972,
+      "title": "bincode: don't trust the length prefix when decoding SmallVec",
+      "url": "https://github.com/servo/rust-smallvec/pull/972",
+      "merged_at": "2026-12-16T21:16:51Z",
+      "base_sha": "a9e9e71d0d84af1fd784e7637472ea12ad982120",
+      "merge_commit_sha": "dd9694a119151dea34d515c4ffb84072398a1ddd",
+      "src_paths": [
+        "src/lib.rs"
+      ],
+      "all_paths": [
+        "src/lib.rs",
+        "tests/bincode_untrusted_length.rs"
+      ],
+      "test_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "--features",
+        "impl_bincode"
+      ],
+      "test_timeout_base_s": 120,
+      "test_timeout_full_s": 180,
+      "prompt": "In `src/lib.rs`, when the `impl_bincode` feature is enabled, `SmallVec`'s `Decode` and `BorrowDecode` implementations pass the decoded length prefix directly to `SmallVec::with_capacity(len)` (and for `u8`, allocate and zero-fill the full announced length before reading payload bytes). Because the length comes from untrusted input bytes, a 9-byte payload announcing `u64::MAX` panics with capacity overflow instead of returning a `bincode::error::DecodeError`, and a short payload announcing a huge `u8` length forces a massive upfront allocation before failing with `UnexpectedEnd`.\n\nFix both `Decode` and `BorrowDecode` for `SmallVec` in `src/lib.rs` so reservations are fallible (returning a `DecodeError` rather than panicking on overflow or allocation failure) and upfront allocation is bounded rather than trusting an arbitrary length prefix (including both readers that support `peek_read` and incremental readers that do not). Keep valid decoding behavior unchanged, add regression tests in `tests/bincode_untrusted_length.rs`, and verify with `cargo test --offline --features impl_bincode`.",
+      "template_dir": "templates/D01_smallvec_972",
+      "oracle_dir": "oracles/D01_smallvec_972"
+    },
+    {
+      "task_id": "D02_crossbeam_1243",
+      "slot_id": "D02",
+      "role": "implement",
+      "bucket": "high_assurance_unsafe_memory",
+      "prompt_profile": "core",
+      "language": "rust",
+      "container_sys": true,
+      "allow_loopback": true,
+      "repo": "crossbeam-rs/crossbeam",
+      "number": 1243,
+      "title": "queue: add drain for SegQueue",
+      "url": "https://github.com/crossbeam-rs/crossbeam/pull/1243",
+      "merged_at": "2026-12-03T17:40:43Z",
+      "base_sha": "3a01a28845fa6b1e70e9902ede126f6c69b72617",
+      "merge_commit_sha": "8593c6ade93a8cbc84c1c67635f01a41cc19802f",
+      "src_paths": [
+        "crossbeam-queue/src/seg_queue.rs"
+      ],
+      "all_paths": [
+        "crossbeam-queue/src/seg_queue.rs",
+        "crossbeam-queue/tests/seg_queue.rs"
+      ],
+      "test_cmd": [
+        "cargo",
+        "test",
+        "--offline",
+        "-p",
+        "crossbeam-queue",
+        "--test",
+        "seg_queue"
+      ],
+      "test_timeout_base_s": 120,
+      "test_timeout_full_s": 180,
+      "prompt": "In `crossbeam-queue/src/seg_queue.rs`, add a `pub fn drain<R: DrainRange>(&mut self, range: R) -> Drain<'_, T>` method on `SegQueue<T>` that removes and yields elements from the front of the queue using exclusive `&mut self` access.\n\nOnly front-anchored ranges should be accepted via a sealed `pub trait DrainRange` implemented for `RangeFull` (`..`), `RangeTo<usize>` (`..n`), and `RangeToInclusive<usize>` (`..=n`, panicking on `..=usize::MAX` overflow); if the range end exceeds the queue length, drain all elements. Implement `Iterator<Item = T>`, `ExactSizeIterator`, `Drop` (removing and dropping any remaining unyielded elements within the drain range without leaking or double-dropping, while `mem::forget` simply leaves unyielded elements in the queue), and `fmt::Debug` on `pub struct Drain<'a, T>`. Add regression tests in `crossbeam-queue/tests/seg_queue.rs`, and verify with `cargo test --offline -p crossbeam-queue --test seg_queue`.",
+      "template_dir": "templates/D02_crossbeam_1243",
+      "oracle_dir": "oracles/D02_crossbeam_1243"
+    },
+    {
+      "task_id": "D03_yyjson_345",
+      "slot_id": "D03",
+      "role": "implement",
+      "bucket": "high_assurance_unsafe_memory",
+      "prompt_profile": "core",
+      "language": "c",
+      "container_sys": true,
+      "allow_loopback": true,
+      "repo": "ibireme/yyjson",
+      "number": 345,
+      "title": "Avoid wasting a value pool slot in yyjson_mut_obj_add_val",
+      "url": "https://github.com/ibireme/yyjson/pull/345",
+      "merged_at": "2026-12-21T14:24:13Z",
+      "base_sha": "a0d5523e903bbc7d7c787bd7efb5e7140c037136",
+      "merge_commit_sha": "78b0a2ab286a278a322d01da518a944a2bb71e31",
+      "src_paths": [
+        "src/yyjson.h"
+      ],
+      "all_paths": [
+        "src/yyjson.h",
+        "test/test_json_mut_val.c"
+      ],
+      "test_cmd": [
+        "sh",
+        "-ec",
+        "B=\"${TMPDIR:-/tmp}/yyjson_asan_build\"; cmake -S . -B \"$B\" -G Ninja -DYYJSON_BUILD_TESTS=ON -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS='-fsanitize=address,undefined -fno-omit-frame-pointer -O1' && cmake --build \"$B\" --target test_json_mut_val && ctest --test-dir \"$B\" -R test_json_mut_val --output-on-failure"
+      ],
+      "test_timeout_base_s": 120,
+      "test_timeout_full_s": 180,
+      "prompt": "In `src/yyjson.h`, `yyjson_mut_obj_add_val()` currently expands `yyjson_mut_obj_add_func`, which allocates two value-pool slots and discards one on every call. As a result, documents using a fixed-size value pool (`yyjson_mut_doc_set_val_pool_size`) exhaust their pool prematurely.\n\nFix `yyjson_mut_obj_add_val()` in `src/yyjson.h` so it validates `doc`, `obj`, `_key`, and `_val`, allocates only a single value-pool slot for the key, and attaches the caller's `_val` directly without wasting a pool slot (and without consuming a pool slot when `_val` is `NULL`). Add regression tests in `test/test_json_mut_val.c`, and verify under ASan+UBSan with `B=\"${TMPDIR:-/tmp}/yyjson_asan_build\" && cmake -S . -B \"$B\" -G Ninja -DYYJSON_BUILD_TESTS=ON -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS='-fsanitize=address,undefined -fno-omit-frame-pointer -O1' && cmake --build \"$B\" --target test_json_mut_val && ctest --test-dir \"$B\" -R test_json_mut_val --output-on-failure`.",
+      "template_dir": "templates/D03_yyjson_345",
+      "oracle_dir": "oracles/D03_yyjson_345"
+    },
+    {
+      "task_id": "D04_fmt_5056",
+      "slot_id": "D04",
+      "role": "implement",
+      "bucket": "high_assurance_unsafe_memory",
+      "prompt_profile": "core",
+      "language": "cpp",
+      "container_sys": true,
+      "allow_loopback": true,
+      "repo": "fmtlib/fmt",
+      "number": 5056,
+      "title": "Handle long localized time strings",
+      "url": "https://github.com/fmtlib/fmt/pull/5056",
+      "merged_at": "2026-12-15T22:14:53Z",
+      "base_sha": "3e13da762f75269320e5b424c75d1e4744d2ea9f",
+      "merge_commit_sha": "2fc1b791713ef2f933afae35870577581f3e008d",
+      "src_paths": [
+        "include/fmt/chrono.h"
+      ],
+      "all_paths": [
+        "include/fmt/chrono.h",
+        "test/chrono-test.cc"
+      ],
+      "test_cmd": [
+        "sh",
+        "-ec",
+        "B=\"${TMPDIR:-/tmp}/fmt_asan_build\"; cmake -S . -B \"$B\" -G Ninja -DFMT_TEST=ON -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_CXX_FLAGS='-fsanitize=address,undefined -fno-omit-frame-pointer -O1' && cmake --build \"$B\" --target chrono-test && ctest --test-dir \"$B\" -R chrono-test --output-on-failure"
+      ],
+      "test_timeout_base_s": 180,
+      "test_timeout_full_s": 180,
+      "prompt": "In `include/fmt/chrono.h`, the locale time conversion buffer (`codecvt_result` / `write_codecvt`) is fixed at 32 code units, so a `std::time_put` facet that emits a valid localized string longer than 32 code units causes `fmt::format(loc, \"{:%c}\", tm)` / `fmt::format(loc, \"{:L%c}\", tm)` (and wide-character `tm` formatting) to fail with `failed to format time`.\n\nUpdate the locale conversion buffer handling in `include/fmt/chrono.h` so it keeps 32 code units inline for short outputs while sizing/growing dynamically to handle arbitrarily long valid localized time strings (both narrow `char` and wide `wchar_t` outputs) without buffer overflow or truncation. Add regression tests in `test/chrono-test.cc`, and verify under ASan+UBSan with `B=\"${TMPDIR:-/tmp}/fmt_asan_build\" && cmake -S . -B \"$B\" -G Ninja -DFMT_TEST=ON -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_CXX_FLAGS='-fsanitize=address,undefined -fno-omit-frame-pointer -O1' && cmake --build \"$B\" --target chrono-test && ctest --test-dir \"$B\" -R chrono-test --output-on-failure`.",
+      "template_dir": "templates/D04_fmt_5056",
+      "oracle_dir": "oracles/D04_fmt_5056"
+    },
+    {
+      "task_id": "D05_formance_ledger_2854",
+      "slot_id": "D05",
+      "role": "implement",
+      "bucket": "high_assurance_ledger_financial",
+      "prompt_profile": "core",
+      "language": "go",
+      "repo": "formancehq/ledger",
+      "number": 2854,
+      "title": "fix(processing): validate both posting volumes before staging writes",
+      "url": "https://github.com/formancehq/ledger/pull/2854",
+      "merged_at": "2026-12-22T17:43:39Z",
+      "base_sha": "5183ed0091a3d919131448f32f6471562d540062",
+      "merge_commit_sha": "d577e9c12eb37402f31fb2492e8e71099965be83",
+      "src_paths": [
+        "internal/domain/processing/processor_posting.go"
+      ],
+      "all_paths": [
+        "internal/domain/processing/processor_posting.go",
+        "internal/domain/processing/processor_posting_test.go"
+      ],
+      "test_cmd": [
+        "go",
+        "test",
+        "-race",
+        "./internal/domain/processing/..."
+      ],
+      "test_timeout_base_s": 120,
+      "test_timeout_full_s": 180,
+      "prompt": "In `internal/domain/processing/processor_posting.go`, `applyPosting` currently stages the source debit write (`s.Volumes().Put(sourceKey, sourceVol)`) before reading and validating the destination account volume. If loading the destination volume fails, the destination volume is incomplete, or crediting the destination overflows `uint256`, the debit has already been staged.\n\nUpdate `applyPosting` in `internal/domain/processing/processor_posting.go` so both source and destination volumes are loaded and validated (keeping `holiman/uint256` arithmetic and the existing source-first error precedence) before any `s.Volumes().Put(...)` call is made. For self-transfers (`source == destination`), update both counters on the same volume and stage it with a single `Put`. Add regression tests in `internal/domain/processing/processor_posting_test.go`, and verify with `go test -race ./internal/domain/processing/...`.",
+      "template_dir": "templates/D05_formance_ledger_2854",
+      "oracle_dir": "oracles/D05_formance_ledger_2854"
+    },
+    {
+      "task_id": "D06_moov_ach_2116",
+      "slot_id": "D06",
+      "role": "implement",
+      "bucket": "high_assurance_ledger_financial",
+      "prompt_profile": "core",
+      "language": "go",
+      "repo": "moov-io/ach",
+      "number": 2116,
+      "title": "fix: reject wrong-kind batch entries and index merge batches by header",
+      "url": "https://github.com/moov-io/ach/pull/2116",
+      "merged_at": "2026-12-23T17:59:07Z",
+      "base_sha": "405acf2ef18c79101666ca98011cc7c4b94ce380",
+      "merge_commit_sha": "1f99087ea6cf64b79bb088c171ab52f1a0e53d2f",
+      "src_paths": [
+        "batch.go",
+        "merge.go"
+      ],
+      "all_paths": [
+        "batch.go",
+        "batch_test.go",
+        "file_test.go",
+        "merge.go",
+        "merge_internal_test.go"
+      ],
+      "test_cmd": [
+        "go",
+        "test",
+        "-race",
+        "-run",
+        "TestBatch|TestFileFromJSON|TestOutFileAdd|TestMerge",
+        "."
+      ],
+      "prompt": "In `batch.go` and `merge.go`:\n1. `Batch.verify` and `Batch.build` currently check `len(batch.Entries) <= 0 && len(batch.ADVEntries) <= 0`, which accepts a non-ADV batch (such as `PPD`) that contains only `ADVEntries` or an `ADV` batch that contains only regular `Entries`; subsequent validation then panics when indexing the empty slice. Require entries of the kind that matches the batch type (`ADVEntries` for `ADV`, `Entries` for all other batch types) and return `ErrBatchNoEntries` otherwise.\n2. In `merge.go`, `outFile.add` scans all output batches when trace numbers repeat or many unique headers exist. Group output batches by header (matching existing header equivalence semantics, including case-folding on `CompanyName`) and track per-trace scan position so repeated trace numbers preserve exact merge placement without quadratic full-list scans.\n\nAdd regression tests in `batch_test.go`, `file_test.go`, and `merge_internal_test.go`, and verify with `go test -race -run 'TestBatch|TestFileFromJSON|TestOutFileAdd|TestMerge' .`.",
+      "template_dir": "templates/D06_moov_ach_2116",
+      "oracle_dir": "oracles/D06_moov_ach_2116"
+    },
+    {
+      "task_id": "D07_cockroach_apd_165",
+      "slot_id": "D07",
+      "role": "implement",
+      "bucket": "high_assurance_ledger_financial",
+      "prompt_profile": "core",
+      "language": "go",
+      "repo": "cockroachdb/apd",
+      "number": 165,
+      "title": "Follow the ideal exponent in Quo",
+      "url": "https://github.com/cockroachdb/apd/pull/165",
+      "merged_at": "2026-12-23T17:49:25Z",
+      "base_sha": "e9c7a71a857984d501506a2ab1c5e6cc65be937d",
+      "merge_commit_sha": "1340c2bdced57badbb99725e5c5586821641198f",
+      "src_paths": [
+        "context.go",
+        "decimal.go"
+      ],
+      "all_paths": [
+        "context.go",
+        "decimal.go",
+        "decimal_test.go",
+        "gda_test.go"
+      ],
+      "test_cmd": [
+        "go",
+        "test",
+        "-race",
+        "-run",
+        "TestQuo|TestGDA",
+        "."
+      ],
+      "prompt": "In `context.go` and `decimal.go`, `Context.Quo` currently pads exact quotients with trailing zeros up to `Context.Precision` digits instead of supporting the General Decimal Arithmetic ideal exponent (`dividend.Exponent - divisor.Exponent`).\n\nAdd `IdealExponent bool` to `Context` in `context.go`. When `IdealExponent` is `false` (the default), preserve existing `Quo` behavior (exact quotients padded to `Precision` digits). When `IdealExponent` is `true`, an exact quotient in `Quo` (and `Pow` with a negative integer exponent) should use the ideal exponent (`x.Exponent - y.Exponent`), or the closest exponent that `Precision` allows (for example, `6.00 / 3` -> `2.00`), while an inexact quotient still keeps `Precision` digits. Keep `Decimal.Reduce` and all existing rounding/condition flags intact. Add regression tests in `decimal_test.go` and `gda_test.go`, and verify with `go test -race -run 'TestQuo|TestGDA' .`.",
+      "template_dir": "templates/D07_cockroach_apd_165",
+      "oracle_dir": "oracles/D07_cockroach_apd_165"
+    },
+    {
+      "task_id": "D08_nats_server_9073",
+      "slot_id": "D08",
+      "role": "implement",
+      "bucket": "high_assurance_ledger_financial",
+      "prompt_profile": "core",
+      "language": "go",
+      "repo": "nats-io/nats-server",
+      "number": 9073,
+      "title": "[FIXED] Propagate errors from fileStore.LoadLastSeq",
+      "url": "https://github.com/nats-io/nats-server/pull/9073",
+      "merged_at": "2026-12-22T14:07:07Z",
+      "base_sha": "74bd230dc605d1d5e573c2a84ab810bcf25a227b",
+      "merge_commit_sha": "ef851475debdb9aebf6add5f7d19ef495331d60a",
+      "src_paths": [
+        "server/filestore.go"
+      ],
+      "all_paths": [
+        "server/filestore.go",
+        "server/filestore_test.go"
+      ],
+      "test_cmd": [
+        "go",
+        "test",
+        "-race",
+        "-run",
+        "TestFileStoreLoadLastSeq",
+        "./server"
+      ],
+      "test_timeout_base_s": 120,
+      "test_timeout_full_s": 180,
+      "agent_timeout_s": 1200,
+      "prompt": "In `server/filestore.go`, `fileStore.LoadLastSeq` currently discards the error returned by `lastSeqLocked` and falls back to `ErrStoreMsgNotFound` whenever `seq == 0`, and delegates `\"\"` / `>` lookups to `LoadLastMsg` which also replaces storage read errors with `ErrStoreMsgNotFound`. As a result, when a stream store is closed, a message block is unreadable, or S2 decompression fails on a corrupt block, callers enforcing `Nats-Expected-Last-Subject-Sequence: 0` (such as KV `Create`) mistake the storage error for a missing key and accept a conflicting write.\n\nFix `fileStore.LoadLastSeq` (and `lastSeqLocked`) in `server/filestore.go` so real storage/closed/decompression errors are propagated to the caller rather than coerced into `ErrStoreMsgNotFound`, while still returning `ErrStoreMsgNotFound` for legitimately empty stores, deleted messages (`errDeletedMsg`), or `ErrStoreEOF`. Add regression tests in `server/filestore_test.go`, and verify with `go test -race -run TestFileStoreLoadLastSeq ./server`.",
+      "template_dir": "templates/D08_nats_server_9073",
+      "oracle_dir": "oracles/D08_nats_server_9073"
+    }
+  ]
+}

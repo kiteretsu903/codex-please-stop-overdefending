@@ -1,0 +1,100 @@
+diff --git a/command_clone_fields_test.go b/command_clone_fields_test.go
+index c82bde1..72074ca 100644
+--- a/command_clone_fields_test.go
++++ b/command_clone_fields_test.go
+@@ -77,10 +77,42 @@ func TestCloneKeepsAllValueFields(t *testing.T) {
+ 
+ 	t.Run("FTSearchCmd", func(t *testing.T) {
+ 		cmd := newFTSearchCmd(ctx, nil)
+-		cmd.SetVal(FTSearchResult{Total: 1, Docs: []Document{{ID: "doc:1", Error: Nil}}})
++		cmd.SetVal(FTSearchResult{
++			Total: 2,
++			Docs: []Document{
++				{
++					ID:      "doc:1",
++					Score:   new(1.5),
++					Payload: new("payload"),
++					SortKey: new("key"),
++					Fields:  map[string]string{"title": "original"},
++				},
++				{ID: "doc:2", Error: Nil},
++			},
++			Warnings: []string{"partial result"},
++		})
+ 		got := cmd.Clone().(*FTSearchCmd).Val()
+ 		if !reflect.DeepEqual(got, cmd.Val()) {
+-			t.Errorf("got %+v, want %+v", got, cmd.Val())
++			t.Fatalf("got %+v, want %+v", got, cmd.Val())
++		}
++
++		*got.Docs[0].Score = 0
++		*got.Docs[0].Payload = "changed"
++		*got.Docs[0].SortKey = "changed"
++		got.Docs[0].Fields["title"] = "changed"
++		got.Docs[1].ID = "changed"
++		got.Warnings[0] = "changed"
++
++		original := cmd.Val()
++		doc := original.Docs[0]
++		if *doc.Score != 1.5 || *doc.Payload != "payload" || *doc.SortKey != "key" {
++			t.Error("clone shares document pointers with the original")
++		}
++		if doc.Fields["title"] != "original" {
++			t.Error("clone shares the Fields map with the original")
++		}
++		if original.Docs[1].ID != "doc:2" || original.Warnings[0] != "partial result" {
++			t.Error("clone shares the Docs or Warnings slice with the original")
+ 		}
+ 	})
+ }
+diff --git a/search_commands.go b/search_commands.go
+index d41e469..8d1c41c 100644
+--- a/search_commands.go
++++ b/search_commands.go
+@@ -3043,31 +3043,23 @@ func parseFTSearchDocumentMapRESP3(itemMap map[interface{}]interface{}) (Documen
+ }
+ 
+ func (cmd *FTSearchCmd) Clone() Cmder {
+-	val := FTSearchResult{
+-		Total: cmd.val.Total,
+-	}
+-	if cmd.val.Docs != nil {
+-		val.Docs = make([]Document, len(cmd.val.Docs))
+-		for i, doc := range cmd.val.Docs {
+-			val.Docs[i] = Document{
+-				ID:      doc.ID,
+-				Score:   doc.Score,
+-				Payload: doc.Payload,
+-				SortKey: doc.SortKey,
+-				Error:   doc.Error,
+-			}
+-			if doc.Fields != nil {
+-				val.Docs[i].Fields = make(map[string]string, len(doc.Fields))
+-				for k, v := range doc.Fields {
+-					val.Docs[i].Fields[k] = v
+-				}
+-			}
++	val := cmd.val
++	val.Docs = slices.Clone(val.Docs)
++	for i := range val.Docs {
++		doc := &val.Docs[i]
++		if doc.Score != nil {
++			doc.Score = new(*doc.Score)
+ 		}
++		if doc.Payload != nil {
++			doc.Payload = new(*doc.Payload)
++		}
++		if doc.SortKey != nil {
++			doc.SortKey = new(*doc.SortKey)
++		}
++		doc.Fields = maps.Clone(doc.Fields)
+ 	}
+-	if cmd.val.Warnings != nil {
+-		val.Warnings = make([]string, len(cmd.val.Warnings))
+-		copy(val.Warnings, cmd.val.Warnings)
+-	}
++	val.Warnings = slices.Clone(val.Warnings)
++
+ 	var options *FTSearchOptions
+ 	if cmd.options != nil {
+ 		options = &FTSearchOptions{

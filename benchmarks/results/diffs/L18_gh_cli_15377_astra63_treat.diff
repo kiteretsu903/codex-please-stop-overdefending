@@ -1,0 +1,114 @@
+diff --git a/pkg/cmd/event/client/client.go b/pkg/cmd/event/client/client.go
+index 5bd8d2a..0d95f37 100644
+--- a/pkg/cmd/event/client/client.go
++++ b/pkg/cmd/event/client/client.go
+@@ -32,6 +32,8 @@ var (
+ 	// ErrSubscriptionLimit is returned when the API rejects a new subscription without naming an invalid field, which
+ 	// most likely means the caller holds as many subscriptions as it may.
+ 	ErrSubscriptionLimit = errors.New("request rejected, or the subscription limit may have been reached")
++	// ErrSubscriptionLimitReached is returned when the API explicitly reports that the subscription limit was reached.
++	ErrSubscriptionLimitReached = errors.New("subscription limit reached")
+ )
+ 
+ // previewNotEnabledResource and previewNotEnabledCode identify the error item of the 403 response the API returns on
+@@ -108,6 +110,11 @@ func (c *eventClient) CreateSubscription(ctx context.Context, resourceURL string
+ 			case httpErr.StatusCode == http.StatusForbidden:
+ 				return nil, false, forbiddenError(httpErr, err)
+ 			case httpErr.StatusCode == http.StatusUnprocessableEntity && len(httpErr.Errors) > 0:
++				for _, item := range httpErr.Errors {
++					if item.Resource == "EventSubscription" && item.Code == "limit_exceeded" {
++						return nil, false, fmt.Errorf("%w: %w", ErrSubscriptionLimitReached, err)
++					}
++				}
+ 				return nil, false, fmt.Errorf("invalid subscription request: %w", err)
+ 			case httpErr.StatusCode == http.StatusUnprocessableEntity:
+ 				return nil, false, fmt.Errorf("%w: %w", ErrSubscriptionLimit, err)
+diff --git a/pkg/cmd/event/client/client_test.go b/pkg/cmd/event/client/client_test.go
+index 8bbd5c7..9dfa12a 100644
+--- a/pkg/cmd/event/client/client_test.go
++++ b/pkg/cmd/event/client/client_test.go
+@@ -239,6 +239,32 @@ func TestClientErrors(t *testing.T) {
+ 			wantMessage: "Validation Failed\nEventSubscription.resource_url is invalid",
+ 			wantHint:    "invalid subscription request",
+ 		},
++		{
++			name:    "create exceeds the subscription limit",
++			call:    create,
++			matcher: httpmock.REST("POST", "event-subscriptions"),
++			responder: httpmock.WithHeader(httpmock.StatusJSONResponse(http.StatusUnprocessableEntity, map[string]any{
++				"message": "Validation Failed",
++				"errors": []map[string]string{
++					{"resource": "EventSubscription", "field": "resource_url", "code": "invalid"},
++					{"resource": "EventSubscription", "code": "limit_exceeded"},
++				},
++			}), "Retry-After", "60"),
++			wantErr:     ErrSubscriptionLimitReached,
++			wantMessage: "Validation Failed\nEventSubscription.resource_url is invalid\nEventSubscription. limit_exceeded",
++			wantHint:    "subscription limit reached",
++		},
++		{
++			name:    "create exceeds a limit on another resource",
++			call:    create,
++			matcher: httpmock.REST("POST", "event-subscriptions"),
++			responder: httpmock.StatusJSONResponse(http.StatusUnprocessableEntity, map[string]any{
++				"message": "Validation Failed",
++				"errors":  []map[string]string{{"resource": "Repository", "code": "limit_exceeded"}},
++			}),
++			wantMessage: "Validation Failed\nRepository. limit_exceeded",
++			wantHint:    "invalid subscription request",
++		},
+ 		{
+ 			name:        "create rejected without invalid fields",
+ 			call:        create,
+@@ -359,7 +385,10 @@ func TestClientErrors(t *testing.T) {
+ 		},
+ 	}
+ 
+-	sentinels := []error{ErrUnsupportedHost, ErrResourceNotFound, ErrSubscriptionNotFound, ErrPreviewNotEnabled}
++	sentinels := []error{
++		ErrUnsupportedHost, ErrResourceNotFound, ErrSubscriptionNotFound, ErrPreviewNotEnabled,
++		ErrSubscriptionLimit, ErrSubscriptionLimitReached,
++	}
+ 
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+@@ -371,6 +400,10 @@ func TestClientErrors(t *testing.T) {
+ 			var httpErr api.HTTPError
+ 			require.ErrorAs(t, err, &httpErr)
+ 			assert.Equal(t, tt.wantMessage, httpErr.Message)
++			if tt.wantErr == ErrSubscriptionLimitReached {
++				assert.Equal(t, http.StatusUnprocessableEntity, httpErr.StatusCode)
++				assert.Equal(t, "60", httpErr.Headers.Get("Retry-After"))
++			}
+ 			if tt.wantHint != "" {
+ 				require.ErrorContains(t, err, tt.wantHint+": HTTP ")
+ 			}
+diff --git a/pkg/cmd/event/shared/subscription.go b/pkg/cmd/event/shared/subscription.go
+index 59606ca..edfbca1 100644
+--- a/pkg/cmd/event/shared/subscription.go
++++ b/pkg/cmd/event/shared/subscription.go
+@@ -42,7 +42,7 @@ func SubscriptionNotFoundError(id string) error {
+ // SubscriptionLimitError adds the commands that free a subscription slot to err when it reports the subscription
+ // limit, and returns other errors unchanged.
+ func SubscriptionLimitError(err error) error {
+-	if !errors.Is(err, client.ErrSubscriptionLimit) {
++	if !errors.Is(err, client.ErrSubscriptionLimit) && !errors.Is(err, client.ErrSubscriptionLimitReached) {
+ 		return err
+ 	}
+ 	return fmt.Errorf("%w\nTo free a slot, run `gh event subscription list` and delete one with "+
+diff --git a/pkg/cmd/event/subscription/create/create_test.go b/pkg/cmd/event/subscription/create/create_test.go
+index 59d1086..58183e5 100644
+--- a/pkg/cmd/event/subscription/create/create_test.go
++++ b/pkg/cmd/event/subscription/create/create_test.go
+@@ -132,6 +132,11 @@ func TestCreateRun(t *testing.T) {
+ 			createErr: client.ErrSubscriptionLimit,
+ 			wantErr:   "failed to create subscription: request rejected, or the subscription limit may have been reached\nTo free a slot, run `gh event subscription list`",
+ 		},
++		{
++			name:      "subscription limit reached",
++			createErr: client.ErrSubscriptionLimitReached,
++			wantErr:   "failed to create subscription: subscription limit reached\nTo free a slot, run `gh event subscription list` and delete one with `gh event subscription delete <id>`",
++		},
+ 		{
+ 			name:      "other error",
+ 			createErr: client.ErrPreviewNotEnabled,

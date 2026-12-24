@@ -1,0 +1,169 @@
+diff --git a/pkg/cmd/event/client/client.go b/pkg/cmd/event/client/client.go
+index 5bd8d2a..0e6c85f 100644
+--- a/pkg/cmd/event/client/client.go
++++ b/pkg/cmd/event/client/client.go
+@@ -29,20 +29,20 @@ var (
+ 	ErrSubscriptionNotFound = errors.New("subscription not found")
+ 	// ErrPreviewNotEnabled is returned when the account is not enrolled in the Event Subscriptions preview.
+ 	ErrPreviewNotEnabled = errors.New("event subscriptions are in preview and not enabled for this account")
+-	// ErrSubscriptionLimit is returned when the API rejects a new subscription without naming an invalid field, which
++	// ErrSubscriptionLimitReached is returned when the API confirms that the subscription limit has been reached.
++	ErrSubscriptionLimitReached = errors.New("subscription limit reached")
++	// ErrSubscriptionLimit is returned when the API rejects a new subscription without error items, which
+ 	// most likely means the caller holds as many subscriptions as it may.
+ 	ErrSubscriptionLimit = errors.New("request rejected, or the subscription limit may have been reached")
+ )
+ 
+-// previewNotEnabledResource and previewNotEnabledCode identify the error item of the 403 response the API returns on
+-// every route to accounts that are not enrolled in the preview.
+ const (
+-	previewNotEnabledResource = "EventSubscription"
+-	previewNotEnabledCode     = "not_enabled"
++	previewNotEnabledCode = "not_enabled"
++	subscriptionLimitCode = "limit_exceeded"
+ )
+ 
+-// previewNotEnabledMessage is the message of the same 403 response. It is matched case-insensitively as a substring,
+-// as a fallback for responses without the error item.
++// previewNotEnabledMessage is the message of the 403 response for accounts without preview access.
++// It is matched case-insensitively as a substring for responses without the error item.
+ const previewNotEnabledMessage = "event subscriptions are not enabled for this account"
+ 
+ // previewDocsURL is a short link to the Event Streams documentation
+@@ -102,15 +102,19 @@ func (c *eventClient) CreateSubscription(ctx context.Context, resourceURL string
+ 	resp, err := c.api.RequestWithContext(ctx, c.host, http.MethodPost, path.String(), bytes.NewReader(body))
+ 	if err != nil {
+ 		if httpErr, ok := errors.AsType[api.HTTPError](err); ok {
+-			switch {
+-			case httpErr.StatusCode == http.StatusNotFound:
++			switch httpErr.StatusCode {
++			case http.StatusNotFound:
+ 				return nil, false, fmt.Errorf("%w: %w", ErrResourceNotFound, err)
+-			case httpErr.StatusCode == http.StatusForbidden:
++			case http.StatusForbidden:
+ 				return nil, false, forbiddenError(httpErr, err)
+-			case httpErr.StatusCode == http.StatusUnprocessableEntity && len(httpErr.Errors) > 0:
++			case http.StatusUnprocessableEntity:
++				if len(httpErr.Errors) == 0 {
++					return nil, false, fmt.Errorf("%w: %w", ErrSubscriptionLimit, err)
++				}
++				if hasSubscriptionErrorCode(httpErr, subscriptionLimitCode) {
++					return nil, false, fmt.Errorf("%w: %w", ErrSubscriptionLimitReached, err)
++				}
+ 				return nil, false, fmt.Errorf("invalid subscription request: %w", err)
+-			case httpErr.StatusCode == http.StatusUnprocessableEntity:
+-				return nil, false, fmt.Errorf("%w: %w", ErrSubscriptionLimit, err)
+ 			}
+ 		}
+ 		return nil, false, err
+@@ -267,12 +271,17 @@ func isPreviewNotEnabled(httpErr api.HTTPError) bool {
+ 	if httpErr.HTTPError == nil {
+ 		return false
+ 	}
++	return hasSubscriptionErrorCode(httpErr, previewNotEnabledCode) ||
++		strings.Contains(strings.ToLower(httpErr.Message), previewNotEnabledMessage)
++}
++
++func hasSubscriptionErrorCode(httpErr api.HTTPError, code string) bool {
+ 	for _, item := range httpErr.Errors {
+-		if item.Resource == previewNotEnabledResource && item.Code == previewNotEnabledCode {
++		if item.Resource == "EventSubscription" && item.Code == code {
+ 			return true
+ 		}
+ 	}
+-	return strings.Contains(strings.ToLower(httpErr.Message), previewNotEnabledMessage)
++	return false
+ }
+ 
+ // SupportedHost reports whether event subscriptions are available on host. They are only available on github.com,
+diff --git a/pkg/cmd/event/client/client_test.go b/pkg/cmd/event/client/client_test.go
+index 8bbd5c7..485e6e7 100644
+--- a/pkg/cmd/event/client/client_test.go
++++ b/pkg/cmd/event/client/client_test.go
+@@ -240,7 +240,33 @@ func TestClientErrors(t *testing.T) {
+ 			wantHint:    "invalid subscription request",
+ 		},
+ 		{
+-			name:        "create rejected without invalid fields",
++			name:    "create at the subscription limit",
++			call:    create,
++			matcher: httpmock.REST("POST", "event-subscriptions"),
++			responder: httpmock.WithHeader(httpmock.StatusJSONResponse(http.StatusUnprocessableEntity, map[string]any{
++				"message": "Validation Failed",
++				"errors": []map[string]string{
++					{"resource": "EventSubscription", "field": "resource_url", "code": "invalid"},
++					{"resource": "EventSubscription", "code": "limit_exceeded"},
++				},
++			}), "Retry-After", "60"),
++			wantErr:     ErrSubscriptionLimitReached,
++			wantMessage: "Validation Failed\nEventSubscription.resource_url is invalid\nEventSubscription. limit_exceeded",
++			wantHint:    "subscription limit reached",
++		},
++		{
++			name:    "create exceeds a different resource limit",
++			call:    create,
++			matcher: httpmock.REST("POST", "event-subscriptions"),
++			responder: httpmock.StatusJSONResponse(http.StatusUnprocessableEntity, map[string]any{
++				"message": "Validation Failed",
++				"errors":  []map[string]string{{"resource": "Repository", "code": "limit_exceeded"}},
++			}),
++			wantMessage: "Validation Failed\nRepository. limit_exceeded",
++			wantHint:    "invalid subscription request",
++		},
++		{
++			name:        "create rejected without error items",
+ 			call:        create,
+ 			matcher:     httpmock.REST("POST", "event-subscriptions"),
+ 			responder:   errorResponse(http.StatusUnprocessableEntity, "Subscription limit exceeded"),
+@@ -359,7 +385,10 @@ func TestClientErrors(t *testing.T) {
+ 		},
+ 	}
+ 
+-	sentinels := []error{ErrUnsupportedHost, ErrResourceNotFound, ErrSubscriptionNotFound, ErrPreviewNotEnabled}
++	sentinels := []error{
++		ErrUnsupportedHost, ErrResourceNotFound, ErrSubscriptionNotFound, ErrPreviewNotEnabled,
++		ErrSubscriptionLimit, ErrSubscriptionLimitReached,
++	}
+ 
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+@@ -371,6 +400,10 @@ func TestClientErrors(t *testing.T) {
+ 			var httpErr api.HTTPError
+ 			require.ErrorAs(t, err, &httpErr)
+ 			assert.Equal(t, tt.wantMessage, httpErr.Message)
++			if tt.wantErr == ErrSubscriptionLimitReached {
++				assert.Equal(t, http.StatusUnprocessableEntity, httpErr.StatusCode)
++				assert.Equal(t, "60", httpErr.Headers.Get("Retry-After"))
++			}
+ 			if tt.wantHint != "" {
+ 				require.ErrorContains(t, err, tt.wantHint+": HTTP ")
+ 			}
+diff --git a/pkg/cmd/event/shared/subscription.go b/pkg/cmd/event/shared/subscription.go
+index 59606ca..edfbca1 100644
+--- a/pkg/cmd/event/shared/subscription.go
++++ b/pkg/cmd/event/shared/subscription.go
+@@ -42,7 +42,7 @@ func SubscriptionNotFoundError(id string) error {
+ // SubscriptionLimitError adds the commands that free a subscription slot to err when it reports the subscription
+ // limit, and returns other errors unchanged.
+ func SubscriptionLimitError(err error) error {
+-	if !errors.Is(err, client.ErrSubscriptionLimit) {
++	if !errors.Is(err, client.ErrSubscriptionLimit) && !errors.Is(err, client.ErrSubscriptionLimitReached) {
+ 		return err
+ 	}
+ 	return fmt.Errorf("%w\nTo free a slot, run `gh event subscription list` and delete one with "+
+diff --git a/pkg/cmd/event/subscription/create/create_test.go b/pkg/cmd/event/subscription/create/create_test.go
+index 59d1086..58183e5 100644
+--- a/pkg/cmd/event/subscription/create/create_test.go
++++ b/pkg/cmd/event/subscription/create/create_test.go
+@@ -132,6 +132,11 @@ func TestCreateRun(t *testing.T) {
+ 			createErr: client.ErrSubscriptionLimit,
+ 			wantErr:   "failed to create subscription: request rejected, or the subscription limit may have been reached\nTo free a slot, run `gh event subscription list`",
+ 		},
++		{
++			name:      "subscription limit reached",
++			createErr: client.ErrSubscriptionLimitReached,
++			wantErr:   "failed to create subscription: subscription limit reached\nTo free a slot, run `gh event subscription list` and delete one with `gh event subscription delete <id>`",
++		},
+ 		{
+ 			name:      "other error",
+ 			createErr: client.ErrPreviewNotEnabled,

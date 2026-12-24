@@ -1,0 +1,443 @@
+diff --git a/jetstream/ordered.go b/jetstream/ordered.go
+index 94aa871..873a5a4 100644
+--- a/jetstream/ordered.go
++++ b/jetstream/ordered.go
+@@ -76,41 +76,55 @@ var (
+ 	errOrderedConsumerClosed   = errors.New("ordered consumer closed")
+ )
+ 
++// checkConsume must be called with the lock held. A first fetch reserves
++// the consumer during setup, but only a successful fetch sets its type.
++func (c *orderedConsumer) checkConsume() error {
++	if c.consumerType == consumerTypeFetch || c.fetchInProgress {
++		return ErrOrderConsumerUsedAsFetch
++	}
++	if c.consumerType != consumerTypeNotSet {
++		return ErrOrderedConsumerConcurrentRequests
++	}
++	return nil
++}
++
++// Set the shared Consume and Messages state only once the inner subscription
++// has started, while still holding the lock.
++func (c *orderedConsumer) setSubscription(sub *orderedSubscription, inner *pullSubscription, opts *consumeOpts) {
++	c.consumerType = consumerTypeConsume
++	c.subscription = sub
++	c.currentSub = inner
++	c.userErrHandler = opts.ErrHandler
++	c.stopAfter = max(opts.StopAfter, 0)
++	c.deliveredMessages = 0
++}
++
+ // Consume can be used to continuously receive messages and handle them
+ // with the provided callback function. Consume cannot be used concurrently
+ // when using ordered consumer.
+ //
+ // See [Consumer.Consume] for more details.
+ func (c *orderedConsumer) Consume(handler MessageHandler, opts ...PullConsumeOpt) (ConsumeContext, error) {
++	if handler == nil {
++		return nil, ErrHandlerRequired
++	}
+ 	c.Lock()
+ 	defer c.Unlock()
+-	if (c.consumerType == consumerTypeNotSet || c.consumerType == consumerTypeConsume) && c.currentConsumer == nil {
+-		err := c.reset()
+-		if err != nil {
+-			return nil, err
+-		}
+-	} else if c.consumerType == consumerTypeConsume && c.currentConsumer != nil {
+-		return nil, ErrOrderedConsumerConcurrentRequests
+-	}
+-	if c.consumerType == consumerTypeFetch {
+-		return nil, ErrOrderConsumerUsedAsFetch
++	if err := c.checkConsume(); err != nil {
++		return nil, err
+ 	}
+-	c.consumerType = consumerTypeConsume
+ 	consumeOpts, err := parseConsumeOpts(true, opts...)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("%w: %s", ErrInvalidOption, err)
+ 	}
+-	c.userErrHandler = consumeOpts.ErrHandler
+-	c.stopAfter = max(consumeOpts.StopAfter, 0)
+-	c.deliveredMessages = 0
+ 	// Preserve the resolved heartbeat when creating the pull consumer.
+ 	opts = append(opts, PullHeartbeat(consumeOpts.Heartbeat), consumeReconnectNotify(), noResourceCheck())
+ 	// innerOpts returns the options for the inner pull subscription of the
+ 	// current serial. Lock should be held when calling it.
+ 	innerOpts := func() []PullConsumeOpt {
+ 		o := append(slices.Clip(opts), ConsumeErrHandler(c.errHandler(c.serial)))
+-		if c.stopAfter > 0 {
+-			o = append(o, StopAfter(c.stopAfter-c.deliveredMessages))
++		if consumeOpts.StopAfter > 0 {
++			o = append(o, StopAfter(consumeOpts.StopAfter-c.deliveredMessages))
+ 		}
+ 		return o
+ 	}
+@@ -118,7 +132,6 @@ func (c *orderedConsumer) Consume(handler MessageHandler, opts ...PullConsumeOpt
+ 		consumer: c,
+ 		done:     make(chan struct{}, 1),
+ 	}
+-	c.subscription = sub
+ 	internalHandler := func(serial int) func(msg Msg) {
+ 		return func(msg Msg) {
+ 			c.Lock()
+@@ -160,7 +173,7 @@ func (c *orderedConsumer) Consume(handler MessageHandler, opts ...PullConsumeOpt
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	c.currentSub = cc.(*pullSubscription)
++	c.setSubscription(sub, cc.(*pullSubscription), consumeOpts)
+ 
+ 	go func() {
+ 		// Replacing a consumer that no pull reached waits first, or pulls
+@@ -260,18 +273,11 @@ func (c *orderedConsumer) errHandler(serial int) func(cc ConsumeContext, err err
+ //
+ // See [Consumer.Messages] for more details.
+ func (c *orderedConsumer) Messages(opts ...PullMessagesOpt) (MessagesContext, error) {
+-	if (c.consumerType == consumerTypeNotSet || c.consumerType == consumerTypeConsume) && c.currentConsumer == nil {
+-		err := c.reset()
+-		if err != nil {
+-			return nil, err
+-		}
+-	} else if c.consumerType == consumerTypeConsume && c.currentConsumer != nil {
+-		return nil, ErrOrderedConsumerConcurrentRequests
+-	}
+-	if c.consumerType == consumerTypeFetch {
+-		return nil, ErrOrderConsumerUsedAsFetch
++	c.Lock()
++	defer c.Unlock()
++	if err := c.checkConsume(); err != nil {
++		return nil, err
+ 	}
+-	c.consumerType = consumerTypeConsume
+ 	consumeOpts, err := parseMessagesOpts(true, opts...)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("%w: %s", ErrInvalidOption, err)
+@@ -282,21 +288,16 @@ func (c *orderedConsumer) Messages(opts ...PullMessagesOpt) (MessagesContext, er
+ 		WithMessagesErrOnMissingHeartbeat(true),
+ 		messagesReconnectNotify(),
+ 		noResourceCheck())
+-	c.stopAfter = max(consumeOpts.StopAfter, 0)
+-	c.deliveredMessages = 0
+-	c.userErrHandler = consumeOpts.ErrHandler
+ 	cc, err := c.currentConsumer.Messages(opts...)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	c.currentSub = cc.(*pullSubscription)
+-
+ 	sub := &orderedSubscription{
+ 		consumer: c,
+ 		opts:     opts,
+ 		done:     make(chan struct{}, 1),
+ 	}
+-	c.subscription = sub
++	c.setSubscription(sub, cc.(*pullSubscription), consumeOpts)
+ 
+ 	return sub, nil
+ }
+@@ -436,16 +437,10 @@ func (s *orderedSubscription) Closed() <-chan struct{} {
+ // reset the consumer for each subsequent Fetch call.
+ // Consider using [Consumer.Consume] or [Consumer.Messages] instead.
+ func (c *orderedConsumer) Fetch(batch int, opts ...FetchOpt) (MessageBatch, error) {
+-	return c.fetchWithOpts(batch, true, opts...)
++	return c.fetch(&pullRequest{Batch: batch, allowMaxBytes: true}, opts...)
+ }
+ 
+-func (c *orderedConsumer) fetchWithOpts(batch int, allowMaxBytes bool, opts ...FetchOpt) (MessageBatch, error) {
+-	return c.fetch(func(p *pullConsumer) (MessageBatch, error) {
+-		return p.fetchWithOpts(batch, allowMaxBytes, opts...)
+-	})
+-}
+-
+-func (c *orderedConsumer) fetch(f func(*pullConsumer) (MessageBatch, error)) (MessageBatch, error) {
++func (c *orderedConsumer) fetch(req *pullRequest, opts ...FetchOpt) (MessageBatch, error) {
+ 	c.Lock()
+ 	if c.consumerType == consumerTypeConsume {
+ 		c.Unlock()
+@@ -464,18 +459,17 @@ func (c *orderedConsumer) fetch(f func(*pullConsumer) (MessageBatch, error)) (Me
+ 			c.cursor.streamSeq = c.runningFetch.sseq
+ 		}
+ 	}
+-	c.consumerType = consumerTypeFetch
+-	sub := orderedSubscription{
+-		consumer: c,
+-		done:     make(chan struct{}),
+-	}
+-	c.subscription = &sub
+ 	c.fetchInProgress = true
+ 	c.Unlock()
+-	err := c.reset()
++	// Validate before replacing the consumer, since a reset can change
++	// the starting position for policies such as DeliverNew.
++	err := req.applyFetchOpts(opts...)
++	if err == nil {
++		err = c.reset()
++	}
+ 	var msgs MessageBatch
+ 	if err == nil {
+-		msgs, err = f(c.currentConsumer)
++		msgs, err = c.currentConsumer.fetch(req)
+ 	}
+ 	c.Lock()
+ 	defer c.Unlock()
+@@ -483,6 +477,7 @@ func (c *orderedConsumer) fetch(f func(*pullConsumer) (MessageBatch, error)) (Me
+ 	if err != nil {
+ 		return nil, err
+ 	}
++	c.consumerType = consumerTypeFetch
+ 	c.runningFetch = msgs.(*fetchResult)
+ 	return msgs, nil
+ }
+@@ -495,9 +490,7 @@ func (c *orderedConsumer) fetch(f func(*pullConsumer) (MessageBatch, error)) (Me
+ // reset the consumer for each subsequent Fetch call.
+ // Consider using [Consumer.Consume] or [Consumer.Messages] instead.
+ func (c *orderedConsumer) FetchBytes(maxBytes int, opts ...FetchOpt) (MessageBatch, error) {
+-	return c.fetch(func(p *pullConsumer) (MessageBatch, error) {
+-		return p.FetchBytes(maxBytes, opts...)
+-	})
++	return c.fetch(&pullRequest{Batch: defaultBatchMaxBytesOnly, MaxBytes: maxBytes}, opts...)
+ }
+ 
+ // FetchNoWait is used to retrieve up to a provided number of messages
+@@ -509,9 +502,7 @@ func (c *orderedConsumer) FetchBytes(maxBytes int, opts ...FetchOpt) (MessageBat
+ // reset the consumer for each subsequent Fetch call.
+ // Consider using [Consumer.Consume] or [Consumer.Messages] instead.
+ func (c *orderedConsumer) FetchNoWait(batch int) (MessageBatch, error) {
+-	return c.fetch(func(p *pullConsumer) (MessageBatch, error) {
+-		return p.FetchNoWait(batch)
+-	})
++	return c.fetch(&pullRequest{Batch: batch, NoWait: true})
+ }
+ 
+ // Next is used to retrieve the next message from the stream. This
+@@ -522,7 +513,7 @@ func (c *orderedConsumer) FetchNoWait(batch int) (MessageBatch, error) {
+ // reset the consumer for each subsequent Fetch call.
+ // Consider using [Consumer.Consume] or [Consumer.Messages] instead.
+ func (c *orderedConsumer) Next(opts ...FetchOpt) (Msg, error) {
+-	res, err := c.fetchWithOpts(1, false, opts...)
++	res, err := c.fetch(&pullRequest{Batch: 1}, opts...)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -577,11 +568,12 @@ func (c *orderedConsumer) reset() error {
+ 		initialInterval: time.Second,
+ 		factor:          2,
+ 		maxInterval:     10 * time.Second,
+-		cancel:          c.subscription.done,
++	}
++	if c.subscription != nil {
++		backoffOpts.cancel = c.subscription.done
+ 	}
+ 	err = retryWithBackoff(func(attempt int) (bool, error) {
+-		isClosed := c.subscription.closed.Load() == 1
+-		if isClosed {
++		if c.subscription != nil && c.subscription.closed.Load() == 1 {
+ 			return false, errOrderedConsumerClosed
+ 		}
+ 		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+diff --git a/jetstream/pull.go b/jetstream/pull.go
+index f4c5c44..08eb5a4 100644
+--- a/jetstream/pull.go
++++ b/jetstream/pull.go
+@@ -1015,58 +1015,35 @@ func (s *pullSubscription) Closed() <-chan struct{} {
+ // Fetch sends a single request to retrieve given number of messages.
+ // It will wait up to provided expiry time if not all messages are available.
+ func (p *pullConsumer) Fetch(batch int, opts ...FetchOpt) (MessageBatch, error) {
+-	return p.fetchWithOpts(batch, true, opts...)
++	return p.fetchWithOpts(&pullRequest{Batch: batch, allowMaxBytes: true}, opts...)
+ }
+ 
+-func (p *pullConsumer) fetchWithOpts(batch int, allowMaxBytes bool, opts ...FetchOpt) (MessageBatch, error) {
+-	req := &pullRequest{
+-		Batch:         batch,
+-		Expires:       DefaultExpires,
+-		Heartbeat:     unset,
+-		allowMaxBytes: allowMaxBytes,
+-	}
+-	for _, opt := range opts {
+-		if err := opt(req); err != nil {
+-			return nil, err
+-		}
+-	}
+-
+-	if req.ctx != nil && req.maxWaitSet {
+-		return nil, fmt.Errorf("%w: cannot specify both FetchContext and FetchMaxWait", ErrInvalidOption)
+-	}
++// FetchBytes is used to retrieve up to a provided bytes from the stream.
++func (p *pullConsumer) FetchBytes(maxBytes int, opts ...FetchOpt) (MessageBatch, error) {
++	return p.fetchWithOpts(&pullRequest{Batch: defaultBatchMaxBytesOnly, MaxBytes: maxBytes}, opts...)
++}
+ 
+-	// if heartbeat was not explicitly set, set it to 5 seconds for longer pulls
+-	// and disable it for shorter pulls
+-	if req.Heartbeat == unset {
+-		if req.Expires >= 10*time.Second {
+-			req.Heartbeat = 5 * time.Second
+-		} else {
+-			req.Heartbeat = 0
+-		}
+-	}
+-	if req.Expires < 2*req.Heartbeat {
+-		return nil, fmt.Errorf("%w: expiry time should be at least 2 times the heartbeat", ErrInvalidOption)
++func (p *pullConsumer) fetchWithOpts(req *pullRequest, opts ...FetchOpt) (MessageBatch, error) {
++	if err := req.applyFetchOpts(opts...); err != nil {
++		return nil, err
+ 	}
+-
+ 	return p.fetch(req)
+ }
+ 
+-// FetchBytes is used to retrieve up to a provided bytes from the stream.
+-func (p *pullConsumer) FetchBytes(maxBytes int, opts ...FetchOpt) (MessageBatch, error) {
+-	req := &pullRequest{
+-		Batch:     defaultBatchMaxBytesOnly,
+-		MaxBytes:  maxBytes,
+-		Expires:   DefaultExpires,
+-		Heartbeat: unset,
++func (req *pullRequest) applyFetchOpts(opts ...FetchOpt) error {
++	if req.NoWait {
++		return nil
+ 	}
++	req.Expires = DefaultExpires
++	req.Heartbeat = unset
+ 	for _, opt := range opts {
+ 		if err := opt(req); err != nil {
+-			return nil, err
++			return err
+ 		}
+ 	}
+ 
+ 	if req.ctx != nil && req.maxWaitSet {
+-		return nil, fmt.Errorf("%w: cannot specify both FetchContext and FetchMaxWait", ErrInvalidOption)
++		return fmt.Errorf("%w: cannot specify both FetchContext and FetchMaxWait", ErrInvalidOption)
+ 	}
+ 
+ 	// if heartbeat was not explicitly set, set it to 5 seconds for longer pulls
+@@ -1079,10 +1056,10 @@ func (p *pullConsumer) FetchBytes(maxBytes int, opts ...FetchOpt) (MessageBatch,
+ 		}
+ 	}
+ 	if req.Expires < 2*req.Heartbeat {
+-		return nil, fmt.Errorf("%w: expiry time should be at least 2 times the heartbeat", ErrInvalidOption)
++		return fmt.Errorf("%w: expiry time should be at least 2 times the heartbeat", ErrInvalidOption)
+ 	}
+ 
+-	return p.fetch(req)
++	return nil
+ }
+ 
+ // FetchNoWait sends a single request to retrieve given number of messages.
+@@ -1251,7 +1228,7 @@ func (fr *fetchResult) closed() bool {
+ // method will block until the message is retrieved or timeout is
+ // reached.
+ func (p *pullConsumer) Next(opts ...FetchOpt) (Msg, error) {
+-	res, err := p.fetchWithOpts(1, false, opts...)
++	res, err := p.fetchWithOpts(&pullRequest{Batch: 1}, opts...)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+diff --git a/jetstream/test/ordered_test.go b/jetstream/test/ordered_test.go
+index 56f3038..4b2b7f0 100644
+--- a/jetstream/test/ordered_test.go
++++ b/jetstream/test/ordered_test.go
+@@ -30,6 +30,99 @@ import (
+ 	testservice "github.com/synadia-io/orbit.go/ntf-client"
+ )
+ 
++func TestOrderedConsumerFailedStart(t *testing.T) {
++	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
++		ctx := newTesterCtx(t, 10*time.Second)
++		s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO"}})
++		expectOk(t, err)
++		newConsumer := func(t *testing.T) jetstream.Consumer {
++			t.Helper()
++			c, err := s.OrderedConsumer(ctx, jetstream.OrderedConsumerConfig{})
++			expectOk(t, err)
++			return c
++		}
++
++		t.Run("nil handler", func(t *testing.T) {
++			c := newConsumer(t)
++			cc, err := c.Consume(nil)
++			if cc != nil {
++				cc.Stop()
++				t.Fatal("Expected no subscription for a nil handler")
++			}
++			expectErr(t, err, jetstream.ErrHandlerRequired)
++			_, err = c.Consume(nil, jetstream.PullMaxMessages(0))
++			expectErr(t, err, jetstream.ErrHandlerRequired)
++			cc, err = c.Consume(func(jetstream.Msg) {})
++			expectOk(t, err)
++			cc.Stop()
++		})
++
++		_, err = js.Publish(ctx, "FOO", []byte("first"))
++		expectOk(t, err)
++
++		// PullMaxMessages fails during option parsing. The priority group
++		// passes parsing but is rejected by the inner pull consumer.
++		t.Run("consume", func(t *testing.T) {
++			c := newConsumer(t)
++			received := make(chan jetstream.Msg, 1)
++			handler := func(msg jetstream.Msg) { received <- msg }
++			_, err := c.Consume(handler, jetstream.PullMaxMessages(0))
++			expectErr(t, err, jetstream.ErrInvalidOption)
++			_, err = c.Consume(handler, jetstream.PullPriorityGroup("group"))
++			expectErr(t, err, jetstream.ErrInvalidOption)
++			cc, err := c.Consume(handler)
++			expectOk(t, err)
++			defer cc.Stop()
++			select {
++			case <-received:
++			case <-ctx.Done():
++				t.Fatal("Timed out waiting for delivery after retry")
++			}
++		})
++
++		t.Run("messages", func(t *testing.T) {
++			c := newConsumer(t)
++			_, err := c.Messages(jetstream.PullMaxMessages(0))
++			expectErr(t, err, jetstream.ErrInvalidOption)
++			_, err = c.Messages(jetstream.PullPriorityGroup("group"))
++			expectErr(t, err, jetstream.ErrInvalidOption)
++			msgs, err := c.Messages()
++			expectOk(t, err)
++			defer msgs.Stop()
++			_, err = msgs.Next(jetstream.NextMaxWait(2 * time.Second))
++			expectOk(t, err)
++		})
++
++		t.Run("messages after failed fetch", func(t *testing.T) {
++			// Recreating a DeliverNew consumer on an invalid fetch would
++			// skip the message published since its creation.
++			c, err := s.OrderedConsumer(ctx, jetstream.OrderedConsumerConfig{
++				DeliverPolicy: jetstream.DeliverNewPolicy,
++			})
++			expectOk(t, err)
++			_, err = js.Publish(ctx, "FOO", []byte("new"))
++			expectOk(t, err)
++			_, err = c.Fetch(1, jetstream.FetchMaxWait(0))
++			expectErr(t, err, jetstream.ErrInvalidOption)
++			msgs, err := c.Messages()
++			expectOk(t, err)
++			defer msgs.Stop()
++			_, err = msgs.Next(jetstream.NextMaxWait(2 * time.Second))
++			expectOk(t, err)
++		})
++
++		t.Run("failed fetch after successful fetch", func(t *testing.T) {
++			c := newConsumer(t)
++			_, err := c.Next(jetstream.FetchMaxWait(2 * time.Second))
++			expectOk(t, err)
++			_, err = c.Fetch(1, jetstream.FetchMaxWait(0))
++			expectErr(t, err, jetstream.ErrInvalidOption)
++			_, err = c.Messages()
++			expectErr(t, err, jetstream.ErrOrderConsumerUsedAsFetch)
++		})
++	})
++}
++
+ func TestOrderedConsumerConsume(t *testing.T) {
+ 	testSubject := "FOO.123"
+ 	testMsgs := []string{"m1", "m2", "m3", "m4", "m5"}

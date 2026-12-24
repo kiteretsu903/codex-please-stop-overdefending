@@ -1,0 +1,135 @@
+diff --git a/opentelemetry-sdk/src/opentelemetry/sdk/logs/_internal/__init__.py b/opentelemetry-sdk/src/opentelemetry/sdk/logs/_internal/__init__.py
+index 2e7b153..baba0d2 100644
+--- a/opentelemetry-sdk/src/opentelemetry/sdk/logs/_internal/__init__.py
++++ b/opentelemetry-sdk/src/opentelemetry/sdk/logs/_internal/__init__.py
+@@ -664,7 +664,7 @@ class Logger(APILogger):
+     def resource(self):
+         return self._resource
+ 
+-    # pylint: disable=arguments-differ,too-many-locals
++    # pylint: disable=arguments-differ,too-many-locals,too-many-branches
+     def emit(
+         self,
+         record: LogRecord | None = None,
+@@ -698,6 +698,16 @@ class Logger(APILogger):
+             event_name = api_record.event_name
+         else:
+             context = context or get_current()
++        if (
++            severity_number is not None
++            and severity_number is not SeverityNumber.UNSPECIFIED
++            and severity_number < self._logger_config.minimum_severity
++        ):
++            return
++        if self._logger_config.trace_based:
++            span_context = get_current_span(context).get_span_context()
++            if span_context.is_valid and not span_context.trace_flags.sampled:
++                return
+         # Skip building the record when no processor would accept it.
+         if not self._multi_log_record_processor.enabled(
+             context=context,
+diff --git a/opentelemetry-sdk/tests/logs/test_logs.py b/opentelemetry-sdk/tests/logs/test_logs.py
+index c5ef062..f502929 100644
+--- a/opentelemetry-sdk/tests/logs/test_logs.py
++++ b/opentelemetry-sdk/tests/logs/test_logs.py
+@@ -573,6 +573,100 @@ class TestLogger(unittest.TestCase):
+ 
+         self.assertTrue(logger.enabled(context=get_current()))
+ 
++    @staticmethod
++    def _emit_variants(logger, **fields):
++        """Returns a callable for each way of passing a log to `Logger.emit`."""
++        return {
++            "kwargs": lambda: logger.emit(**fields),
++            "log_record": lambda: logger.emit(LogRecord(**fields)),
++            "read_write_log_record": lambda: logger.emit(
++                ReadWriteLogRecord(
++                    log_record=LogRecord(**fields),
++                    instrumentation_scope=logger._instrumentation_scope,
++                )
++            ),
++        }
++
++    def test_emit_enforces_minimum_severity(self):
++        logger, processor = self._get_logger()
++        logger._set_logger_config(_LoggerConfig(minimum_severity=SeverityNumber.WARN))
++
++        for severity_number, emitted in (
++            (SeverityNumber.INFO, False),
++            (SeverityNumber.INFO4, False),
++            (SeverityNumber.WARN, True),
++            (SeverityNumber.ERROR, True),
++            (SeverityNumber.UNSPECIFIED, True),
++            (None, True),
++        ):
++            for name, emit in self._emit_variants(logger, severity_number=severity_number).items():
++                with self.subTest(name, severity_number=severity_number):
++                    processor.reset_mock()
++                    emit()
++                    self.assertEqual(processor.on_emit.call_count, int(emitted))
++
++    def test_emit_enforces_trace_based(self):
++        logger, processor = self._get_logger()
++        logger._set_logger_config(_LoggerConfig(trace_based=True))
++
++        def span_context(trace_flags):
++            return set_span_in_context(
++                NonRecordingSpan(SpanContext(trace_id=1, span_id=1, is_remote=False, trace_flags=trace_flags))
++            )
++
++        unsampled = span_context(TraceFlags.get_default())
++        sampled = span_context(TraceFlags(TraceFlags.SAMPLED))
++
++        for case, context, emitted in (
++            ("unsampled", unsampled, False),
++            ("sampled", sampled, True),
++            ("no_trace", get_current(), True),
++        ):
++            for name, emit in self._emit_variants(logger, context=context).items():
++                with self.subTest(name, case=case):
++                    processor.reset_mock()
++                    emit()
++                    self.assertEqual(processor.on_emit.call_count, int(emitted))
++
++        # Without an explicit context the current one is used.
++        for case, context, emitted in (("unsampled", unsampled, False), ("sampled", sampled, True)):
++            for name, emit in self._emit_variants(logger, body="a log line").items():
++                with self.subTest(name, case=case, context="current"):
++                    processor.reset_mock()
++                    token = attach(context)
++                    try:
++                        emit()
++                    finally:
++                        detach(token)
++                    self.assertEqual(processor.on_emit.call_count, int(emitted))
++
++    def test_emit_trace_based_uses_record_context(self):
++        logger, processor = self._get_logger()
++        logger._set_logger_config(_LoggerConfig(trace_based=True))
++        unsampled = set_span_in_context(
++            NonRecordingSpan(SpanContext(trace_id=1, span_id=1, is_remote=False, trace_flags=TraceFlags.get_default()))
++        )
++        sampled = set_span_in_context(
++            NonRecordingSpan(
++                SpanContext(trace_id=2, span_id=2, is_remote=False, trace_flags=TraceFlags(TraceFlags.SAMPLED))
++            )
++        )
++
++        token = attach(unsampled)
++        try:
++            logger.emit(LogRecord(context=sampled))
++        finally:
++            detach(token)
++        processor.on_emit.assert_called_once()
++
++        processor.reset_mock()
++        token = attach(sampled)
++        try:
++            logger.emit(LogRecord(context=unsampled))
++        finally:
++            detach(token)
++        processor.on_emit.assert_not_called()
++
+     def test_enabled_passes_args_to_processor(self):  # pylint: disable=no-self-use
+         provider = LoggerProvider()
+         processor_mock = Mock()

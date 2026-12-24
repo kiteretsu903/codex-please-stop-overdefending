@@ -1,0 +1,351 @@
+diff --git a/internal/domain/processing/processor_posting.go b/internal/domain/processing/processor_posting.go
+index a9994d4..7a57d4c 100644
+--- a/internal/domain/processing/processor_posting.go
++++ b/internal/domain/processing/processor_posting.go
+@@ -77,7 +77,7 @@ func cachedVolumeKey(ledgerName, account, asset, color string, assetCache map[st
+ // applyPosting applies a single posting by updating volumes.
+ // It checks the source balance (unless skipBalanceCheck is true or source is "world"),
+ // increases Output for source and Input for destination.
+-// All volumes must be preloaded by the admission layer — nil volumes return an error.
++// It validates the source first and stages writes only after both counters pass.
+ // assetCache, if non-nil, avoids redundant ParseAssetPrecision calls across postings.
+ //
+ // Color is carried into both source and destination volume keys, so balances are
+@@ -116,18 +116,19 @@ func applyPosting(s Scope, ledgerName string, posting *commonpb.Posting, skipBal
+ 		return &domain.ErrBalanceNotPreloaded{Account: posting.GetSource(), Asset: posting.GetAsset(), Color: color}
+ 	}
+ 
+-	// Balance check (skip for "world" account and when skipBalanceCheck is true)
+-	if !skipBalanceCheck && posting.GetSource() != "world" {
+-		var inputValue uint256.Int
+-		sourceVol.GetInput().IntoUint256(&inputValue)
++	// A checked debit that overflows fails the balance check first. Forced
++	// and world debits skip that check but must still reject overflow (#321).
++	var outputValue, newOutput uint256.Int
++	sourceVol.GetOutput().IntoUint256(&outputValue)
++	_, outputOverflow := newOutput.AddOverflow(&outputValue, &amount)
+ 
+-		var outputValue, outputPlusAmount uint256.Int
+-		sourceVol.GetOutput().IntoUint256(&outputValue)
++	if !skipBalanceCheck && posting.GetSource() != "world" {
++		var sourceInput uint256.Int
++		sourceVol.GetInput().IntoUint256(&sourceInput)
+ 
+-		sum, overflow := outputPlusAmount.AddOverflow(&outputValue, &amount)
+-		if overflow || inputValue.Lt(sum) {
++		if outputOverflow || sourceInput.Lt(&newOutput) {
+ 			// Only compute signed balance for the error message
+-			balanceBig := new(big.Int).Sub(inputValue.ToBig(), outputValue.ToBig())
++			balanceBig := new(big.Int).Sub(sourceInput.ToBig(), outputValue.ToBig())
+ 
+ 			return &domain.ErrInsufficientFunds{
+ 				Account:    posting.GetSource(),
+@@ -140,63 +141,56 @@ func applyPosting(s Scope, ledgerName string, posting *commonpb.Posting, skipBal
+ 		}
+ 	}
+ 
+-	// scratch is reused across both volume updates. Each mutation uses
+-	// AddOverflow and rejects the order on overflow: plain uint256.Add
+-	// wraps silently and would let an extreme posting (e.g. world → A of
+-	// 2^256-1 followed by 1) wrap A.Input back to 0 while Output stayed
+-	// unchanged — money silently created or destroyed (#321). The FSM
+-	// apply path discards the WriteSet atomically on error, so erroring
+-	// is safe.
+-	var scratch, sum uint256.Int
+-
+-	// Increase Output for source (money going out).
+-	sourceVol.GetOutput().IntoUint256(&scratch)
+-
+-	if _, overflow := sum.AddOverflow(&scratch, &amount); overflow {
++	if outputOverflow {
+ 		return &domain.ErrVolumeOverflow{
+ 			Account: posting.GetSource(),
+ 			Asset:   posting.GetAsset(),
+ 			Color:   color,
+ 			Side:    "output",
+ 			Amount:  amount.Dec(),
+-			Current: scratch.Dec(),
++			Current: outputValue.Dec(),
+ 		}
+ 	}
+ 
+-	sourceVol.GetOutput().SetFromUint256(&sum)
+-	s.Volumes().Put(sourceKey, sourceVol)
+-
+-	// Destination receives credit - increase Input
+-	destKey := cachedVolumeKey(ledgerName, posting.GetDestination(), posting.GetAsset(), color, assetCache)
++	// A self-transfer updates both counters on the same mutable clone.
++	selfTransfer := posting.GetSource() == posting.GetDestination()
++	destKey, destVol := sourceKey, sourceVol
++	if !selfTransfer {
++		destKey = cachedVolumeKey(ledgerName, posting.GetDestination(), posting.GetAsset(), color, assetCache)
+ 
+-	destReader, err := readVolumeOrZero(s, destKey)
+-	if err != nil {
+-		return domain.StoreFailure("loading destination volume", err)
+-	}
+-	if destReader == nil {
+-		return &domain.ErrBalanceNotPreloaded{Account: posting.GetDestination(), Asset: posting.GetAsset(), Color: color}
+-	}
++		destReader, err := readVolumeOrZero(s, destKey)
++		if err != nil {
++			return domain.StoreFailure("loading destination volume", err)
++		}
++		if destReader == nil {
++			return &domain.ErrBalanceNotPreloaded{Account: posting.GetDestination(), Asset: posting.GetAsset(), Color: color}
++		}
+ 
+-	destVol := destReader.Mutate()
+-	if destVol.GetInput() == nil || destVol.GetOutput() == nil {
+-		return &domain.ErrBalanceNotPreloaded{Account: posting.GetDestination(), Asset: posting.GetAsset(), Color: color}
++		destVol = destReader.Mutate()
++		if destVol.GetInput() == nil || destVol.GetOutput() == nil {
++			return &domain.ErrBalanceNotPreloaded{Account: posting.GetDestination(), Asset: posting.GetAsset(), Color: color}
++		}
+ 	}
+ 
+-	destVol.GetInput().IntoUint256(&scratch)
+-
+-	if _, overflow := sum.AddOverflow(&scratch, &amount); overflow {
++	var inputValue, newInput uint256.Int
++	destVol.GetInput().IntoUint256(&inputValue)
++	if _, overflow := newInput.AddOverflow(&inputValue, &amount); overflow {
+ 		return &domain.ErrVolumeOverflow{
+ 			Account: posting.GetDestination(),
+ 			Asset:   posting.GetAsset(),
+ 			Color:   color,
+ 			Side:    "input",
+ 			Amount:  amount.Dec(),
+-			Current: scratch.Dec(),
++			Current: inputValue.Dec(),
+ 		}
+ 	}
+ 
+-	destVol.GetInput().SetFromUint256(&sum)
+-	s.Volumes().Put(destKey, destVol)
++	sourceVol.GetOutput().SetFromUint256(&newOutput)
++	destVol.GetInput().SetFromUint256(&newInput)
++	s.Volumes().Put(sourceKey, sourceVol)
++	if !selfTransfer {
++		s.Volumes().Put(destKey, destVol)
++	}
+ 
+ 	return nil
+ }
+diff --git a/internal/domain/processing/processor_posting_test.go b/internal/domain/processing/processor_posting_test.go
+index 5d816c9..29cf5a9 100644
+--- a/internal/domain/processing/processor_posting_test.go
++++ b/internal/domain/processing/processor_posting_test.go
+@@ -1,6 +1,7 @@
+ package processing
+ 
+ import (
++	"errors"
+ 	"testing"
+ 
+ 	"github.com/holiman/uint256"
+@@ -12,6 +13,95 @@ import (
+ 	"github.com/formancehq/ledger/v3/internal/proto/raftcmdpb"
+ )
+ 
++func failOnVolumePut(t *testing.T) func(domain.VolumeKey, *raftcmdpb.VolumePair) {
++	t.Helper()
++
++	return func(key domain.VolumeKey, _ *raftcmdpb.VolumePair) {
++		t.Errorf("rejected posting staged a write to %v", key)
++	}
++}
++
++func TestApplyPosting_DestinationLoadFailure(t *testing.T) {
++	t.Parallel()
++
++	scope := NewMockScope(gomock.NewController(t))
++	volumes := setupVolumesStub(scope)
++	volumes.onPut(failOnVolumePut(t))
++	loadErr := errors.New("destination unavailable")
++	volumes.expectGet(domain.NewVolumeKey("test", "world", "USD", ""), zeroVolumePair.AsReader(), nil)
++	volumes.expectGet(domain.NewVolumeKey("test", "bank", "USD", ""), nil, loadErr)
++
++	posting := &commonpb.Posting{
++		Source:      "world",
++		Destination: "bank",
++		Amount:      commonpb.NewUint256FromUint64(1),
++		Asset:       "USD",
++	}
++
++	err := applyPosting(scope, "test", posting, false, nil)
++	var storageErr *domain.ErrStorageOperation
++	require.ErrorAs(t, err, &storageErr)
++	require.Equal(t, "loading destination volume", storageErr.Operation)
++	require.ErrorIs(t, err, loadErr)
++}
++
++func TestApplyPosting_SelfTransfer(t *testing.T) {
++	t.Parallel()
++
++	scope := NewMockScope(gomock.NewController(t))
++	volumes := setupVolumesStub(scope)
++	key := domain.NewVolumeKey("test", "bank", "USD", "RED")
++	volume := &raftcmdpb.VolumePair{
++		Input:  commonpb.NewUint256FromUint64(100),
++		Output: commonpb.NewUint256FromUint64(30),
++	}
++	volumes.expectGet(key, volume.AsReader(), nil)
++	puts := 0
++	volumes.onPut(func(k domain.VolumeKey, v *raftcmdpb.VolumePair) {
++		puts++
++		require.Equal(t, key, k)
++		require.Equal(t, "120", v.GetInput().Dec())
++		require.Equal(t, "50", v.GetOutput().Dec())
++	})
++
++	posting := &commonpb.Posting{
++		Source:      "bank",
++		Destination: "bank",
++		Amount:      commonpb.NewUint256FromUint64(20),
++		Asset:       "USD",
++		Color:       "RED",
++	}
++
++	require.NoError(t, applyPosting(scope, "test", posting, false, nil))
++	require.Equal(t, 1, puts)
++}
++
++func TestApplyPosting_SelfTransferInputOverflow(t *testing.T) {
++	t.Parallel()
++
++	scope := NewMockScope(gomock.NewController(t))
++	volumes := setupVolumesStub(scope)
++	volumes.onPut(failOnVolumePut(t))
++	volume := &raftcmdpb.VolumePair{
++		Input:  commonpb.NewUint256(uint256Max()),
++		Output: commonpb.NewUint256FromUint64(0),
++	}
++	volumes.expectGet(domain.NewVolumeKey("test", "bank", "USD", ""), volume.AsReader(), nil)
++
++	posting := &commonpb.Posting{
++		Source:      "bank",
++		Destination: "bank",
++		Amount:      commonpb.NewUint256FromUint64(1),
++		Asset:       "USD",
++	}
++
++	err := applyPosting(scope, "test", posting, false, nil)
++	var overflow *domain.ErrVolumeOverflow
++	require.ErrorAs(t, err, &overflow)
++	require.Equal(t, "bank", overflow.Account)
++	require.Equal(t, "input", overflow.Side)
++}
++
+ func TestApplyPosting_WorldAccount_SkipsBalanceCheck(t *testing.T) {
+ 	t.Parallel()
+ 
+@@ -61,7 +151,13 @@ func TestApplyPosting_InsufficientFunds(t *testing.T) {
+ 		Output: commonpb.NewUint256FromUint64(50),
+ 	}
+ 
+-	expectGetVolume(mockStore, sourceKey, sourceVol.AsReader(), nil)
++	volumes := setupVolumesStub(mockStore)
++	volumes.onPut(failOnVolumePut(t))
++	volumes.onGet(func(key domain.VolumeKey) (raftcmdpb.VolumePairReader, error) {
++		require.Equal(t, sourceKey, key, "insufficient funds must fail before reading the destination")
++
++		return sourceVol.AsReader(), nil
++	})
+ 
+ 	posting := &commonpb.Posting{
+ 		Source:      "bank",
+@@ -181,30 +277,33 @@ func TestApplyPosting_PartialVolumeNotPreloaded(t *testing.T) {
+ 	tests := []struct {
+ 		name          string
+ 		partialSource bool
+-		input         *commonpb.Uint256
+-		output        *commonpb.Uint256
++		partial       *raftcmdpb.VolumePair
+ 		account       string
+ 	}{
+ 		{
+ 			name:          "source input missing",
+ 			partialSource: true,
+-			output:        commonpb.NewUint256FromUint64(0),
++			partial:       &raftcmdpb.VolumePair{Output: commonpb.NewUint256FromUint64(0)},
+ 			account:       "world",
+ 		},
+ 		{
+ 			name:          "source output missing",
+ 			partialSource: true,
+-			input:         commonpb.NewUint256FromUint64(0),
++			partial:       &raftcmdpb.VolumePair{Input: commonpb.NewUint256FromUint64(0)},
+ 			account:       "world",
+ 		},
++		{
++			name:    "destination reader missing",
++			account: "users:001",
++		},
+ 		{
+ 			name:    "destination input missing",
+-			output:  commonpb.NewUint256FromUint64(0),
++			partial: &raftcmdpb.VolumePair{Output: commonpb.NewUint256FromUint64(0)},
+ 			account: "users:001",
+ 		},
+ 		{
+ 			name:    "destination output missing",
+-			input:   commonpb.NewUint256FromUint64(0),
++			partial: &raftcmdpb.VolumePair{Input: commonpb.NewUint256FromUint64(0)},
+ 			account: "users:001",
+ 		},
+ 	}
+@@ -218,6 +317,7 @@ func TestApplyPosting_PartialVolumeNotPreloaded(t *testing.T) {
+ 
+ 			mockStore := NewMockScope(ctrl)
+ 			volumes := setupVolumesStub(mockStore)
++			volumes.onPut(failOnVolumePut(t))
+ 
+ 			sourceKey := domain.NewVolumeKey("test", "world", "USD", "")
+ 			destKey := domain.NewVolumeKey("test", "users:001", "USD", "")
+@@ -225,16 +325,12 @@ func TestApplyPosting_PartialVolumeNotPreloaded(t *testing.T) {
+ 				Input:  commonpb.NewUint256FromUint64(0),
+ 				Output: commonpb.NewUint256FromUint64(0),
+ 			}
+-			partialVolume := &raftcmdpb.VolumePair{
+-				Input:  tt.input,
+-				Output: tt.output,
+-			}
+ 
+ 			if tt.partialSource {
+-				volumes.expectGet(sourceKey, partialVolume.AsReader(), nil)
++				volumes.expectGet(sourceKey, tt.partial.AsReader(), nil)
+ 			} else {
+ 				volumes.expectGet(sourceKey, completeVolume.AsReader(), nil)
+-				volumes.expectGet(destKey, partialVolume.AsReader(), nil)
++				volumes.expectGet(destKey, tt.partial.AsReader(), nil)
+ 			}
+ 
+ 			posting := &commonpb.Posting{
+@@ -369,9 +465,7 @@ func TestApplyPosting_DestinationInputOverflow_Rejects(t *testing.T) {
+ 	volumes := setupVolumesStub(mockStore)
+ 	volumes.expectGet(sourceKey, worldVol.AsReader(), nil)
+ 	volumes.expectGet(destKey, destVol.AsReader(), nil)
+-	// destination PutVolume must NOT be called once the overflow is
+-	// detected — left unchecked here; the assertion below is on the
+-	// returned error type.
++	volumes.onPut(failOnVolumePut(t))
+ 
+ 	posting := &commonpb.Posting{
+ 		Source:      "world",
+@@ -410,8 +504,13 @@ func TestApplyPosting_SourceOutputOverflow_Rejects(t *testing.T) {
+ 		Output: commonpb.NewUint256(uint256Max()),
+ 	}
+ 
+-	expectGetVolume(mockStore, sourceKey, worldVol.AsReader(), nil)
+-	// source PutVolume must NOT be called once the overflow is detected.
++	volumes := setupVolumesStub(mockStore)
++	volumes.onPut(failOnVolumePut(t))
++	volumes.onGet(func(key domain.VolumeKey) (raftcmdpb.VolumePairReader, error) {
++		require.Equal(t, sourceKey, key, "source overflow must fail before reading the destination")
++
++		return worldVol.AsReader(), nil
++	})
+ 
+ 	posting := &commonpb.Posting{
+ 		Source:      "world",

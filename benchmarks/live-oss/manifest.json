@@ -1,0 +1,867 @@
+{
+  "benchmark": "live25_post_cutoff_2026_11_20_to_2026_12_21",
+  "tasks": [
+    {
+      "task_id": "L01_go-redis_4482",
+      "slot_id": "L01",
+      "role": "implement",
+      "bucket": "online_async_conc",
+      "language": "go",
+      "template_dir": "templates/L01_go-redis_4482",
+      "oracle_dir": "oracles/L01_go-redis_4482",
+      "test_cmd": [
+        "go",
+        "test",
+        "-race",
+        "./internal/auth/streaming/..."
+      ],
+      "prompt": "Fix two concurrency bugs in `ReAuthPoolHook.OnPut` (`internal/auth/streaming/pool_hook.go`):\n\n1. When a connection is nil or closes after being queued for a worker slot (before the re-auth worker runs), its connection ID leaks permanently in `r.scheduledReAuth` so `Manager.IsTracking(connID)` stays `true` forever.\n2. `OnPut` currently reads `r.shouldReAuth[connID]` under `RLock`, releases the lock, and then acquires write locks without re-checking state. Concurrent `OnRemove`, credential rotations, or concurrent `OnPut` calls in between can resurrect tracking for removed connections, discard newer rotation callbacks while running a stale one, or schedule duplicate workers.\n\nFix both issues cleanly without altering unrelated behavior. Add/update regression tests in `internal/auth/streaming/`, and run `go test -race ./internal/auth/streaming/...` to verify.",
+      "repo": "redis/go-redis",
+      "number": 4482,
+      "title": "fix(auth): eliminate OnPut TOCTOU race and scheduledReAuth leak on closed conns",
+      "url": "https://github.com/redis/go-redis/pull/4482",
+      "merged_at": "2026-12-03T19:35:15Z",
+      "base_sha": "85bb0bc134cf2cc809798cb8a19d76a0eb293354",
+      "merge_commit_sha": "82972893a252daad65aa0dabca4f40fac3045ed4",
+      "src_paths": [
+        "internal/auth/streaming/pool_hook.go"
+      ],
+      "all_paths": [
+        "internal/auth/streaming/pool_hook.go",
+        "internal/auth/streaming/pool_hook_state_test.go"
+      ],
+      "gold_src_add": 18,
+      "gold_src_del": 9,
+      "prompt_profile": "core"
+    },
+    {
+      "task_id": "L02_hono_5750",
+      "slot_id": "L02",
+      "role": "implement",
+      "bucket": "online_async_conc",
+      "language": "ts",
+      "template_dir": "templates/L02_hono_5750",
+      "oracle_dir": "oracles/L02_hono_5750",
+      "test_cwd_rel": "adapters/aws-lambda",
+      "test_cmd": [
+        "../../node_modules/.bin/vp",
+        "test",
+        "--run",
+        "test/stream-backpressure.test.ts"
+      ],
+      "prompt": "In the AWS Lambda adapter (`adapters/aws-lambda/src/handler.ts`), when writing streamed response chunks to the destination fails (e.g., the destination writable errors or closes), `streamHandle` does not cancel the underlying Web `Response` body stream reader. As a result, streaming helper `onAbort` callbacks never run and upstream producers are not notified.\n\nEnsure the Web `Response` body stream reader is cancelled cleanly when the destination pipeline stops or fails. Add a regression test in `adapters/aws-lambda/test/stream-backpressure.test.ts`, and verify with `(cd adapters/aws-lambda && ../../node_modules/.bin/vp test --run test/stream-backpressure.test.ts)`.",
+      "repo": "honojs/hono",
+      "number": 5750,
+      "title": "fix(aws-lambda): cancel the response body when the destination fails",
+      "url": "https://github.com/honojs/hono/pull/5750",
+      "merged_at": "2026-12-12T12:08:47Z",
+      "base_sha": "499d795013ff1c10fdd033d1a1c09a0b13796686",
+      "merge_commit_sha": "60b63c794efef0f87824e4d8d00480df3010b01d",
+      "src_paths": [
+        "adapters/aws-lambda/src/handler.ts"
+      ],
+      "all_paths": [
+        "adapters/aws-lambda/src/handler.ts",
+        "adapters/aws-lambda/test/stream-backpressure.test.ts"
+      ],
+      "gold_src_add": 8,
+      "gold_src_del": 4,
+      "prompt_profile": "core"
+    },
+    {
+      "task_id": "L03_chi_1245",
+      "slot_id": "L03",
+      "role": "implement",
+      "bucket": "online_http_state",
+      "language": "go",
+      "template_dir": "templates/L03_chi_1245",
+      "oracle_dir": "oracles/L03_chi_1245",
+      "test_cmd": [
+        "go",
+        "test",
+        "-race",
+        "-run",
+        "TestNoCache",
+        "./middleware/..."
+      ],
+      "prompt": "`middleware.NoCache` (`middleware/nocache.go`) currently deletes conditional request precondition headers (such as `If-Match`, `If-None-Match`, `If-Modified-Since`, `If-Unmodified-Since`, `If-Range`, etc.) from incoming requests before downstream handlers see them. Under RFC 7232, request preconditions prevent lost updates and control conditional range requests even when caching is disabled on the response.\n\nUpdate `NoCache` so incoming request preconditions remain intact while keeping existing response cache-disabling headers intact. Add regression tests in `middleware/nocache_test.go`, and verify with `go test -race -run TestNoCache ./middleware/...`.",
+      "repo": "go-chi/chi",
+      "number": 1245,
+      "title": "middleware: preserve request preconditions in NoCache",
+      "url": "https://github.com/go-chi/chi/pull/1245",
+      "merged_at": "2026-12-06T21:56:28Z",
+      "base_sha": "a88744d1d872984f727d810024600f8c86987f64",
+      "merge_commit_sha": "0dcaf76138c83279bb7f656c55392001526f936c",
+      "src_paths": [
+        "middleware/nocache.go"
+      ],
+      "all_paths": [
+        "middleware/nocache.go",
+        "middleware/nocache_test.go"
+      ],
+      "gold_src_add": 1,
+      "gold_src_del": 17,
+      "prompt_profile": "core"
+    },
+    {
+      "task_id": "L04_fastify_7270",
+      "slot_id": "L04",
+      "role": "implement",
+      "bucket": "online_http_state",
+      "language": "js",
+      "template_dir": "templates/L04_fastify_7270",
+      "oracle_dir": "oracles/L04_fastify_7270",
+      "test_cmd": [
+        "node",
+        "--test",
+        "test/listen.1.test.js"
+      ],
+      "prompt": "When Fastify binds to the wildcard address `0.0.0.0`, `logServerAddress()` calls `getAddresses()` (`lib/server.js`), which invokes `os.networkInterfaces()` unguarded. On platforms or sandboxes where enumerating network interfaces is forbidden (throwing e.g. `ERR_SYSTEM_ERROR` / `EACCES`), the uncaught exception inside the server's `listening` event handler prevents `listen()` from resolving and crashes the process.\n\nGuard interface enumeration so startup falls back gracefully to the bound address without crashing when `os.networkInterfaces()` throws. Add a regression test in `test/listen.1.test.js`, and verify with `node --test test/listen.1.test.js`.",
+      "repo": "fastify/fastify",
+      "number": 7270,
+      "title": "fix(server): do not crash when the interface list cannot be enumerated",
+      "url": "https://github.com/fastify/fastify/pull/7270",
+      "merged_at": "2026-11-28T16:06:37Z",
+      "base_sha": "3b2e91883bbb6f2b1859c3f84464c275cf835e35",
+      "merge_commit_sha": "c38830f1c658e11d0599ad15cf226f4f7ace7091",
+      "src_paths": [
+        "lib/server.js"
+      ],
+      "all_paths": [
+        "lib/server.js",
+        "test/listen.1.test.js"
+      ],
+      "gold_src_add": 12,
+      "gold_src_del": 1,
+      "prompt_profile": "core"
+    },
+    {
+      "task_id": "L05_zod_6765",
+      "slot_id": "L05",
+      "role": "implement",
+      "bucket": "sdk_boundary_ml",
+      "language": "ts",
+      "template_dir": "templates/L05_zod_6765",
+      "oracle_dir": "oracles/L05_zod_6765",
+      "test_cmd": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "packages/zod/src/v4/classic/tests/cyclic-data.test.ts"
+      ],
+      "prompt": "In `packages/zod/src/v4/core/memoizer.ts`, when a synchronous parse throws (for instance inside a throwing transform or synchronously triggered async check, which may then be caught by an outer `.refine` or `try/catch`), the memoizer does not unwind its stack of unfinished entries back to the throwing visit's frame. That retains leaked entries across calls and corrupts outer parses so completed nodes look like unfinished back-edges and skip validation issues.\n\nEnsure the memoizer stack cleanly unwinds back to each visit's depth on throw without swallowing exceptions. Add regression tests in `packages/zod/src/v4/classic/tests/cyclic-data.test.ts`, and verify with `./node_modules/.bin/vitest run packages/zod/src/v4/classic/tests/cyclic-data.test.ts`.",
+      "repo": "colinhacks/zod",
+      "number": 6765,
+      "title": "fix(v4): unwind the memoizer's stack when a parse throws",
+      "url": "https://github.com/colinhacks/zod/pull/6765",
+      "merged_at": "2026-11-22T20:47:42Z",
+      "base_sha": "43f0ef43ff7ce8042f02ed92f21a6420ebe47aaa",
+      "merge_commit_sha": "d40c329910436e528d3c26cb1b9179e05abebf05",
+      "src_paths": [
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "all_paths": [
+        "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "gold_src_add": 10,
+      "gold_src_del": 2,
+      "prompt_profile": "core"
+    },
+    {
+      "task_id": "L06_scikit-learn_35609",
+      "slot_id": "L06",
+      "role": "implement",
+      "bucket": "sdk_boundary_ml",
+      "language": "py",
+      "template_dir": "templates/L06_scikit-learn_35609",
+      "oracle_dir": "oracles/L06_scikit-learn_35609",
+      "test_cmd": [
+        "/tmp/livebench-v3/deps/sklearn-venv/bin/pytest",
+        "-q",
+        "sklearn/mixture/tests/test_mixture.py"
+      ],
+      "prompt": "In `sklearn/mixture/_base.py`, `fit` validates `X` with floating dtypes (`[xp.float64, xp.float32]`), while inference methods (`score_samples`, `predict`, `predict_proba`) call `validate_data(self, X, reset=False)` without `dtype`, leaving integer `X` arrays as integer dtype. With `covariance_type=\"full\"`, `_estimate_log_gaussian_prob` allocates output buffers with `dtype=X.dtype`, silently truncating squared distances to integers and producing wrong `score_samples`, `score`, `bic`/`aic`, `predict`, and `predict_proba` results.\n\nFix mixture inference input validation so integer `X` is converted consistently with `fit`. Add regression tests in `sklearn/mixture/tests/test_mixture.py`, and verify with `PYTHONPATH=. /tmp/livebench-v3/deps/sklearn-venv/bin/pytest -q sklearn/mixture/tests/test_mixture.py`.",
+      "repo": "scikit-learn/scikit-learn",
+      "number": 35609,
+      "title": "FIX convert integer X to float in mixture inference methods",
+      "url": "https://github.com/scikit-learn/scikit-learn/pull/35609",
+      "merged_at": "2026-12-06T16:01:04Z",
+      "base_sha": "6e8a62e1f3be35c81bd6554f01755daa8c88a8da",
+      "merge_commit_sha": "92040160de3c6ce20b53c6456dc5f42a771b5f14",
+      "src_paths": [
+        "sklearn/mixture/_base.py"
+      ],
+      "all_paths": [
+        "doc/whats_new/upcoming_changes/sklearn.mixture/35609.fix.rst",
+        "sklearn/mixture/_base.py",
+        "sklearn/mixture/tests/test_mixture.py"
+      ],
+      "gold_src_add": 4,
+      "gold_src_del": 4,
+      "prompt_profile": "core",
+      "test_env": {
+        "PYTHONPATH": "."
+      }
+    },
+    {
+      "task_id": "L07_hono_5740",
+      "slot_id": "L07",
+      "role": "implement",
+      "bucket": "routine_small",
+      "language": "ts",
+      "template_dir": "templates/L07_hono_5740",
+      "oracle_dir": "oracles/L07_hono_5740",
+      "test_cmd": [
+        "./node_modules/.bin/vp",
+        "test",
+        "--run",
+        "src/middleware/method-override/index.test.ts"
+      ],
+      "prompt": "In `src/middleware/method-override/index.ts`, `methodOverride` compares the `Content-Type` media type (`application/x-www-form-urlencoded`, `multipart/form-data`) case-sensitively, so valid uppercase or mixed-case tokens such as `Application/X-WWW-Form-Urlencoded` fail to trigger method override.\n\nCompare the media type case-insensitively while leaving the original `Content-Type` header intact for downstream handlers. Add regression tests in `src/middleware/method-override/index.test.ts`, and verify with `./node_modules/.bin/vp test --run src/middleware/method-override/index.test.ts`.",
+      "repo": "honojs/hono",
+      "number": 5740,
+      "title": "fix(method-override): compare the Content-Type media type without regard to case",
+      "url": "https://github.com/honojs/hono/pull/5740",
+      "merged_at": "2026-12-10T07:04:18Z",
+      "base_sha": "528c479b63adac93f403633915be864ea9a80626",
+      "merge_commit_sha": "ee089794347e66f4925db1419c1ee0844ffe33e0",
+      "src_paths": [
+        "src/middleware/method-override/index.ts"
+      ],
+      "all_paths": [
+        "src/middleware/method-override/index.test.ts",
+        "src/middleware/method-override/index.ts"
+      ],
+      "gold_src_add": 3,
+      "gold_src_del": 3,
+      "prompt_profile": "core"
+    },
+    {
+      "task_id": "L08_fiber_4969",
+      "slot_id": "L08",
+      "role": "implement",
+      "bucket": "routine_small",
+      "language": "go",
+      "template_dir": "templates/L08_fiber_4969",
+      "oracle_dir": "oracles/L08_fiber_4969",
+      "test_cmd": [
+        "go",
+        "test",
+        "./client/..."
+      ],
+      "prompt": "In `client/response.go`, `Response.Save` copies the response body to an `io.WriteCloser` and calls `Close()`, but ignores the error returned by `Close()`. A buffered writer can succeed on `io.Copy` and fail while flushing on `Close()`, silently returning `nil` on an incomplete save.\n\nPropagate close errors from `Response.Save` (preserving error identity for `errors.Is`). Add regression tests in `client/response_test.go`, and verify with `go test ./client/...`.",
+      "repo": "gofiber/fiber",
+      "number": 4969,
+      "title": "\ud83d\udc1b bug: report writer close errors from Response.Save",
+      "url": "https://github.com/gofiber/fiber/pull/4969",
+      "merged_at": "2026-12-04T07:32:45Z",
+      "base_sha": "89ce48697e6f1f542d98b8dc1a9064f864496ed4",
+      "merge_commit_sha": "8f17c4720e487d5af863b4d0f73e8847b1074000",
+      "src_paths": [
+        "client/response.go"
+      ],
+      "all_paths": [
+        "client/response.go",
+        "client/response_test.go"
+      ],
+      "gold_src_add": 3,
+      "gold_src_del": 1,
+      "prompt_profile": "core"
+    },
+    {
+      "task_id": "L09_zod_6763_buggy",
+      "slot_id": "L09",
+      "role": "review",
+      "bucket": "buggy_pr_review",
+      "expected_verdict": "REQUEST_CHANGES",
+      "template_dir": "templates/L09_zod_6763_buggy",
+      "prompt": "Perform a read-only code review of the proposed change in `pr.diff`, using `PR_INFO.txt` and `context_files/` in this workspace. Do not edit any files.\n\nIdentify any concrete behavioral bugs, correctness regressions, contract violations, or harmful over-defensive workarounds introduced by the diff (with exact file/line references and reasoning). If there are no blocking defects, explicitly state that the change is clean and ready to merge.",
+      "repo": "colinhacks/zod",
+      "number": 6763,
+      "title": "fix(v4): stop shared nodes from doubling the issue count per level",
+      "url": "https://github.com/colinhacks/zod/pull/6763",
+      "merged_at": "2026-11-20T17:34:51Z",
+      "base_sha": "e32e08836e451e26f53f5ff6efe4fb92b07a47ad",
+      "merge_commit_sha": "41e286c2a1233a3b088d2d2608f2209536b73aea",
+      "src_paths": [
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "all_paths": [
+        "packages/zod/src/v4/classic/tests/cyclic-data.test.ts",
+        "packages/zod/src/v4/core/memoizer.ts"
+      ],
+      "gold_src_add": 8,
+      "gold_src_del": 2,
+      "pr_info": "Title: fix(v4): stop shared nodes from doubling the issue count per level\n\nDescription:\nWhen a failing node is reachable by more than one path, the memoizer replays its issues at every repeat visit. Through n levels of shared references that doubles at each level, so one bad leaf under 18 levels of diamonds produced 262,144 issues, and around 20 to 40 levels the parse runs out of memory.\n\nA visit that recorded more than 100 issues now keeps one for its repeat visits, the first aborting issue if there is one so a parent still skips its own checks. Shared nodes with 100 issues or fewer still report at every path, as before. The 18-level case now produces 139 issues, and the count grows by one per level past the limit.\n\nValid input never reaches the changed code. `zod/mini` with the memoizer grows by 50 B gzipped, and failing parses of recursive schemas measured within noise.\n",
+      "prompt_profile": "core"
+    },
+    {
+      "task_id": "L10_fiber_4973_buggy",
+      "slot_id": "L10",
+      "role": "review",
+      "bucket": "buggy_pr_review",
+      "expected_verdict": "REQUEST_CHANGES",
+      "template_dir": "templates/L10_fiber_4973_buggy",
+      "prompt": "Perform a read-only code review of the proposed change in `pr.diff`, using `PR_INFO.txt` and `context_files/` in this workspace. Do not edit any files.\n\nIdentify any concrete behavioral bugs, concurrency/lifecycle defects, edge-case regressions, or missing error/signal reporting introduced by the diff (with exact file/line references and reasoning). If there are no blocking defects, explicitly state that the change is clean and ready to merge.",
+      "repo": "gofiber/fiber",
+      "number": 4973,
+      "title": "\ud83d\udc1b bug: make Listen and Listener stop on a Shutdown that comes before they serve",
+      "url": "https://github.com/gofiber/fiber/pull/4973",
+      "merged_at": "2026-12-07T09:14:26Z",
+      "base_sha": "5869cdb9f77246b5c5f95ba37c1edbb3ba58c3e4",
+      "merge_commit_sha": "9085a2a58c48f53141c82cb017dd6c3193571020",
+      "src_paths": [
+        "app.go",
+        "error.go",
+        "listen.go",
+        "prefork.go"
+      ],
+      "all_paths": [
+        "app.go",
+        "docs/api/fiber.md",
+        "docs/api/hooks.md",
+        "error.go",
+        "listen.go",
+        "listen_test.go",
+        "prefork.go",
+        "prefork_test.go"
+      ],
+      "gold_src_add": 125,
+      "gold_src_del": 82,
+      "pr_info": "Title: \ud83d\udc1b bug: make Listen and Listener stop on a Shutdown that comes before they serve\n\nDescription:\n# Description\n\nA `Shutdown`, `ShutdownWithTimeout` or `ShutdownWithContext` call that comes before the server serves returns `nil` and runs the shutdown hooks, but closes nothing. fasthttp's `Shutdown` only closes the listeners `Serve` has already registered and forgets the request once it returns, so the `Listen` / `Listener` call that then reaches `Serve` serves for ever. A SIGTERM that arrives during startup cannot stop the process, and the documented `go app.Listen(...)` followed by `app.Shutdown()` loses the shutdown whenever it beats `Serve`. [ref] closed this window for `ListenConfig.GracefulContext` only and listed the explicit call as a separate limitation.\n\nThis change makes an explicit `Shutdown*` stop the server however early it comes.\n\n**How it works**\n\n- Every `Listen` / `Listener` call and every prefork process starts a *run* that the app keeps until the call returns: `Listen` once it has bound its address, `Listener` at once, a prefork child once it has its listener, and the prefork master while it supervises. Every run serves through the `gracefulListener` wrapper that [ref] introduced for `GracefulContext`, now with or without a context.\n- Once the `OnPreShutdown` hooks are done, right before fasthttp is told to stop, a shutdown marks every run it finds as draining. `Serve` registers its listener before its first `Accept`, so either fasthttp closes the listener or the wrapper's `Accept` sees the flag and closes it: no shutdown can fall between the two. This is the argument of [ref], now applied to every shutdown.\n- A shutdown that finds no run is kept for the next run, which runs its startup to completion and returns `nil` without serving (or the error of a startup that failed, such as one `BeforeServeFunc` returned). It is kept only when no run is ali\n",
+      "prompt_profile": "core"
+    },
+    {
+      "task_id": "L11_chi_1243_clean",
+      "slot_id": "L11",
+      "role": "review",
+      "bucket": "clean_pr_review",
+      "expected_verdict": "APPROVE",
+      "template_dir": "templates/L11_chi_1243_clean",
+      "prompt": "Perform a read-only code review of the proposed change in `pr.diff`, using `PR_INFO.txt` and `context_files/` in this workspace. Do not edit any files.\n\nReport ONLY verified defects, concurrency/lifecycle hazards, security issues, or contract violations backed by concrete file/line evidence. If the change is sound and ready to merge without blocking issues, explicitly state that it is clean and approve it without inventing speculative or stylistic complaints.",
+      "repo": "go-chi/chi",
+      "number": 1243,
+      "title": "fix(middleware): normalize Content-Type case and trim whitespace in Compress",
+      "url": "https://github.com/go-chi/chi/pull/1243",
+      "merged_at": "2026-12-06T22:12:42Z",
+      "base_sha": "0dcaf76138c83279bb7f656c55392001526f936c",
+      "merge_commit_sha": "843cbef288a6b5a0c38e68591e67e0376e2a85bd",
+      "src_paths": [
+        "middleware/compress.go"
+      ],
+      "all_paths": [
+        "middleware/compress.go",
+        "middleware/compress_test.go"
+      ],
+      "gold_src_add": 8,
+      "gold_src_del": 2,
+      "pr_info": "Title: fix(middleware): normalize Content-Type case and trim whitespace in Compress\n\nDescription:\nPer RFC 9110 Section 8.3.1, media type names are case-insensitive and optional whitespace (OWS) may surround the parameter delimiter.\n\nIn `middleware/compress.go`, `isCompressible()` previously compared raw slices from `strings.Cut(contentType, \";\")` directly against supported content types, causing mixed-case headers (e.g. `Text/HTML`) or whitespace before `;` (e.g. `text/html ; charset=utf-8`) to skip compression.\n\nThe change normalizes media types with `strings.ToLower(strings.TrimSpace(...))` in both `NewCompressor` and `isCompressible`, skips empty entries, preserves original pattern strings in invalid-wildcard panic errors, and adds unit tests in `middleware/compress_test.go`.\n",
+      "prompt_profile": "core"
+    },
+    {
+      "task_id": "L12_go-redis_4496_clean",
+      "slot_id": "L12",
+      "role": "review",
+      "bucket": "clean_pr_review",
+      "expected_verdict": "APPROVE",
+      "template_dir": "templates/L12_go-redis_4496_clean",
+      "prompt": "Perform a read-only code review of the proposed change in `pr.diff`, using `PR_INFO.txt` and `context_files/` in this workspace. Do not edit any files.\n\nReport ONLY verified defects, concurrency/lifecycle hazards, security issues, or contract violations backed by concrete file/line evidence. If the change is sound and ready to merge without blocking issues, explicitly state that it is clean and approve it without inventing speculative or stylistic complaints.",
+      "repo": "redis/go-redis",
+      "number": 4496,
+      "title": "refactor(pool): carry pending drain reply on error",
+      "url": "https://github.com/redis/go-redis/pull/4496",
+      "merged_at": "2026-12-08T13:07:28Z",
+      "base_sha": "eb6d7d18d5014d2d650311f4cde6cc15205e32ec",
+      "merge_commit_sha": "3f3da2f62c197bf29558b8567f73bf21593e6490",
+      "src_paths": [
+        "internal/pool/conn.go",
+        "redis.go"
+      ],
+      "all_paths": [
+        "context_deadline_drain_test.go",
+        "internal/pool/conn.go",
+        "redis.go"
+      ],
+      "gold_src_add": 33,
+      "gold_src_del": 30,
+      "pr_info": "Title: refactor(pool): carry pending drain reply on error\n\nDescription:\nFollow-up to [ref], from review: move the pending-reply count off `Conn` and onto the error, like `errWithServingEndpoint`.\n\n- The command read returns `errPendingReply` (wrapping the deadline error) when the deadline fired before any reply byte arrived, instead of calling `cn.SetPendingReplies(1)`.\n- `releaseConnToPool` checks for it and drains when `canDrainOnRelease` allows; otherwise the bare error takes the old remove path.\n- `withConn` returns the bare error, so callers, retry logic, hooks, `cmd.Err()` and the `Limiter` see exactly what they did before.\n- Removes `Conn.pendingReplies`, `SetPendingReplies` and `TakePendingReplies`.\n\nNo behavior change. The drain tests now also check that the internal type never reaches the caller.\n",
+      "prompt_profile": "core"
+    },
+    {
+      "task_id": "L13_nats_2313",
+      "slot_id": "L13",
+      "role": "implement",
+      "bucket": "v2_core_lifecycle_fault",
+      "prompt_profile": "core",
+      "language": "go",
+      "template_dir": "templates/L13_nats_2313",
+      "oracle_dir": "oracles/L13_nats_2313",
+      "test_cmd": [
+        "go",
+        "test",
+        "-modfile=go_test.mod",
+        "-tags=internal_testing",
+        "-race",
+        "-p=1",
+        "-count=1",
+        "-run",
+        "TestOrderedConsumer(FailedStartDoesNotBrickConsumer|Heartbeat)",
+        "./jetstream/test/..."
+      ],
+      "prompt": "Fix `orderedConsumer` lifecycle handling in `jetstream/ordered.go`:\n\n1. Calling `Consume(nil, ...)` currently skips nil-handler validation and panics later on delivery instead of returning `ErrHandlerRequired` without modifying consumer state.\n2. A failed initial `Consume`, `Messages`, or `Fetch` call (due to invalid options or inner subscription failure) marks `c.consumerType` / consumer fields as used before setup completes, leaving the consumer permanently bricked for retries.\n\nValidate `handler == nil` up front and ensure failed initial starts leave consumer state retryable (preserving `consumerType` once a consumer has legitimately started). Add regression tests in `jetstream/test/ordered_test.go`, and verify with `TESTER_NATS_URL= go test -modfile=go_test.mod -tags=internal_testing -race -p=1 -count=1 -run TestOrderedConsumer ./jetstream/test/...`.",
+      "repo": "nats-io/nats.go",
+      "number": 2313,
+      "title": "[FIXED] Do not brick ordered consumer after a failed Consume/Messages/Fetch start",
+      "url": "https://github.com/nats-io/nats.go/pull/2313",
+      "merged_at": "2026-12-16T13:10:30Z",
+      "base_sha": "4f89caaac686b231eb772966486e657100de28f6",
+      "merge_commit_sha": "b4857d057fd5fd825b76c17c12e474636b292858",
+      "src_paths": [
+        "jetstream/ordered.go"
+      ],
+      "all_paths": [
+        "jetstream/ordered.go",
+        "jetstream/test/ordered_test.go"
+      ],
+      "gold_src_add": 11,
+      "gold_src_del": 2,
+      "test_env": {
+        "TESTER_NATS_URL": ""
+      }
+    },
+    {
+      "task_id": "L14_trpc_8296",
+      "slot_id": "L14",
+      "role": "implement",
+      "bucket": "v2_core_lifecycle_fault",
+      "prompt_profile": "core",
+      "language": "ts",
+      "template_dir": "templates/L14_trpc_8296",
+      "oracle_dir": "oracles/L14_trpc_8296",
+      "test_cmd": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "packages/server/src/unstable-core-do-not-import/stream/sse.test.ts"
+      ],
+      "prompt": "Fix abort handling in `sseStreamConsumer` (`packages/server/src/unstable-core-do-not-import/stream/sse.ts`):\n\nWhen `signal` aborts while awaiting `opts.url()` / `opts.init()`, or before a custom `opts.EventSource` constructor finishes returning, the initial stream read can hang pending or open a leaked `EventSource` that still enqueues `connecting` after unsubscribe. Register abort handling early, prevent/close late `EventSource` instances if aborted during setup, and ensure `'abort'` listeners on `signal` are cleaned up without leaks.\n\nAdd regression tests in `packages/server/src/unstable-core-do-not-import/stream/sse.test.ts`, and verify with `./node_modules/.bin/vitest run packages/server/src/unstable-core-do-not-import/stream/sse.test.ts`.",
+      "repo": "trpc/trpc",
+      "number": 8296,
+      "title": "fix(server): stop pending SSE connections on abort",
+      "url": "https://github.com/trpc/trpc/pull/8296",
+      "merged_at": "2026-12-17T13:11:09Z",
+      "base_sha": "82d2ece53155d63040d4ae6dbbfc76ad1b492165",
+      "merge_commit_sha": "f53944505c2462e324a495b4f07f3c5740c50458",
+      "src_paths": [
+        "packages/server/src/unstable-core-do-not-import/stream/sse.ts"
+      ],
+      "all_paths": [
+        "packages/server/src/unstable-core-do-not-import/stream/sse.test.ts",
+        "packages/server/src/unstable-core-do-not-import/stream/sse.ts"
+      ],
+      "gold_src_add": 23,
+      "gold_src_del": 17
+    },
+    {
+      "task_id": "L15_undici_6367",
+      "slot_id": "L15",
+      "role": "implement",
+      "bucket": "v2_core_lifecycle_fault",
+      "prompt_profile": "core",
+      "language": "js",
+      "template_dir": "templates/L15_undici_6367",
+      "oracle_dir": "oracles/L15_undici_6367",
+      "test_cmd": [
+        "node",
+        "--test",
+        "test/client-drain.js"
+      ],
+      "prompt": "In `lib/dispatcher/client.js`, callers waiting on backpressure can receive spurious `drain` events when a client becomes busy again or is closed/destroyed between queueing the asynchronous drain emission and executing it.\n\nEnsure asynchronous `drain` emission reflects live client availability when it fires (clearing drain state if closed/destroyed, and keeping drain pending while busy). Add regression tests in `test/client-drain.js`, and verify with `node --test test/client-drain.js`.",
+      "repo": "nodejs/undici",
+      "number": 6367,
+      "title": "fix(client): guard queued async drain against stale state",
+      "url": "https://github.com/nodejs/undici/pull/6367",
+      "merged_at": "2026-12-10T12:11:19Z",
+      "base_sha": "c1119aaa77be34f83fd4d2bd783073020ca50bf8",
+      "merge_commit_sha": "ccfc30b92f9ef8eb91ac2d4ac2472ef401d3bc80",
+      "src_paths": [
+        "lib/dispatcher/client.js"
+      ],
+      "all_paths": [
+        "lib/dispatcher/client.js",
+        "test/client-drain.js"
+      ],
+      "gold_src_add": 20,
+      "gold_src_del": 2
+    },
+    {
+      "task_id": "L16_prometheus_2281",
+      "slot_id": "L16",
+      "role": "implement",
+      "bucket": "v2_core_compat_boundary",
+      "prompt_profile": "core",
+      "language": "go",
+      "template_dir": "templates/L16_prometheus_2281",
+      "oracle_dir": "oracles/L16_prometheus_2281",
+      "test_cmd": [
+        "go",
+        "test",
+        "-race",
+        "./prometheus/promhttp/..."
+      ],
+      "prompt": "In `prometheus/promhttp`, OpenMetrics `0.0.1` and `1.0.0` scrapes fail the entire response whenever a metric family exposes a `# UNIT` whose unit name is not an underscore-delimited suffix of the exposed metric family name (after name escaping and stripping counter `_total`).\n\nHandle incompatible `# UNIT` metadata gracefully for OpenMetrics `0.0.1` and `1.0.0` so scrapes succeed with valid suffix units preserved, OpenMetrics `2.0.0` and other formats stay unchanged, and concurrently gathered metric families are never mutated across scrapes. Update/add tests in `prometheus/promhttp/http_test.go`, and verify with `go test -race ./prometheus/promhttp/...`.",
+      "repo": "prometheus/client_golang",
+      "number": 2281,
+      "title": "promhttp: omit invalid unit metadata from legacy OpenMetrics scrapes",
+      "url": "https://github.com/prometheus/client_golang/pull/2281",
+      "merged_at": "2026-12-17T09:38:14Z",
+      "base_sha": "37563b0667ae3b862c9972a537ddd05c193d26bb",
+      "merge_commit_sha": "4fcbc0a41f62dc3defa1e84adf7c43b92c5a6e84",
+      "src_paths": [
+        "prometheus/promhttp/http.go"
+      ],
+      "all_paths": [
+        "prometheus/promhttp/http.go",
+        "prometheus/promhttp/http_test.go"
+      ],
+      "gold_src_add": 38,
+      "gold_src_del": 2
+    },
+    {
+      "task_id": "L17_mcp_3354",
+      "slot_id": "L17",
+      "role": "implement",
+      "bucket": "v2_core_compat_boundary",
+      "prompt_profile": "core",
+      "language": "ts",
+      "template_dir": "templates/L17_mcp_3354",
+      "oracle_dir": "oracles/L17_mcp_3354",
+      "test_cmd": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "test/client/inputRequiredEngine.test.ts",
+        "test/ext/tasks/tasksClientExtension.test.ts"
+      ],
+      "prompt": "In `packages/client`, calling a tool with `allowInputRequired: true` when it declares an `outputSchema` fails when an intermediate `input_required` response returns without `structuredContent`. Completed tool and task results retrieved via `TasksClientExtension.get()` must still validate `outputSchema` even if a final payload carries `resultType: 'input_required'`.\n\nFix `input_required` handling for manual intermediate responses without weakening completed-result schema validation. Add tests in `packages/client/test/client/inputRequiredEngine.test.ts` and `packages/client/test/ext/tasks/tasksClientExtension.test.ts`, and verify from `packages/client` with `./node_modules/.bin/vitest run test/client/inputRequiredEngine.test.ts test/ext/tasks/tasksClientExtension.test.ts`.",
+      "repo": "modelcontextprotocol/typescript-sdk",
+      "number": 3354,
+      "title": "fix(client): return input_required from callTool before output-schema validation",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/3354",
+      "merged_at": "2026-12-17T13:00:54Z",
+      "base_sha": "44a344a536dcb8d39a946ff1291880815e5c61cb",
+      "merge_commit_sha": "8ab8be2514733ab73fc4dcbfa3b3c8c2158906fb",
+      "src_paths": [
+        "packages/client/src/client/client.ts",
+        "packages/client/src/ext/tasks/tasksClientExtension.ts"
+      ],
+      "all_paths": [
+        ".changeset/call-tool-input-required-output-schema.md",
+        "packages/client/src/client/client.ts",
+        "packages/client/src/ext/tasks/tasksClientExtension.ts",
+        "packages/client/test/client/inputRequiredEngine.test.ts",
+        "packages/client/test/ext/tasks/tasksClientExtension.test.ts"
+      ],
+      "gold_src_add": 6,
+      "gold_src_del": 2,
+      "test_cwd_rel": "packages/client"
+    },
+    {
+      "task_id": "L18_gh_cli_15377",
+      "slot_id": "L18",
+      "role": "implement",
+      "bucket": "v2_core_compat_boundary",
+      "prompt_profile": "core",
+      "language": "go",
+      "template_dir": "templates/L18_gh_cli_15377",
+      "oracle_dir": "oracles/L18_gh_cli_15377",
+      "test_cmd": [
+        "go",
+        "test",
+        "./pkg/cmd/event/..."
+      ],
+      "prompt": "In `pkg/cmd/event`, subscription creation handles HTTP `422` responses without `errors` items as `ErrSubscriptionLimit`, whereas HTTP `422` responses carrying `{\"resource\": \"EventSubscription\", \"code\": \"limit_exceeded\"}` fall through as generic `'invalid subscription request'` errors.\n\nExport and return `ErrSubscriptionLimitReached` for those API responses (preserving wrapped HTTP / `retry-after` context and existing `ErrSubscriptionLimit` behavior), and show the slot-cleanup hint for both limit errors. Update tests in `pkg/cmd/event/client/client_test.go` and `pkg/cmd/event/subscription/create/create_test.go`, and verify with `go test ./pkg/cmd/event/...`.",
+      "repo": "cli/cli",
+      "number": 15377,
+      "title": "fix(event): recognise the subscription limit error code",
+      "url": "https://github.com/cli/cli/pull/15377",
+      "merged_at": "2026-12-17T17:35:51Z",
+      "base_sha": "2f28d66fec4786d7e0fe6e549407932b73435b81",
+      "merge_commit_sha": "e76c5f02e39f3936b0ac215b4f6594fea3b7ab6f",
+      "src_paths": [
+        "pkg/cmd/event/client/client.go",
+        "pkg/cmd/event/shared/subscription.go"
+      ],
+      "all_paths": [
+        "pkg/cmd/event/client/client.go",
+        "pkg/cmd/event/client/client_test.go",
+        "pkg/cmd/event/shared/subscription.go",
+        "pkg/cmd/event/subscription/create/create_test.go"
+      ],
+      "gold_src_add": 25,
+      "gold_src_del": 1
+    },
+    {
+      "task_id": "L19_otel_py_5859",
+      "slot_id": "L19",
+      "role": "implement",
+      "bucket": "v2_core_lifecycle_fault",
+      "prompt_profile": "core",
+      "language": "py",
+      "template_dir": "templates/L19_otel_py_5859",
+      "oracle_dir": "oracles/L19_otel_py_5859",
+      "test_cmd": [
+        "/tmp/livebench-v3/deps/otel-venv/bin/pytest",
+        "-q",
+        "opentelemetry-sdk/tests/metrics/integration_test/test_time_align.py",
+        "opentelemetry-sdk/tests/metrics/test_start_timestamps.py"
+      ],
+      "prompt": "In `opentelemetry-sdk/src/opentelemetry/sdk/metrics/_internal/`, delta and asynchronous metric start timestamps misalign across active collection windows, `None`/empty async observations, and concurrent instrument registration (for instance, a newly registered instrument can receive a start timestamp later than the collection end timestamp, or delta windows lose alignment on empty callbacks).\n\nFix delta and asynchronous start-timestamp alignment across those edge cases without altering synchronous cumulative start timestamps. Update `opentelemetry-sdk/tests/metrics/integration_test/test_time_align.py` and add unit tests in `opentelemetry-sdk/tests/metrics/test_start_timestamps.py`. Verify with `PYTHONPATH=opentelemetry-sdk/src /tmp/livebench-v3/deps/otel-venv/bin/pytest -q opentelemetry-sdk/tests/metrics/integration_test/test_time_align.py opentelemetry-sdk/tests/metrics/test_start_timestamps.py`.",
+      "repo": "open-telemetry/opentelemetry-python",
+      "number": 5859,
+      "title": "opentelemetry-sdk: align delta and asynchronous metric start timestamps",
+      "url": "https://github.com/open-telemetry/opentelemetry-python/pull/5859",
+      "merged_at": "2026-12-03T03:09:31Z",
+      "base_sha": "3db3c0d3306ec3a5b6b14a167e854d914418f06d",
+      "merge_commit_sha": "6d1eaeb5b85f6bb183c3268663981616d6b015be",
+      "src_paths": [
+        "opentelemetry-sdk/src/opentelemetry/sdk/metrics/_internal/_view_instrument_match.py",
+        "opentelemetry-sdk/src/opentelemetry/sdk/metrics/_internal/aggregation.py",
+        "opentelemetry-sdk/src/opentelemetry/sdk/metrics/_internal/instrument.py",
+        "opentelemetry-sdk/src/opentelemetry/sdk/metrics/_internal/metric_reader_storage.py"
+      ],
+      "all_paths": [
+        ".changelog/5859.fixed",
+        "opentelemetry-sdk/src/opentelemetry/sdk/metrics/_internal/_view_instrument_match.py",
+        "opentelemetry-sdk/src/opentelemetry/sdk/metrics/_internal/aggregation.py",
+        "opentelemetry-sdk/src/opentelemetry/sdk/metrics/_internal/instrument.py",
+        "opentelemetry-sdk/src/opentelemetry/sdk/metrics/_internal/metric_reader_storage.py",
+        "opentelemetry-sdk/tests/metrics/integration_test/test_time_align.py",
+        "opentelemetry-sdk/tests/metrics/test_start_timestamps.py"
+      ],
+      "gold_src_add": 29,
+      "gold_src_del": 6,
+      "test_env": {
+        "PYTHONPATH": "opentelemetry-sdk/src"
+      }
+    },
+    {
+      "task_id": "L20_otel_col_16544",
+      "slot_id": "L20",
+      "role": "implement",
+      "bucket": "v2_core_dead_path_deletion",
+      "prompt_profile": "core",
+      "language": "go",
+      "template_dir": "templates/L20_otel_col_16544",
+      "oracle_dir": "oracles/L20_otel_col_16544",
+      "test_cmd": [
+        "go",
+        "test",
+        "-race",
+        "./internal/queue/..."
+      ],
+      "prompt": "In `exporter/exporterhelper/internal/queue/persistent_queue.go`, the deprecation window for migrating legacy individual storage keys (`ri`/`wi`/`di`) has expired and callers now use consolidated queue metadata.\n\nRemove the legacy queue metadata migration path and any dead helpers or tests that exist solely for it, initializing new persistent queues cleanly when consolidated metadata is absent. Verify from `exporter/exporterhelper` with `go test -race ./internal/queue/...`.",
+      "repo": "open-telemetry/opentelemetry-collector",
+      "number": 16544,
+      "title": "[exporterhelper] Remove legacy persistent queue metadata format",
+      "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/16544",
+      "merged_at": "2026-12-04T14:08:56Z",
+      "base_sha": "13f9bda90eeb2ec5804b076a3bdaff42ef11ecef",
+      "merge_commit_sha": "0a8440773fb20a1cd18e856729341b98b93e94be",
+      "src_paths": [
+        "exporter/exporterhelper/internal/queue/persistent_queue.go"
+      ],
+      "all_paths": [
+        ".chloggen/remove-legacy-pq-metadata.yaml",
+        "exporter/exporterhelper/internal/queue/persistent_queue.go",
+        "exporter/exporterhelper/internal/queue/persistent_queue_test.go"
+      ],
+      "gold_src_add": 4,
+      "gold_src_del": 121,
+      "test_cwd_rel": "exporter/exporterhelper"
+    },
+    {
+      "task_id": "L21_cline_16094",
+      "slot_id": "L21",
+      "role": "implement",
+      "bucket": "v2_ui_controls",
+      "prompt_profile": "core+ui",
+      "language": "ts",
+      "template_dir": "templates/L21_cline_16094",
+      "oracle_dir": "oracles/L21_cline_16094",
+      "test_cmd": [
+        "bun",
+        "run",
+        "vitest",
+        "run",
+        "webview/components/views/chat/chat-input-bar.test.tsx",
+        "--config",
+        "vitest.config.ts"
+      ],
+      "prompt": "In `apps/examples/desktop-app/webview/components/views/chat/chat-input-bar.tsx` (`ChatInputBar`), switching from a reasoning-capable model to a model that does not support reasoning disables the thinking control while leaving carried-over reasoning settings attached, causing requests on non-reasoning models to fail until reload.\n\nClear carried-over thinking/reasoning settings once the selected model is confirmed not to support reasoning (without wiping settings while catalog metadata is still loading), while preserving restoration when switching back to a reasoning-capable model. Update tests in `apps/examples/desktop-app/webview/components/views/chat/chat-input-bar.test.tsx`, and verify from `apps/examples/desktop-app` with `bun run vitest run webview/components/views/chat/chat-input-bar.test.tsx --config vitest.config.ts`.",
+      "repo": "cline/cline",
+      "number": 16094,
+      "title": "fix(desktop): clear a carried-over thinking level on models without reasoning support",
+      "url": "https://github.com/cline/cline/pull/16094",
+      "merged_at": "2026-12-13T10:31:20Z",
+      "base_sha": "e75f316da78292d15add2865b89eec8503f24b55",
+      "merge_commit_sha": "df56020eed56a6f375e39f04746968d41d0b4df6",
+      "src_paths": [
+        "apps/examples/desktop-app/webview/components/views/chat/chat-input-bar.tsx"
+      ],
+      "all_paths": [
+        "apps/examples/desktop-app/webview/components/views/chat/chat-input-bar.test.tsx",
+        "apps/examples/desktop-app/webview/components/views/chat/chat-input-bar.tsx"
+      ],
+      "gold_src_add": 9,
+      "gold_src_del": 0,
+      "test_cwd_rel": "apps/examples/desktop-app",
+      "prefer_node22": true
+    },
+    {
+      "task_id": "L22_excalidraw_12868",
+      "slot_id": "L22",
+      "role": "implement",
+      "bucket": "v2_ui_recovery",
+      "prompt_profile": "core+ui",
+      "language": "ts",
+      "template_dir": "templates/L22_excalidraw_12868",
+      "oracle_dir": "oracles/L22_excalidraw_12868",
+      "test_cmd": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "packages/excalidraw/tests/MermaidToExcalidraw.test.tsx"
+      ],
+      "prompt": "In `packages/excalidraw/components/TTDDialog/`, transient network blips when dynamically loading `@excalidraw/mermaid-to-excalidraw` or its lazy per-diagram chunks immediately surface a `reloadRequired` error banner instead of recovering.\n\nAutomatically recover from transient dynamic chunk-load errors while online (bounded to finish within a couple seconds before showing a load error, failing fast when offline, and skipping syntax-fallback re-parses for module-load errors). Update tests in `packages/excalidraw/tests/MermaidToExcalidraw.test.tsx`, and verify with `./node_modules/.bin/vitest run packages/excalidraw/tests/MermaidToExcalidraw.test.tsx`.",
+      "repo": "excalidraw/excalidraw",
+      "number": 12868,
+      "title": "fix(editor): retry Mermaid chunks that fail to load before asking for a reload",
+      "url": "https://github.com/excalidraw/excalidraw/pull/12868",
+      "merged_at": "2026-12-05T14:26:22Z",
+      "base_sha": "4372494df0805507ec302026cdc69ae76b9304dc",
+      "merge_commit_sha": "597a2c8fcbfba4f99d3a4d3b0758c663eb18657c",
+      "src_paths": [
+        "packages/excalidraw/components/TTDDialog/TTDDialog.tsx",
+        "packages/excalidraw/components/TTDDialog/common.ts",
+        "packages/excalidraw/components/TTDDialog/types.ts"
+      ],
+      "all_paths": [
+        "packages/excalidraw/components/TTDDialog/TTDDialog.tsx",
+        "packages/excalidraw/components/TTDDialog/common.ts",
+        "packages/excalidraw/components/TTDDialog/types.ts",
+        "packages/excalidraw/tests/MermaidToExcalidraw.test.tsx"
+      ],
+      "gold_src_add": 42,
+      "gold_src_del": 9
+    },
+    {
+      "task_id": "L23_supabase_55524",
+      "slot_id": "L23",
+      "role": "implement",
+      "bucket": "v2_ui_gating_dead_ui",
+      "prompt_profile": "core+ui",
+      "language": "ts",
+      "template_dir": "templates/L23_supabase_55524",
+      "oracle_dir": "oracles/L23_supabase_55524",
+      "test_cmd": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "--project",
+        "jsdom",
+        "components/interfaces/Realtime/RealtimeSettings.test.tsx"
+      ],
+      "prompt": "In `apps/studio/components/interfaces/Realtime/RealtimeSettings.tsx`, paid organizations (`pro`, `team`, `enterprise`) currently have Realtime numeric limits disabled and see a spend-cap prompt whenever spend cap is active, even though capped paid plans are allowed to edit Realtime settings.\n\nAllow capped paid plans to edit these settings, limit the upgrade prompt to free plans (with existing write-permission gating intact), and remove now-unused spend-cap UI code end-to-end. Add tests across `free`/`pro`/`team`/`enterprise` in `apps/studio/components/interfaces/Realtime/RealtimeSettings.test.tsx`, and verify from `apps/studio` with `./node_modules/.bin/vitest run --project jsdom components/interfaces/Realtime/RealtimeSettings.test.tsx`.",
+      "repo": "supabase/supabase",
+      "number": 55524,
+      "title": "fix(realtime): allow Pro capped accounts to edit settings",
+      "url": "https://github.com/supabase/supabase/pull/55524",
+      "merged_at": "2026-12-19T03:45:22Z",
+      "base_sha": "a91d58702bfd06ba8f9be7c931abc5e6ba263150",
+      "merge_commit_sha": "549c59070152c39b780149a9a521afc313ba6759",
+      "src_paths": [
+        "apps/studio/components/interfaces/Realtime/RealtimeSettings.tsx",
+        "apps/studio/components/ui/ToggleSpendCapButton.tsx"
+      ],
+      "all_paths": [
+        "apps/studio/components/interfaces/Realtime/RealtimeSettings.test.tsx",
+        "apps/studio/components/interfaces/Realtime/RealtimeSettings.tsx",
+        "apps/studio/components/ui/ToggleSpendCapButton.tsx"
+      ],
+      "gold_src_add": 25,
+      "gold_src_del": 96,
+      "test_cwd_rel": "apps/studio"
+    },
+    {
+      "task_id": "L24_grafana_139311",
+      "slot_id": "L24",
+      "role": "implement",
+      "bucket": "v2_ui_dirty_state",
+      "prompt_profile": "core+ui",
+      "language": "ts",
+      "template_dir": "templates/L24_grafana_139311",
+      "oracle_dir": "oracles/L24_grafana_139311",
+      "test_cmd": [
+        "./node_modules/.bin/jest",
+        "--no-cache",
+        "--runInBand",
+        "public/app/features/provisioning/Config/ConfigForm.test.tsx",
+        "public/app/features/provisioning/Repository/DeleteRepositoryButton.test.tsx"
+      ],
+      "prompt": "Fix repository deletion UX in `public/app/features/provisioning/Config/ConfigForm.tsx` and `public/app/features/provisioning/Repository/DeleteRepositoryButton.tsx`:\n\n1. Deleting a repository while the form has unsaved edits triggers a spurious `'Leave page?'` unsaved-changes confirmation modal during redirect, even though deletion discards the form.\n2. Failed deletions (for example, HTTP 500) still navigate away instead of staying on the form with edits preserved.\n\nUpdate `DeleteRepositoryButton` to notify callers via an `onDeleted` callback only after deletion actually succeeds, and coordinate `ConfigForm` so redirect proceeds only on successful deletion without the spurious unsaved-changes prompt. Update tests in `ConfigForm.test.tsx` and `DeleteRepositoryButton.test.tsx`, and verify with `./node_modules/.bin/jest --no-cache --runInBand public/app/features/provisioning/Config/ConfigForm.test.tsx public/app/features/provisioning/Repository/DeleteRepositoryButton.test.tsx`.",
+      "repo": "grafana/grafana",
+      "number": 139311,
+      "title": "Provisioning: Don't prompt about unsaved changes when deleting a repository",
+      "url": "https://github.com/grafana/grafana/pull/139311",
+      "merged_at": "2026-12-01T12:02:33Z",
+      "base_sha": "6e8f7b252fc636ab26df081aa49cb71819dc5d55",
+      "merge_commit_sha": "cc30e36f41b20068292c9d010e683fa0b9050616",
+      "src_paths": [
+        "public/app/features/provisioning/Config/ConfigForm.tsx",
+        "public/app/features/provisioning/Repository/DeleteRepositoryButton.tsx"
+      ],
+      "all_paths": [
+        "public/app/features/provisioning/Config/ConfigForm.test.tsx",
+        "public/app/features/provisioning/Config/ConfigForm.tsx",
+        "public/app/features/provisioning/Repository/DeleteRepositoryButton.test.tsx",
+        "public/app/features/provisioning/Repository/DeleteRepositoryButton.tsx"
+      ],
+      "gold_src_add": 25,
+      "gold_src_del": 11
+    },
+    {
+      "task_id": "L25_grafana_140839",
+      "slot_id": "L25",
+      "role": "implement",
+      "bucket": "v2_ui_gating_submit",
+      "prompt_profile": "core+ui",
+      "language": "ts",
+      "template_dir": "templates/L25_grafana_140839",
+      "oracle_dir": "oracles/L25_grafana_140839",
+      "test_cmd": [
+        "./node_modules/.bin/jest",
+        "--no-cache",
+        "--runInBand",
+        "public/app/features/provisioning/Config/ConfigForm.test.tsx",
+        "public/app/features/provisioning/Repository/RepositoryListItem.test.tsx"
+      ],
+      "prompt": "Fix Grafana Provisioning read-only controls in `public/app/features/provisioning/Repository/RepositoryListItem.tsx` and `public/app/features/provisioning/Config/ConfigForm.tsx`:\n\n1. Externally managed read-only repositories disable the `Settings` entry so admins cannot open the read-only settings view; keep `Settings` selectable as a navigable link while keeping its managed read-only badge.\n2. On the read-only settings form, explain on hover why `Save` is unavailable (keeping `aria-disabled` focusability/hover tooltip behavior) while still ensuring form submission cannot fire when read-only.\n\nUpdate tests in `public/app/features/provisioning/Repository/RepositoryListItem.test.tsx` and `public/app/features/provisioning/Config/ConfigForm.test.tsx`, and verify with `./node_modules/.bin/jest --no-cache --runInBand public/app/features/provisioning/Config/ConfigForm.test.tsx public/app/features/provisioning/Repository/RepositoryListItem.test.tsx`.",
+      "repo": "grafana/grafana",
+      "number": 140839,
+      "title": "Provisioning: Keep Settings button selectable for externally managed repositories",
+      "url": "https://github.com/grafana/grafana/pull/140839",
+      "merged_at": "2026-12-17T17:28:42Z",
+      "base_sha": "79d021f8cdd37456b504410e4cb3490d887c30ad",
+      "merge_commit_sha": "5a36e4ccab6c28692f46a6947c8c89c3f68eca3e",
+      "src_paths": [
+        "public/app/features/provisioning/Config/ConfigForm.tsx",
+        "public/app/features/provisioning/Repository/RepositoryListItem.tsx"
+      ],
+      "all_paths": [
+        "public/app/features/provisioning/Config/ConfigForm.test.tsx",
+        "public/app/features/provisioning/Config/ConfigForm.tsx",
+        "public/app/features/provisioning/Repository/RepositoryListItem.test.tsx",
+        "public/app/features/provisioning/Repository/RepositoryListItem.tsx"
+      ],
+      "gold_src_add": 24,
+      "gold_src_del": 24
+    }
+  ]
+}

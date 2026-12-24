@@ -1,0 +1,94 @@
+{
+  "all_ok": true,
+  "count": 8,
+  "results": [
+    {
+      "task_id": "D01_smallvec_972",
+      "slot_id": "D01",
+      "test_only_rc": 101,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "D02_crossbeam_1243",
+      "slot_id": "D02",
+      "test_only_rc": 101,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "D03_yyjson_345",
+      "slot_id": "D03",
+      "test_only_rc": 8,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "D04_fmt_5056",
+      "slot_id": "D04",
+      "test_only_rc": 8,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "D05_formance_ledger_2854",
+      "slot_id": "D05",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "D06_moov_ach_2116",
+      "slot_id": "D06",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "D07_cockroach_apd_165",
+      "slot_id": "D07",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    },
+    {
+      "task_id": "D08_nats_server_9073",
+      "slot_id": "D08",
+      "test_only_rc": 1,
+      "base_stress_ok": null,
+      "base_stress_reasons": [],
+      "full_patch_rc": 0,
+      "full_stress_ok": null,
+      "full_stress_reasons": [],
+      "ok": true
+    }
+  ]
+}

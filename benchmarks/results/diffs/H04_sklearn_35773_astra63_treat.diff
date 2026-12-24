@@ -1,0 +1,72 @@
+diff --git a/sklearn/model_selection/_validation.py b/sklearn/model_selection/_validation.py
+index 01b6d0f..8d728b6 100644
+--- a/sklearn/model_selection/_validation.py
++++ b/sklearn/model_selection/_validation.py
+@@ -1592,7 +1592,10 @@ def permutation_test_score(
+ 
+         `(C + 1) / (n_permutations + 1)`
+ 
+-        Where C is the number of permutations whose score >= the true score.
++        Where C is the number of permutations whose score is greater than or
++        equal to the true score. Scores within a relative tolerance of 100
++        times the machine epsilon of the true score are considered equal.
++        If the true score or any permutation score is NaN, the p-value is NaN.
+ 
+         The best possible p-value is 1/(n_permutations + 1), the worst is 1.0.
+ 
+@@ -1712,7 +1715,14 @@ def permutation_test_score(
+         for _ in range(n_permutations)
+     )
+     permutation_scores = np.array(permutation_scores)
+-    pvalue = (np.sum(permutation_scores >= score) + 1.0) / (n_permutations + 1)
++    if np.isnan(score) or np.isnan(permutation_scores).any():
++        pvalue = np.nan
++    else:
++        # Use the same relative tolerance as scipy.stats.permutation_test.
++        rtol = 100 * np.finfo(score.dtype).eps
++        ties = np.isclose(permutation_scores, score, rtol=rtol, atol=0)
++        count = np.count_nonzero((permutation_scores > score) | ties)
++        pvalue = (count + 1.0) / (n_permutations + 1)
+     return score, permutation_scores, pvalue
+ 
+ 
+diff --git a/sklearn/model_selection/tests/test_validation.py b/sklearn/model_selection/tests/test_validation.py
+index b7e21b4..dd9e9ed 100644
+--- a/sklearn/model_selection/tests/test_validation.py
++++ b/sklearn/model_selection/tests/test_validation.py
+@@ -881,6 +881,35 @@ def test_permutation_score(coo_container):
+     assert pvalue > 0.2
+ 
+ 
++@pytest.mark.parametrize(
++    "observed, permuted, expected_pvalue",
++    [
++        (1.0, 1.0 - 1e-15, 1.0),
++        (-1.0, -1.0 - 1e-15, 1.0),
++        (np.float32(1.0), np.float32(1.0 - 1e-6), 1.0),
++        (1.0, 1.0 - 1e-6, 0.5),
++        (1e-12, 0.0, 0.5),
++        (1.0, 2.0, 1.0),
++        (np.nan, 1.0, np.nan),
++        (1.0, np.nan, np.nan),
++    ],
++)
++def test_permutation_test_score_pvalue(observed, permuted, expected_pvalue):
++    # Use one split so the scorer returns one value per evaluation.
++    scores = iter([observed, permuted])
++    score, permutation_scores, pvalue = permutation_test_score(
++        MockClassifier(),
++        np.zeros((2, 1)),
++        [0, 1],
++        cv=[([0], [1])],
++        scoring=lambda estimator, X, y: next(scores),
++        n_permutations=1,
++    )
++    assert_array_equal(score, observed)
++    assert_array_equal(permutation_scores, [permuted])
++    assert_array_equal(pvalue, expected_pvalue)
++
++
+ def test_permutation_test_score_allow_nans():
+     # Check that permutation_test_score allows input data with NaNs
+     X = np.arange(200, dtype=np.float64).reshape(10, -1)

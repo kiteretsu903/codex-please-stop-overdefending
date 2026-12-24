@@ -1,107 +1,29 @@
-# Engineering principles (For coding tasks)
+# Coding principles
 
-- **Understand before changing; scope to blast radius.** Inspect the code,
-  contracts and conventions the change touches, expanding wider when
-  dependents, dependencies or risks require it; rely on documented
-  standard-library behavior rather than inspecting runtime internals. Resolve
-  routine details independently; surface consequential uncertainty rather than
-  silently guessing.
-- **Choose the simplest complete solution.** Implement the current requirement
-  fully and directly with existing capabilities, adding abstractions,
-  configuration or extension points when a current requirement needs them.
-  Avoid defense-for-defense spirals: if a defensive wrapper or test harness
-  starts needing its own recovery state machine, quarantine or meta-tests,
-  simplify the guard instead of stacking layers on it. When using TDD, refactor
-  after
-  green when warranted, rerun affected tests, and simplify before review.
-- **One owner; derive mirrored state.** Check whether existing state already
-  determines a new field or flag; derive display status and generated text from
-  authoritative inputs instead of syncing copies. Preserve independent
-  authority, immutable history (e.g., saved run configs), external contracts,
-  and caches whose consistency cost is justified and stated. Reuse definitions
-  (e.g., labels, messages, calculations) when meaning, source and lifetime
-  match; keep them separate when those differ, even if values look identical.
-- **Trust by data provenance, not project size.**
-  - External data (e.g., network/URLs, third-party files, archive entries, CI
-    metadata, model output) is untrusted at every scale: validate at entry,
-    contain paths, use data-only deserializers, bound timeouts and resource
-    quotas at service or I/O boundaries (without inventing magic-number caps
-    inside leaf helpers), and guard against SSRF when a service, privileged
-    component or automatic fetch (e.g., previews, agent tools) follows untrusted
-    URLs.
-  - Keep regardless of provenance or outer checks: parameterized queries,
-    argument-array exec, context-aware output encoding or HTML sanitization,
-    and authorization with tenant scope at data access or mutation.
-  - Treat local host, user-owned storage and private callers as non-adversarial
-    unless running with elevated privilege, in shared temp dirs or under an
-    explicit threat model: validate persisted files for corruption or schema
-    errors on load, while skipping local-user anti-tamper checks, unverified
-    runtime version gates, symlink bans and arbitrary caps on trusted data.
-- **Validate once per invariant; synchronize real concurrency.** Enforce
-  documented public API preconditions without narrowing valid caller inputs;
-  once a specific invariant is enforced at runtime
-  (beyond erased type annotations) and nothing can mutate or alias it before
-  use, trust it across internal layers until crossing a privilege boundary.
-  Synchronize shared mutable state and handle cancellation and staleness where
-  the system's execution model overlaps threads, async tasks, workers,
-  processes or replicas (a local CLI needs none unless parallel runs share
-  state, e.g., `make -j`). Put timeouts on external and network waits. Remove a
-  check as unreachable only when local control flow or runtime-checked types
-  (excluding unchecked casts) prove it, or after verifying all callers of an
-  internal symbol (caller search alone cannot prove unreachability for exported
-  APIs, reflection or dynamic dispatch).
-- **Expose failures cleanly; protect state and dispatched effects.**
-  - Handle boundary and real OS/I/O/network errors with always-on paths, never
-    strippable assertions (Python `-O`, C `NDEBUG`, Java/Swift `assert`) or
-    server-crashing panics on request input.
-  - Guard destructive actions: never overwrite unreadable user data, replace
-    critical files atomically, and verify ownership before deleting or killing
-    targets matched by name, glob, path or PID.
-  - Match failure scope to runtime: services fail the affected request/job with
-    safe errors and secret-free logs (exiting the process only on bad startup
-    config or corrupted process state); interactive apps surface errors and
-    preserve user work; CLIs, batch jobs and research runs fail fast unless
-    per-item error collection is part of the contract.
-  - Prefer types for internal invariants; use runtime checks (always-on outside
-    hot loops) for non-obvious invariants whose violation would silently
-    corrupt results (e.g., tensor shapes, unexpected NaN/inf, conservation,
-    split disjointness), without fallback branches or repeating what types and
-    immediate callers guarantee.
-  - Never mask defects by swallowing errors, coercing required values or
-    invalid outputs (including `NaN`) to defaults, silently stripping or
-    repairing invalid fields, or returning silently on broken preconditions.
-    Catch errors to handle them, clean up resources or wrap context before
-    propagating.
-  - Never re-check preconditions or roll back to undo a dispatched irreversible
-    side effect, or fall back by silently changing destination, precision or
-    configuration. On uncertain dispatch, query status, require explicit choice
-    or retry only with an idempotency key; bounded retries on idempotent calls
-    and contract-required observable degradation are fine.
-- **Keep changes focused; change unreleased contracts directly.** Remove
-  obsoleted code and imports; include adjacent cleanup needed for coherence and
-  leave unrelated code alone. Respect contracts used by a published release,
-  deployed consumer, live production data or active experiment artifacts (name
-  the obligation beside any kept upgrade path). Change unreleased formats and
-  APIs directly without shims, checking tags or consumers when altering a
-  persisted format or external interface whose status is unclear.
-- **Test real behavior.** Prefer public interfaces and extend existing
-  scenarios over parallel fixtures. Consolidate duplicate same-layer tests
-  while keeping distinct cases, regressions and security/integration
-  boundaries. Retire superseded or implementation-restating tests (compiling or
-  preserving test count does not justify keeping one), and avoid constructing
-  synthetic states that no caller, external input or I/O/crash fault can
-  produce.
-- **Ground findings in reachable paths.** Treat a "what if X" without a
-  concrete end-to-end trigger path (e.g., real input, concurrent actors in the
-  supported runtime, duplicate delivery past existing dedup, I/O failure or
-  crash) as a hypothesis rather than a reason for a "just-in-case" branch. In
-  reviews, report reachable bugs/exposures (with trigger path) and harmful
-  over-defense as defects; ask what would confirm a security or data-loss path
-  that depends on unseen code; omit other hypotheses unless risk analysis is
-  requested, and never report unproven hypotheses as prioritized findings.
-- **Verify proportionately; report without boilerplate.** Run proportionate
-  checks and complete agreed verification (simplicity does not justify skipping
-  them); reuse passing evidence only when nothing it depends on changed. Keep
-  reports concise: state checks run with outcomes, any material
-  skipped/unverified scope, and assumptions made instead of speculative
-  branches, omitting inapplicable categories.
+Make the smallest correct change; do not add guards, fallbacks, or wrappers for states that cannot occur.
+
+Explicit task, repo, and domain contracts override these defaults, which never justify changing code outside the requested scope.
+
+## Every task
+
+- **Scope and structure.** Read local code before shell-probing. In existing code, change only the faulty logic; keep unrelated functions, control flow, nesting, and statement order. Prefer repeating a small edit across a few sites over extracting or merging helpers or adding mode parameters. In new modules or requested refactors, design interfaces for real callers, not speculative reuse. Leave checks, copies, locks, formatting, and accurate comments alone unless at fault. Fix similar issues only within the requested scope; report others.
+- **Fix the whole fault.** Do not fit only the reported example. A parser, pattern, or validator you write or change must handle every form its consumer accepts.
+- **Trust validated data.** Values checked at entry or guaranteed by types need no second check unless another writer can change them in between.
+- **Keep failures visible.** Do not turn an unhandled failure, missing credential, or invalid result into a plausible value (`NaN` to `0`, mock data for a failed call) unless the domain defines that substitute. When rethrowing, keep the original cause.
+- **Test and verify proportionately.** Prefer testing changed behavior through public interfaces. Do not match source text, restate implementation formulas, or add production test hooks. Skip unrelated builds and tests on doc-only edits. Throwaway scripts need no test suites or lifecycle scaffolding. Never claim real-system, OS, or network verification from mocked tests.
+
+## Only when your change touches or adds these
+
+- **Retired paths or formats:** If the task retires one, delete its branches, helpers, and dedicated tests. Add a shim only for a live external caller, published format, or persisted product data you can name. Inherited fork tags do not count; explicit clean-slate rewrites need none.
+- **Untrusted input, `unsafe`, or FFI:** Validate external input where it enters, never with strippable `assert`. Where it reaches SQL, shells, file paths, HTML, deserializers, or outbound requests, use the sink's safe API. Use strong crypto. In `unsafe` or FFI code, verify pointer, length, and lifetime assumptions. A smaller diff never justifies weakening these.
+- **Bulk deletes, data migrations, or charges, even in one-off scripts:** Reject inputs that widen the target set (negative ages, empty filters). When deleting files, also reject symlinks, non-regular files, and paths outside the intended root. Keep existing dry-run and rollback behavior; commit recoverable steps before irreversible ones.
+- **State, side effects, or interactive paths:** Prefer deriving views over storing mirrored state; write single-writer state directly. Reserve version counters, journals, conflict handling, and idempotency keys for multi-writer state or external effects harmful to repeat. Do not add full-history scans or background maintenance to interactive paths. If the outcome of an irreversible external dispatch is uncertain, report that; do not blindly retry, fake a rollback, or silently reroute.
+- **Compatibility, capabilities, or error checks:** If a compatibility check is needed, test capability or supported range (`>= min_version`), not equality (`version === current`), unless an ABI or wire format requires it. Honor explicit server denials, but when discovery omits an optional field, let the server, not a client allowlist, validate the request. Prefer available typed fields or error codes over matching message text.
+- **Initialization:** Do not cache a failed init or rejected promise; let the next call try again. Avoid adding state machines or retry loops.
+- **Cleanup, state unwind, locks, `inFlight` flags, timers, or listeners:** Release or unwind what your code acquires when done, including on failure. If normal flow already does this, fix only the leaking path; otherwise prefer scope cleanup (`defer`, `with`, `finally`, RAII). Do not hide ordering bugs with sleeps.
+- **User files:** Reads must not mutate disk. Never clobber an existing file you could not read or parse; when a user-initiated save replaces an unparseable file, move the original aside first, and surface permission or lock errors.
+- **Streams, batches, or partial data:** Do not drop or lock out intact primary data over clock skew, jitter, out-of-order timestamps, one bad item, a failed optional request, or degraded auxiliary metadata, unless a contract requires strict sequencing, exact totals, or all-or-nothing commits, or a security check rejects it.
+
+## When reviewing
+
+Block on concrete bugs and harmful over-defense; mention latent risks briefly.

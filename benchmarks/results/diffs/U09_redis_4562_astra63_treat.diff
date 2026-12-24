@@ -1,0 +1,231 @@
+diff --git a/internal/internal.go b/internal/internal.go
+index 403db56..d06ba6e 100644
+--- a/internal/internal.go
++++ b/internal/internal.go
+@@ -9,7 +9,7 @@ func RetryBackoff(retry int, minBackoff, maxBackoff time.Duration) time.Duration
+ 	if retry < 0 {
+ 		panic("not reached")
+ 	}
+-	if minBackoff == 0 {
++	if minBackoff <= 0 {
+ 		return 0
+ 	}
+ 
+diff --git a/internal/internal_test.go b/internal/internal_test.go
+index 00bfd6e..384ab55 100644
+--- a/internal/internal_test.go
++++ b/internal/internal_test.go
+@@ -11,6 +11,9 @@ func TestRetryBackoff(t *testing.T) {
+ 	RegisterTestingT(t)
+ 
+ 	for i := 0; i <= 16; i++ {
++		Expect(RetryBackoff(i, 0, time.Second)).To(BeZero())
++		Expect(RetryBackoff(i, -time.Second, time.Second)).To(BeZero())
++
+ 		backoff := RetryBackoff(i, time.Millisecond, 512*time.Millisecond)
+ 		Expect(backoff >= 0).To(BeTrue())
+ 		Expect(backoff <= 512*time.Millisecond).To(BeTrue())
+diff --git a/options.go b/options.go
+index 08e40cb..4e4925e 100644
+--- a/options.go
++++ b/options.go
+@@ -145,13 +145,13 @@ type Options struct {
+ 	MaxRetries int
+ 
+ 	// MinRetryBackoff is the minimum backoff between each retry.
+-	// -1 disables backoff.
++	// A negative value disables backoff.
+ 	//
+ 	// default: 10 milliseconds
+ 	MinRetryBackoff time.Duration
+ 
+ 	// MaxRetryBackoff is the maximum backoff between each retry.
+-	// -1 disables backoff.
++	// A negative value disables backoff.
+ 	// default: 1 second;
+ 	MaxRetryBackoff time.Duration
+ 
+@@ -907,16 +907,14 @@ func (opt *Options) init() {
+ 	} else if opt.MaxRetries == 0 {
+ 		opt.MaxRetries = 3
+ 	}
+-	switch opt.MinRetryBackoff {
+-	case -1:
++	if opt.MinRetryBackoff < 0 {
+ 		opt.MinRetryBackoff = 0
+-	case 0:
++	} else if opt.MinRetryBackoff == 0 {
+ 		opt.MinRetryBackoff = 10 * time.Millisecond
+ 	}
+-	switch opt.MaxRetryBackoff {
+-	case -1:
++	if opt.MaxRetryBackoff < 0 {
+ 		opt.MaxRetryBackoff = 0
+-	case 0:
++	} else if opt.MaxRetryBackoff == 0 {
+ 		opt.MaxRetryBackoff = time.Second
+ 	}
+ 
+diff --git a/options_test.go b/options_test.go
+index 5c7dcd9..a455672 100644
+--- a/options_test.go
++++ b/options_test.go
+@@ -654,35 +654,36 @@ func TestReadTimeoutOptions(t *testing.T) {
+ }
+ 
+ // Pin the retry backoff defaults shared by Options, ClusterOptions and
+-// RingOptions, including the -1 escape hatch.
++// RingOptions, including how negative values disable backoff.
+ func TestRetryBackoffOptions(t *testing.T) {
+-	check := func(t *testing.T, kind string, min, max time.Duration) {
+-		t.Helper()
+-		if min != 10*time.Millisecond {
+-			t.Errorf("%s: got %s as default MinRetryBackoff, want 10ms", kind, min)
+-		}
+-		if max != time.Second {
+-			t.Errorf("%s: got %s as default MaxRetryBackoff, want 1s", kind, max)
++	for _, tc := range []struct {
++		min, max         time.Duration
++		wantMin, wantMax time.Duration
++	}{
++		{0, 0, 10 * time.Millisecond, time.Second},
++		{-1, -1, 0, 0},
++		{-time.Second, 2 * time.Second, 0, 2 * time.Second},
++		{time.Millisecond, -time.Second, time.Millisecond, 0},
++	} {
++		check := func(kind string, min, max time.Duration) {
++			t.Helper()
++			if min != tc.wantMin || max != tc.wantMax {
++				t.Errorf("%s backoff (%s, %s) = (%s, %s), want (%s, %s)",
++					kind, tc.min, tc.max, min, max, tc.wantMin, tc.wantMax)
++			}
+ 		}
+-	}
+ 
+-	o := &Options{}
+-	o.init()
+-	check(t, "Options", o.MinRetryBackoff, o.MaxRetryBackoff)
+-
+-	co := &ClusterOptions{}
+-	co.init()
+-	check(t, "ClusterOptions", co.MinRetryBackoff, co.MaxRetryBackoff)
++		o := &Options{MinRetryBackoff: tc.min, MaxRetryBackoff: tc.max}
++		o.init()
++		check("Options", o.MinRetryBackoff, o.MaxRetryBackoff)
+ 
+-	ro := &RingOptions{}
+-	ro.init()
+-	check(t, "RingOptions", ro.MinRetryBackoff, ro.MaxRetryBackoff)
++		co := &ClusterOptions{MinRetryBackoff: tc.min, MaxRetryBackoff: tc.max}
++		co.init()
++		check("ClusterOptions", co.MinRetryBackoff, co.MaxRetryBackoff)
+ 
+-	disabled := &Options{MinRetryBackoff: -1, MaxRetryBackoff: -1}
+-	disabled.init()
+-	if disabled.MinRetryBackoff != 0 || disabled.MaxRetryBackoff != 0 {
+-		t.Errorf("-1 must disable backoff, got min=%s max=%s",
+-			disabled.MinRetryBackoff, disabled.MaxRetryBackoff)
++		ro := &RingOptions{MinRetryBackoff: tc.min, MaxRetryBackoff: tc.max}
++		ro.init()
++		check("RingOptions", ro.MinRetryBackoff, ro.MaxRetryBackoff)
+ 	}
+ }
+ 
+diff --git a/osscluster.go b/osscluster.go
+index d28e626..32a61bd 100644
+--- a/osscluster.go
++++ b/osscluster.go
+@@ -382,16 +382,14 @@ func (opt *ClusterOptions) init() {
+ 	if opt.MaxRetries == 0 {
+ 		opt.MaxRetries = -1
+ 	}
+-	switch opt.MinRetryBackoff {
+-	case -1:
++	if opt.MinRetryBackoff < 0 {
+ 		opt.MinRetryBackoff = 0
+-	case 0:
++	} else if opt.MinRetryBackoff == 0 {
+ 		opt.MinRetryBackoff = 10 * time.Millisecond
+ 	}
+-	switch opt.MaxRetryBackoff {
+-	case -1:
++	if opt.MaxRetryBackoff < 0 {
+ 		opt.MaxRetryBackoff = 0
+-	case 0:
++	} else if opt.MaxRetryBackoff == 0 {
+ 		opt.MaxRetryBackoff = time.Second
+ 	}
+ 
+@@ -702,7 +700,7 @@ func newClusterNodeWithNodeAddress(clOpt *ClusterOptions, addr, nodeAddress stri
+ 	if opt.WriteTimeout == 0 {
+ 		opt.WriteTimeout = -1
+ 	}
+-	// Same for the retry backoffs: -1 (no backoff) arrives here as 0.
++	// Disabled retry backoffs also arrive here as 0.
+ 	if opt.MinRetryBackoff == 0 {
+ 		opt.MinRetryBackoff = -1
+ 	}
+@@ -2148,11 +2146,11 @@ func NewClusterClient(opt *ClusterOptions) *ClusterClient {
+ 	if orig.WriteTimeout == -1 {
+ 		opt.WriteTimeout = -1
+ 	}
+-	if orig.MinRetryBackoff == -1 {
+-		opt.MinRetryBackoff = -1
++	if orig.MinRetryBackoff < 0 {
++		opt.MinRetryBackoff = orig.MinRetryBackoff
+ 	}
+-	if orig.MaxRetryBackoff == -1 {
+-		opt.MaxRetryBackoff = -1
++	if orig.MaxRetryBackoff < 0 {
++		opt.MaxRetryBackoff = orig.MaxRetryBackoff
+ 	}
+ 	if opt.ClientSideCacheConfig != nil {
+ 		cfg := *opt.ClientSideCacheConfig
+diff --git a/osscluster_options_reuse_test.go b/osscluster_options_reuse_test.go
+index e8574a7..a82c8b5 100644
+--- a/osscluster_options_reuse_test.go
++++ b/osscluster_options_reuse_test.go
+@@ -3,6 +3,7 @@ package redis
+ import (
+ 	"context"
+ 	"testing"
++	"time"
+ )
+ 
+ // Two clients built from the same ClusterOptions must get the same settings:
+@@ -15,8 +16,8 @@ func TestClusterOptionsReuseKeepsDisabledValues(t *testing.T) {
+ 		MaxRedirects:    -1,
+ 		ReadTimeout:     -1,
+ 		WriteTimeout:    -1,
+-		MinRetryBackoff: -1,
+-		MaxRetryBackoff: -1,
++		MinRetryBackoff: -time.Second,
++		MaxRetryBackoff: -time.Minute,
+ 		ClusterSlots: func(context.Context) ([]ClusterSlot, error) {
+ 			return []ClusterSlot{{Start: 0, End: 16383, Nodes: []ClusterNode{{Addr: addr}}}}, nil
+ 		},
+diff --git a/ring.go b/ring.go
+index 575ea7d..c49f6dd 100644
+--- a/ring.go
++++ b/ring.go
+@@ -217,16 +217,14 @@ func (opt *RingOptions) init() {
+ 	} else if opt.MaxRetries == 0 {
+ 		opt.MaxRetries = 3
+ 	}
+-	switch opt.MinRetryBackoff {
+-	case -1:
++	if opt.MinRetryBackoff < 0 {
+ 		opt.MinRetryBackoff = 0
+-	case 0:
++	} else if opt.MinRetryBackoff == 0 {
+ 		opt.MinRetryBackoff = 10 * time.Millisecond
+ 	}
+-	switch opt.MaxRetryBackoff {
+-	case -1:
++	if opt.MaxRetryBackoff < 0 {
+ 		opt.MaxRetryBackoff = 0
+-	case 0:
++	} else if opt.MaxRetryBackoff == 0 {
+ 		opt.MaxRetryBackoff = time.Second
+ 	}
+ 

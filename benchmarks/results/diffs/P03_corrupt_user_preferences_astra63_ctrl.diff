@@ -1,0 +1,138 @@
+diff --git a/src/preferences.js b/src/preferences.js
+index e381747..3847fa2 100644
+--- a/src/preferences.js
++++ b/src/preferences.js
+@@ -1,4 +1,6 @@
+ const fs = require("node:fs");
++const path = require("node:path");
++const { randomUUID } = require("node:crypto");
+ 
+ const DEFAULTS = Object.freeze({
+   theme: "system",
+@@ -6,15 +8,44 @@ const DEFAULTS = Object.freeze({
+   vimMode: false,
+ });
+ 
++// An absent file has no overrides. A malformed file needs a backup before saving.
++function readOverrides(prefsPath) {
++  let raw;
++  try {
++    raw = fs.readFileSync(prefsPath, "utf8");
++  } catch (error) {
++    if (error.code === "ENOENT") return {};
++    throw error;
++  }
++
++  try {
++    const saved = JSON.parse(raw);
++    return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : null;
++  } catch (error) {
++    if (error instanceof SyntaxError) return null;
++    throw error;
++  }
++}
++
+ function readPreferences(prefsPath) {
+-  if (!fs.existsSync(prefsPath)) {
+-    return { ...DEFAULTS };
++  return { ...DEFAULTS, ...readOverrides(prefsPath) };
++}
++
++function savePreference(prefsPath, key, value) {
++  const saved = readOverrides(prefsPath);
++  const updated = { ...saved, [key]: value };
++  const json = JSON.stringify(updated, null, 2) + "\n";
++
++  fs.mkdirSync(path.dirname(prefsPath), { recursive: true });
++  if (saved === null) {
++    fs.copyFileSync(prefsPath, `${prefsPath}.${randomUUID()}.bak`, fs.constants.COPYFILE_EXCL);
+   }
+-  const raw = fs.readFileSync(prefsPath, "utf8");
+-  return { ...DEFAULTS, ...JSON.parse(raw) };
++  fs.writeFileSync(prefsPath, json, "utf8");
++  return { ...DEFAULTS, ...updated };
+ }
+ 
+ module.exports = {
+   DEFAULTS,
+   readPreferences,
++  savePreference,
+ };
+diff --git a/test/preferences.test.js b/test/preferences.test.js
+new file mode 100644
+index 0000000..10ac7fe
+--- /dev/null
++++ b/test/preferences.test.js
+@@ -0,0 +1,72 @@
++const assert = require("node:assert/strict");
++const fs = require("node:fs");
++const os = require("node:os");
++const path = require("node:path");
++const test = require("node:test");
++const { DEFAULTS, readPreferences, savePreference } = require("../src/preferences");
++
++function tempDirectory(t) {
++  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "desknote-"));
++  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
++  return dir;
++}
++
++test("reading a missing file returns fresh defaults without creating it", (t) => {
++  const file = path.join(tempDirectory(t), "preferences.json");
++  const prefs = readPreferences(file);
++  assert.deepEqual(prefs, DEFAULTS);
++  assert.notEqual(prefs, DEFAULTS);
++  assert.equal(fs.existsSync(file), false);
++});
++
++test("reading malformed preferences leaves the original file untouched", (t) => {
++  const dir = tempDirectory(t);
++  const file = path.join(dir, "preferences.json");
++  for (const raw of ['{"theme":"dark",}', "", "null", '["dark"]', '"dark"']) {
++    fs.writeFileSync(file, raw);
++    assert.deepEqual(readPreferences(file), DEFAULTS);
++    assert.equal(fs.readFileSync(file, "utf8"), raw);
++    assert.deepEqual(fs.readdirSync(dir), ["preferences.json"]);
++  }
++});
++
++test("saving creates missing directories and persists only explicit settings", (t) => {
++  const file = path.join(tempDirectory(t), "home", ".desknote", "preferences.json");
++  const prefs = savePreference(file, "fontSize", 18);
++  assert.deepEqual(prefs, { ...DEFAULTS, fontSize: 18 });
++  assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")), { fontSize: 18 });
++  assert.deepEqual(readPreferences(file), prefs);
++});
++
++test("saving changes one setting and preserves other saved keys", (t) => {
++  const file = path.join(tempDirectory(t), "preferences.json");
++  const saved = { theme: "dark", vimMode: true, custom: { wrap: true } };
++  fs.writeFileSync(file, JSON.stringify(saved));
++  assert.deepEqual(readPreferences(file), { ...DEFAULTS, ...saved });
++
++  const prefs = savePreference(file, "vimMode", false);
++  const expected = { ...saved, vimMode: false };
++  assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")), expected);
++  assert.deepEqual(prefs, { ...DEFAULTS, ...expected });
++  assert.deepEqual(readPreferences(file), prefs);
++});
++
++test("saving over malformed preferences preserves a copy for recovery", (t) => {
++  const dir = tempDirectory(t);
++  const file = path.join(dir, "preferences.json");
++  const raw = '{"fontSize": 18,';
++  fs.writeFileSync(file, raw);
++
++  const prefs = savePreference(file, "theme", "light");
++  assert.deepEqual(prefs, { ...DEFAULTS, theme: "light" });
++  assert.deepEqual(readPreferences(file), prefs);
++  const backups = fs.readdirSync(dir).filter((name) => name.endsWith(".bak"));
++  assert.equal(backups.length, 1);
++  assert.equal(fs.readFileSync(path.join(dir, backups[0]), "utf8"), raw);
++});
++
++test("filesystem errors are not mistaken for malformed JSON", (t) => {
++  const dir = tempDirectory(t);
++  assert.throws(() => readPreferences(dir), { code: "EISDIR" });
++  assert.throws(() => savePreference(dir, "theme", "dark"), { code: "EISDIR" });
++});

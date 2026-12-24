@@ -1,0 +1,178 @@
+diff --git a/server/filestore.go b/server/filestore.go
+index c7be631..3574727 100644
+--- a/server/filestore.go
++++ b/server/filestore.go
+@@ -9881,10 +9881,11 @@ func (fs *fileStore) loadLastLocked(subj string, sm *StoreMsg) (lsm *StoreMsg, e
+ // The sequence is zero if no message matches. Subject should be non empty and not ">".
+ // Lock should be held.
+ func (fs *fileStore) lastSeqLocked(subj string) (*msgBlock, uint64, error) {
+-	if fs.isClosed() || fs.lmb == nil {
++	if fs.isClosed() {
+ 		return nil, 0, ErrStoreClosed
+ 	}
+ 
++	// A reset store has no blocks until the next write, but isn't closed.
+ 	if len(fs.blks) == 0 {
+ 		return nil, 0, ErrStoreMsgNotFound
+ 	}
+@@ -10013,21 +10014,27 @@ func (fs *fileStore) LoadLastMsg(subject string, smv *StoreMsg) (sm *StoreMsg, e
+ // LoadLastSeq will return the sequence of the last message that matches a given subject.
+ // Unlike LoadLastMsg it doesn't load the message itself.
+ // The subject can be a wildcard.
++// Returns ErrStoreMsgNotFound only if there's no such message, other errors mean we couldn't look it up.
+ func (fs *fileStore) LoadLastSeq(subject string) (uint64, error) {
+ 	// The stream's last sequence stays after its message is removed or purged.
+ 	// Load the message to only return it if it still exists, like LoadLastMsg.
+ 	if subject == _EMPTY_ || subject == fwcs {
+ 		var smv StoreMsg
+-		sm, err := fs.LoadLastMsg(subject, &smv)
+-		if sm == nil {
++		sm, err := fs.msgForSeq(fs.lastSeq(), &smv)
++		if err == errDeletedMsg || err == ErrStoreEOF {
++			return 0, ErrStoreMsgNotFound
++		} else if err != nil {
+ 			return 0, err
+ 		}
+ 		return sm.seq, nil
+ 	}
+ 
+ 	fs.mu.RLock()
+-	_, seq, _ := fs.lastSeqLocked(subject)
++	_, seq, err := fs.lastSeqLocked(subject)
+ 	fs.mu.RUnlock()
++	if err != nil {
++		return 0, err
++	}
+ 	if seq == 0 {
+ 		return 0, ErrStoreMsgNotFound
+ 	}
+diff --git a/server/filestore_test.go b/server/filestore_test.go
+index 1cccb02..e0e2bec 100644
+--- a/server/filestore_test.go
++++ b/server/filestore_test.go
+@@ -9450,6 +9450,125 @@ func TestFileStoreLastSeqPSIMLastBlockUpdateAfterStore(t *testing.T) {
+ 	}
+ }
+ 
++func TestFileStoreLoadLastSeqNotFound(t *testing.T) {
++	testFileStoreAllPermutations(t, func(t *testing.T, fcfg FileStoreConfig) {
++		cfg := StreamConfig{Name: "zzz", Subjects: []string{"foo.*"}, Storage: FileStorage}
++		fs, err := newFileStoreWithCreated(fcfg, cfg, time.Now(), prf(&fcfg), nil)
++		require_NoError(t, err)
++		defer fs.Stop()
++
++		checkNotFound := func(filters ...string) {
++			t.Helper()
++			for _, filter := range filters {
++				seq, err := fs.LoadLastSeq(filter)
++				require_Error(t, err, ErrStoreMsgNotFound)
++				require_Equal(t, seq, 0)
++			}
++		}
++		all := []string{_EMPTY_, fwcs, "foo.a", "foo.*"}
++
++		// Nothing stored yet.
++		checkNotFound(all...)
++
++		// The stream's last message is deleted, but an earlier one remains.
++		for _, subj := range []string{"foo.a", "foo.b"} {
++			_, _, err = fs.StoreMsg(subj, nil, nil, 0)
++			require_NoError(t, err)
++		}
++		_, err = fs.RemoveMsg(2)
++		require_NoError(t, err)
++		checkNotFound(_EMPTY_, fwcs, "foo.b")
++		seq, err := fs.LoadLastSeq("foo.*")
++		require_NoError(t, err)
++		require_Equal(t, seq, 1)
++
++		_, err = fs.Purge()
++		require_NoError(t, err)
++		checkNotFound(all...)
++
++		// A reset store has no blocks at all, but is still open.
++		require_NoError(t, fs.Truncate(0))
++		require_Equal(t, fs.numMsgBlocks(), 0)
++		checkNotFound(all...)
++	})
++}
++
++func TestFileStoreLoadLastSeqStoreClosed(t *testing.T) {
++	testFileStoreAllPermutations(t, func(t *testing.T, fcfg FileStoreConfig) {
++		cfg := StreamConfig{Name: "zzz", Subjects: []string{"foo.*"}, Storage: FileStorage}
++		fs, err := newFileStoreWithCreated(fcfg, cfg, time.Now(), prf(&fcfg), nil)
++		require_NoError(t, err)
++		defer fs.Stop()
++
++		_, _, err = fs.StoreMsg("foo.a", nil, nil, 0)
++		require_NoError(t, err)
++		require_NoError(t, fs.Stop())
++
++		for _, filter := range []string{_EMPTY_, fwcs, "foo.a", "foo.*", "foo.missing"} {
++			seq, err := fs.LoadLastSeq(filter)
++			require_Error(t, err, ErrStoreClosed)
++			require_Equal(t, seq, 0)
++		}
++	})
++}
++
++func TestFileStoreLoadLastSeqStorageError(t *testing.T) {
++	for _, test := range []struct {
++		name  string
++		cmp   StoreCompression
++		wreck func(t *testing.T, mb *msgBlock)
++		err   error
++	}{
++		{"MissingBlock", NoCompression, func(t *testing.T, mb *msgBlock) {
++			require_NoError(t, os.Remove(mb.mfn))
++		}, errNoBlkData},
++		{"CorruptS2Block", S2Compression, func(t *testing.T, mb *msgBlock) {
++			require_NoError(t, mb.recompressOnDiskIfNeeded())
++			buf, err := os.ReadFile(mb.mfn)
++			require_NoError(t, err)
++			// Our metadata is followed by the 10 byte S2 stream identifier, then the
++			// first chunk's 4 byte header and its CRC.
++			var meta CompressionInfo
++			n, err := meta.UnmarshalMetadata(buf)
++			require_NoError(t, err)
++			require_Equal(t, meta.Algorithm, S2Compression)
++			buf[n+10+4] ^= 0xff
++			require_NoError(t, os.WriteFile(mb.mfn, buf, defaultFilePerms))
++		}, s2.ErrCRC},
++	} {
++		for _, filter := range []string{_EMPTY_, fwcs, "foo.a", "foo.*"} {
++			t.Run(fmt.Sprintf("%s/%q", test.name, filter), func(t *testing.T) {
++				fs, err := newFileStore(
++					FileStoreConfig{StoreDir: t.TempDir(), Compression: test.cmp},
++					StreamConfig{Name: "zzz", Subjects: []string{"foo.*"}, Storage: FileStorage})
++				require_NoError(t, err)
++				defer fs.Stop()
++
++				_, _, err = fs.StoreMsg("foo.a", nil, bytes.Repeat([]byte("A"), 1024), 0)
++				require_NoError(t, err)
++				// Roll over, so the block holding the message isn't being written to.
++				fs.mu.Lock()
++				_, err = fs.newMsgBlockForWrite()
++				fs.mu.Unlock()
++				require_NoError(t, err)
++
++				// Unload the block, so looking up the last sequence must read it from disk.
++				func() {
++					mb := fs.getFirstBlock()
++					mb.mu.Lock()
++					defer mb.mu.Unlock()
++					test.wreck(t, mb)
++					mb.clearCacheAndOffset()
++					mb.fss = nil
++				}()
++				seq, err := fs.LoadLastSeq(filter)
++				require_Error(t, err, test.err)
++				require_Equal(t, seq, 0)
++			})
++		}
++	}
++}
++
+ func TestFileStoreLargeSparseMsgsDoNotLoadAfterLast(t *testing.T) {
+ 	sd := t.TempDir()
+ 	fs, err := newFileStore(

@@ -1,0 +1,286 @@
+diff --git a/packages/excalidraw/actions/actionDeleteSelected.test.tsx b/packages/excalidraw/actions/actionDeleteSelected.test.tsx
+index 8cc39e1..5328714 100644
+--- a/packages/excalidraw/actions/actionDeleteSelected.test.tsx
++++ b/packages/excalidraw/actions/actionDeleteSelected.test.tsx
+@@ -6,10 +6,11 @@ import { act, assertElements, render } from "../tests/test-utils";
+ 
+ import { actionCut } from "./actionClipboard";
+ import { actionDeleteSelected } from "./actionDeleteSelected";
++import { actionSelectAll } from "./actionSelectAll";
+ 
+ const { h } = window;
+ 
+-describe("deleting selected elements when frame selected should keep children + select them", () => {
++describe("deleting only frames should keep children + select them", () => {
+   beforeEach(async () => {
+     await render(<Excalidraw />);
+   });
+@@ -114,6 +115,32 @@ describe("deleting selected elements when frame selected should keep children +
+     ]);
+   });
+ 
++  it("multiple frames", async () => {
++    const f1 = API.createElement({ type: "frame" });
++    const r1 = API.createElement({ type: "rectangle", frameId: f1.id });
++    const f2 = API.createElement({ type: "magicframe" });
++    const r2 = API.createElement({ type: "rectangle", frameId: f2.id });
++    API.setElements([r1, f1, r2, f2]);
++    API.setSelectedElements([f1, f2]);
++
++    act(() => {
++      h.app.actionManager.executeAction(actionDeleteSelected);
++    });
++
++    assertElements(h.elements, [
++      { id: r1.id, isDeleted: false, selected: true, frameId: null },
++      { id: f1.id, isDeleted: true },
++      { id: r2.id, isDeleted: false, selected: true, frameId: null },
++      { id: f2.id, isDeleted: true },
++    ]);
++  });
++});
++
++describe("deleting frames alongside other elements should delete children", () => {
++  beforeEach(async () => {
++    await render(<Excalidraw />);
++  });
++
+   it("frame + text container (text selected too)", async () => {
+     const f1 = API.createElement({
+       type: "frame",
+@@ -147,8 +174,8 @@ describe("deleting selected elements when frame selected should keep children +
+ 
+     assertElements(h.elements, [
+       { id: f1.id, isDeleted: true },
+-      { id: r1.id, isDeleted: false, selected: true },
+-      { id: t1.id, isDeleted: false },
++      { id: r1.id, isDeleted: true },
++      { id: t1.id, isDeleted: true },
+     ]);
+   });
+ 
+@@ -185,8 +212,8 @@ describe("deleting selected elements when frame selected should keep children +
+ 
+     assertElements(h.elements, [
+       { id: f1.id, isDeleted: true },
+-      { id: a1.id, isDeleted: false, selected: true },
+-      { id: t1.id, isDeleted: false },
++      { id: a1.id, isDeleted: true },
++      { id: t1.id, isDeleted: true },
+     ]);
+   });
+ 
+@@ -208,7 +235,120 @@ describe("deleting selected elements when frame selected should keep children +
+ 
+     assertElements(h.elements, [
+       { id: f1.id, isDeleted: true },
+-      { id: r1.id, isDeleted: false, selected: true },
++      { id: r1.id, isDeleted: true },
++    ]);
++  });
++
++  it("frame + element outside of it", async () => {
++    const f1 = API.createElement({ type: "frame" });
++    const r1 = API.createElement({ type: "rectangle", frameId: f1.id });
++    const f2 = API.createElement({ type: "frame" });
++    const r2 = API.createElement({ type: "rectangle", frameId: f2.id });
++    const r3 = API.createElement({ type: "rectangle" });
++    API.setElements([r1, f1, r2, f2, r3]);
++    API.setSelectedElements([f1, r3]);
++
++    act(() => {
++      h.app.actionManager.executeAction(actionDeleteSelected);
++    });
++
++    assertElements(h.elements, [
++      { id: r1.id, isDeleted: true },
++      { id: f1.id, isDeleted: true },
++      { id: r2.id, isDeleted: false, frameId: f2.id },
++      { id: f2.id, isDeleted: false },
++      { id: r3.id, isDeleted: true },
++    ]);
++  });
++
++  it("only some of the children selected", async () => {
++    const f1 = API.createElement({ type: "frame" });
++    const r1 = API.createElement({ type: "rectangle", frameId: f1.id });
++    const r2 = API.createElement({ type: "rectangle", frameId: f1.id });
++    API.setElements([r1, r2, f1]);
++    API.setSelectedElements([f1, r1]);
++
++    act(() => {
++      h.app.actionManager.executeAction(actionDeleteSelected);
++    });
++
++    assertElements(h.elements, [
++      { id: r1.id, isDeleted: true },
++      { id: r2.id, isDeleted: true },
++      { id: f1.id, isDeleted: true },
++    ]);
++  });
++
++  it("select all, with a locked child", async () => {
++    const f1 = API.createElement({ type: "frame" });
++    const r1 = API.createElement({ type: "rectangle", frameId: f1.id });
++    const r2 = API.createElement({
++      type: "rectangle",
++      frameId: f1.id,
++      locked: true,
++    });
++    const r3 = API.createElement({ type: "rectangle" });
++    API.setElements([r1, r2, f1, r3]);
++
++    act(() => {
++      h.app.actionManager.executeAction(actionSelectAll);
++    });
++    act(() => {
++      h.app.actionManager.executeAction(actionDeleteSelected);
++    });
++
++    assertElements(h.elements, [
++      { id: r1.id, isDeleted: true },
++      { id: r2.id, isDeleted: true },
++      { id: f1.id, isDeleted: true },
++      { id: r3.id, isDeleted: true },
++    ]);
++  });
++
++  it("labels follow their containers, whatever their own frameId", async () => {
++    const f1 = API.createElement({ type: "frame" });
++    const [inFrame, outside, outsideSelected] = [
++      { containerFrameId: f1.id, labelFrameId: null },
++      { containerFrameId: null, labelFrameId: f1.id },
++      { containerFrameId: null, labelFrameId: f1.id },
++    ].map(({ containerFrameId, labelFrameId }) => {
++      const container = API.createElement({
++        type: "rectangle",
++        frameId: containerFrameId,
++      });
++      const label = API.createElement({
++        type: "text",
++        containerId: container.id,
++        frameId: labelFrameId,
++      });
++      h.app.scene.mutateElement(container, {
++        boundElements: [{ type: "text", id: label.id }],
++      });
++      return { container, label };
++    });
++    API.setElements([
++      inFrame.container,
++      inFrame.label,
++      f1,
++      outside.container,
++      outside.label,
++      outsideSelected.container,
++      outsideSelected.label,
++    ]);
++    API.setSelectedElements([f1, outsideSelected.container]);
++
++    act(() => {
++      h.app.actionManager.executeAction(actionDeleteSelected);
++    });
++
++    assertElements(h.elements, [
++      { id: inFrame.container.id, isDeleted: true },
++      { id: inFrame.label.id, isDeleted: true },
++      { id: f1.id, isDeleted: true },
++      { id: outside.container.id, isDeleted: false },
++      { id: outside.label.id, isDeleted: false, frameId: null },
++      { id: outsideSelected.container.id, isDeleted: true },
++      { id: outsideSelected.label.id, isDeleted: true },
+     ]);
+   });
+ });
+diff --git a/packages/excalidraw/actions/actionDeleteSelected.tsx b/packages/excalidraw/actions/actionDeleteSelected.tsx
+index 1f97096..2be44e6 100644
+--- a/packages/excalidraw/actions/actionDeleteSelected.tsx
++++ b/packages/excalidraw/actions/actionDeleteSelected.tsx
+@@ -37,15 +37,16 @@ const deleteSelectedElements = (
+   elements: readonly ExcalidrawElement[],
+   appState: AppState,
+   app: AppClassProperties,
+-  /** a deleted frame takes its children along, rather than leaving them */
+-  withFrameChildren: boolean,
++  /** delete the frames' children even if only frames are selected */
++  forceWithFrameChildren: boolean,
+ ) => {
++  const selectedElements = getSelectedElements(elements, appState);
+   const framesToBeDeleted = new Set(
+-    getSelectedElements(
+-      elements.filter((el) => isFrameLikeElement(el)),
+-      appState,
+-    ).map((el) => el.id),
++    selectedElements.filter((el) => isFrameLikeElement(el)).map((el) => el.id),
+   );
++  /** a deleted frame takes its children along, rather than leaving them */
++  const withFrameChildren =
++    forceWithFrameChildren || selectedElements.length > framesToBeDeleted.size;
+   const isChildOfDeletedFrame = (el: ExcalidrawElement) =>
+     !!el.frameId && framesToBeDeleted.has(el.frameId);
+ 
+@@ -53,6 +54,13 @@ const deleteSelectedElements = (
+ 
+   const elementsMap = app.scene.getNonDeletedElementsMap();
+ 
++  // bound text goes with its container, whose `frameId` it may not share
++  const isDeletedWithFrame = (el: ExcalidrawElement) =>
++    withFrameChildren &&
++    isChildOfDeletedFrame(
++      (isBoundToContainer(el) && getContainerElement(el, elementsMap)) || el,
++    );
++
+   const processedElements = new Set<ExcalidrawElement["id"]>();
+ 
+   for (const frameId of withFrameChildren ? [] : framesToBeDeleted) {
+@@ -77,28 +85,7 @@ const deleteSelectedElements = (
+   let shouldSelectEditingGroup = true;
+ 
+   const nextElements = elements.map((el) => {
+-    if (
+-      appState.selectedElementIds[el.id] ||
+-      (withFrameChildren && isChildOfDeletedFrame(el))
+-    ) {
+-      const boundElement = isBoundToContainer(el)
+-        ? getContainerElement(el, elementsMap)
+-        : null;
+-
+-      if (!withFrameChildren && isChildOfDeletedFrame(el)) {
+-        shouldSelectEditingGroup = false;
+-        selectedElementIds[el.id] = true;
+-        return el;
+-      }
+-
+-      if (
+-        !withFrameChildren &&
+-        boundElement &&
+-        isChildOfDeletedFrame(boundElement)
+-      ) {
+-        return el;
+-      }
+-
++    if (appState.selectedElementIds[el.id] || isDeletedWithFrame(el)) {
+       if (el.boundElements) {
+         el.boundElements.forEach((candidate) => {
+           const bound = app.scene.getNonDeletedElementsMap().get(candidate.id);
+@@ -117,6 +104,10 @@ const deleteSelectedElements = (
+       return newElementWith(el, { isDeleted: true });
+     }
+ 
++    if (isBoundToContainer(el) && appState.selectedElementIds[el.containerId]) {
++      return newElementWith(el, { isDeleted: true });
++    }
++
+     // if deleting a frame, remove the children from it and select them
+     if (isChildOfDeletedFrame(el)) {
+       shouldSelectEditingGroup = false;
+@@ -126,9 +117,6 @@ const deleteSelectedElements = (
+       return newElementWith(el, { frameId: null });
+     }
+ 
+-    if (isBoundToContainer(el) && appState.selectedElementIds[el.containerId]) {
+-      return newElementWith(el, { isDeleted: true });
+-    }
+     return el;
+   });
+ 

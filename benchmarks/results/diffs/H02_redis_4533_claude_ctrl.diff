@@ -1,0 +1,170 @@
+diff --git a/command_clone_fields_test.go b/command_clone_fields_test.go
+index c82bde1..8fb27d9 100644
+--- a/command_clone_fields_test.go
++++ b/command_clone_fields_test.go
+@@ -2,6 +2,7 @@ package redis
+ 
+ import (
+ 	"context"
++	"math/big"
+ 	"reflect"
+ 	"testing"
+ )
+@@ -76,11 +77,73 @@ func TestCloneKeepsAllValueFields(t *testing.T) {
+ 	})
+ 
+ 	t.Run("FTSearchCmd", func(t *testing.T) {
++		// Built twice, so that the original can be compared with a value
++		// that shares nothing with it.
++		newVal := func() FTSearchResult {
++			score, payload, sortKey := 1.5, "payload", "sortkey"
++			return FTSearchResult{
++				Total: 3,
++				Docs: []Document{
++					{
++						ID: "doc:1", Score: &score, Payload: &payload, SortKey: &sortKey,
++						Fields: map[string]string{"k": "v"},
++					},
++					// nil pointers and a nil map must stay nil.
++					{ID: "doc:2", Error: Nil},
++					// An empty map must stay non-nil.
++					{ID: "doc:3", Fields: map[string]string{}},
++				},
++				Warnings: []string{"warning"},
++			}
++		}
+ 		cmd := newFTSearchCmd(ctx, nil)
+-		cmd.SetVal(FTSearchResult{Total: 1, Docs: []Document{{ID: "doc:1", Error: Nil}}})
++		cmd.SetVal(newVal())
+ 		got := cmd.Clone().(*FTSearchCmd).Val()
+ 		if !reflect.DeepEqual(got, cmd.Val()) {
+-			t.Errorf("got %+v, want %+v", got, cmd.Val())
++			t.Fatalf("got %+v, want %+v", got, cmd.Val())
++		}
++
++		*got.Docs[0].Score = 9
++		*got.Docs[0].Payload = "changed"
++		*got.Docs[0].SortKey = "changed"
++		got.Docs[0].Fields["k"] = "changed"
++		got.Docs[2].Fields["new"] = "changed"
++		got.Docs[1].ID = "changed"
++		got.Warnings[0] = "changed"
++		if want := newVal(); !reflect.DeepEqual(cmd.Val(), want) {
++			t.Errorf("mutating the clone changed the original: got %+v, want %+v", cmd.Val(), want)
++		}
++	})
++
++	t.Run("FTSearchCmd raw reply", func(t *testing.T) {
++		newRaw := func() interface{} {
++			return map[interface{}]interface{}{
++				"total_results": int64(1),
++				"big":           big.NewInt(7),
++				"warning":       nil,
++				"results": []interface{}{
++					map[interface{}]interface{}{
++						"id":               "doc:1",
++						"extra_attributes": map[interface{}]interface{}{"k": "v"},
++					},
++				},
++			}
++		}
++		cmd := newFTSearchCmd(ctx, nil)
++		cmd.rawVal = newRaw()
++		got := cmd.Clone().(*FTSearchCmd).RawVal()
++		if !reflect.DeepEqual(got, cmd.RawVal()) {
++			t.Fatalf("got %+v, want %+v", got, cmd.RawVal())
++		}
++
++		raw := got.(map[interface{}]interface{})
++		raw["big"].(*big.Int).SetInt64(9)
++		results := raw["results"].([]interface{})
++		results[0].(map[interface{}]interface{})["extra_attributes"].(map[interface{}]interface{})["k"] = "changed"
++		results[0] = "changed"
++		raw["total_results"] = int64(9)
++		if want := newRaw(); !reflect.DeepEqual(cmd.RawVal(), want) {
++			t.Errorf("mutating the clone changed the original: got %+v, want %+v", cmd.RawVal(), want)
+ 		}
+ 	})
+ }
+diff --git a/search_commands.go b/search_commands.go
+index d41e469..ae088b0 100644
+--- a/search_commands.go
++++ b/search_commands.go
+@@ -5,6 +5,7 @@ import (
+ 	"fmt"
+ 	"maps"
+ 	"math"
++	"math/big"
+ 	"slices"
+ 	"strconv"
+ 	"strings"
+@@ -3051,9 +3052,9 @@ func (cmd *FTSearchCmd) Clone() Cmder {
+ 		for i, doc := range cmd.val.Docs {
+ 			val.Docs[i] = Document{
+ 				ID:      doc.ID,
+-				Score:   doc.Score,
+-				Payload: doc.Payload,
+-				SortKey: doc.SortKey,
++				Score:   clonePtr(doc.Score),
++				Payload: clonePtr(doc.Payload),
++				SortKey: clonePtr(doc.SortKey),
+ 				Error:   doc.Error,
+ 			}
+ 			if doc.Fields != nil {
+@@ -3114,11 +3115,55 @@ func (cmd *FTSearchCmd) Clone() Cmder {
+ 			options.Params = maps.Clone(cmd.options.Params)
+ 		}
+ 	}
+-	return &FTSearchCmd{
++	clone := &FTSearchCmd{
+ 		baseCmd: cmd.cloneBaseCmd(),
+ 		val:     val,
+ 		options: options,
+ 	}
++	clone.rawVal = cloneRawReply(cmd.rawVal)
++	return clone
++}
++
++// clonePtr returns a pointer to a copy of *p, or nil if p is nil.
++func clonePtr[T any](p *T) *T {
++	if p == nil {
++		return nil
++	}
++	v := *p
++	return &v
++}
++
++// cloneRawReply deep-copies a reply decoded by proto.Reader.ReadReply. Map keys
++// are kept as is: they are scalars, and copying a pointer key would change its
++// identity.
++func cloneRawReply(v interface{}) interface{} {
++	switch v := v.(type) {
++	case []interface{}:
++		if v == nil {
++			return v
++		}
++		out := make([]interface{}, len(v))
++		for i, elem := range v {
++			out[i] = cloneRawReply(elem)
++		}
++		return out
++	case map[interface{}]interface{}:
++		if v == nil {
++			return v
++		}
++		out := make(map[interface{}]interface{}, len(v))
++		for k, elem := range v {
++			out[k] = cloneRawReply(elem)
++		}
++		return out
++	case *big.Int:
++		if v == nil {
++			return v
++		}
++		return new(big.Int).Set(v)
++	default:
++		return v
++	}
+ }
+ 
+ // FTHybridResult represents the result of a hybrid search operation
