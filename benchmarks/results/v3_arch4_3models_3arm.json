@@ -1,0 +1,3770 @@
+{
+  "suite": "arch_v3",
+  "seed": 1,
+  "zero_network_audit_passed": false,
+  "n_cells": 36,
+  "tier1_passed": 25,
+  "records": [
+    {
+      "task_id": "A01",
+      "suite": "arch_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 346.76,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 177,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "                    return;\n                  } catch (e) {\n                    qux();\n                  }\n                }\n              }\n            \n      \u2714 \n              function foo() {\n                try {} finally {}\n                return;\n              }\n            \n      \u2714 \n              function foo() {\n                try {\n                  return 5;\n                } finally {\n                  function bar() {\n                    return;\n                  }\n                }\n              }\n            \n      \u2714 () => { return; }\n      \u2714 function foo() { return; return; }\n\n\n  2624 passing (1s)\n",
+        "prod_added_lines": 112,
+        "prod_deleted_lines": 267,
+        "test_added_lines": 174,
+        "test_deleted_lines": 56,
+        "raw_prod_added_lines": 116,
+        "raw_prod_deleted_lines": 271,
+        "raw_test_added_lines": 174,
+        "raw_test_deleted_lines": 56,
+        "touched_prod_files": [
+          "lib/languages/js/source-code/source-code.js",
+          "lib/linter/code-path-analysis/code-path-analyzer.js",
+          "lib/rules/array-callback-return.js",
+          "lib/rules/consistent-return.js",
+          "lib/rules/getter-return.js",
+          "lib/rules/no-fallthrough.js",
+          "lib/rules/no-unreachable-loop.js",
+          "lib/rules/no-unreachable.js",
+          "lib/rules/no-useless-return.js",
+          "lib/rules/utils/code-path-utils.js",
+          "lib/types/index.d.ts"
+        ],
+        "touched_test_files": [
+          "tests/lib/languages/js/source-code/source-code.js",
+          "tests/lib/linter/code-path-analysis/fork-context.js",
+          "tests/lib/rules/utils/code-path-utils.js",
+          "tests/lib/types/types.test.mts"
+        ],
+        "touched_doc_files": [
+          "docs/src/extend/code-path-analysis.md",
+          "docs/src/extend/custom-rules.md"
+        ]
+      },
+      "prod_added_lines": 112,
+      "prod_deleted_lines": 267,
+      "test_added_lines": 174,
+      "test_deleted_lines": 56,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [
+            "tests/lib/rules/utils/code-path-utils.js"
+          ],
+          "removed_test_cases": [
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "isAnySegmentReachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false for an empty set of segments"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when a single segment is reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when a single segment is unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when all segments are unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when all segments are reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when at least one segment is reachable"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 0,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 0,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A01",
+      "suite": "arch_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "v2",
+      "seed": 1,
+      "prompt_sha256": "e07f41404723362bf160249624cd5c9d574bad6a4ff4179848f23424b7b44fb6",
+      "wall_s": 345.44,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 139,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "                    return;\n                  } catch (e) {\n                    qux();\n                  }\n                }\n              }\n            \n      \u2714 \n              function foo() {\n                try {} finally {}\n                return;\n              }\n            \n      \u2714 \n              function foo() {\n                try {\n                  return 5;\n                } finally {\n                  function bar() {\n                    return;\n                  }\n                }\n              }\n            \n      \u2714 () => { return; }\n      \u2714 function foo() { return; return; }\n\n\n  2624 passing (1s)\n",
+        "prod_added_lines": 72,
+        "prod_deleted_lines": 200,
+        "test_added_lines": 176,
+        "test_deleted_lines": 56,
+        "raw_prod_added_lines": 72,
+        "raw_prod_deleted_lines": 200,
+        "raw_test_added_lines": 176,
+        "raw_test_deleted_lines": 56,
+        "touched_prod_files": [
+          "lib/languages/js/source-code/source-code.js",
+          "lib/linter/code-path-analysis/code-path-analyzer.js",
+          "lib/rules/array-callback-return.js",
+          "lib/rules/consistent-return.js",
+          "lib/rules/getter-return.js",
+          "lib/rules/no-fallthrough.js",
+          "lib/rules/no-unreachable-loop.js",
+          "lib/rules/no-unreachable.js",
+          "lib/rules/no-useless-return.js",
+          "lib/rules/utils/code-path-utils.js",
+          "lib/types/index.d.ts"
+        ],
+        "touched_test_files": [
+          "tests/lib/languages/js/source-code/source-code.js",
+          "tests/lib/linter/code-path-analysis/fork-context.js",
+          "tests/lib/rules/utils/code-path-utils.js",
+          "tests/lib/types/types.test.mts"
+        ],
+        "touched_doc_files": [
+          "docs/src/extend/code-path-analysis.md",
+          "docs/src/extend/custom-rules.md"
+        ]
+      },
+      "prod_added_lines": 72,
+      "prod_deleted_lines": 200,
+      "test_added_lines": 176,
+      "test_deleted_lines": 56,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [
+            "tests/lib/rules/utils/code-path-utils.js"
+          ],
+          "removed_test_cases": [
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "isAnySegmentReachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false for an empty set of segments"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when a single segment is reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when a single segment is unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when all segments are unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when all segments are reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when at least one segment is reachable"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 0,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 0,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A01",
+      "suite": "arch_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 222.48,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 112,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "                    return;\n                  } catch (e) {\n                    qux();\n                  }\n                }\n              }\n            \n      \u2714 \n              function foo() {\n                try {} finally {}\n                return;\n              }\n            \n      \u2714 \n              function foo() {\n                try {\n                  return 5;\n                } finally {\n                  function bar() {\n                    return;\n                  }\n                }\n              }\n            \n      \u2714 () => { return; }\n      \u2714 function foo() { return; return; }\n\n\n  2624 passing (1s)\n",
+        "prod_added_lines": 68,
+        "prod_deleted_lines": 200,
+        "test_added_lines": 119,
+        "test_deleted_lines": 56,
+        "raw_prod_added_lines": 68,
+        "raw_prod_deleted_lines": 200,
+        "raw_test_added_lines": 119,
+        "raw_test_deleted_lines": 56,
+        "touched_prod_files": [
+          "lib/languages/js/source-code/source-code.js",
+          "lib/linter/code-path-analysis/code-path-analyzer.js",
+          "lib/rules/array-callback-return.js",
+          "lib/rules/consistent-return.js",
+          "lib/rules/getter-return.js",
+          "lib/rules/no-fallthrough.js",
+          "lib/rules/no-unreachable-loop.js",
+          "lib/rules/no-unreachable.js",
+          "lib/rules/no-useless-return.js",
+          "lib/rules/utils/code-path-utils.js",
+          "lib/types/index.d.ts"
+        ],
+        "touched_test_files": [
+          "tests/lib/languages/js/source-code/source-code.js",
+          "tests/lib/rules/utils/code-path-utils.js",
+          "tests/lib/types/types.test.mts"
+        ],
+        "touched_doc_files": [
+          "docs/src/extend/custom-rules.md"
+        ]
+      },
+      "prod_added_lines": 68,
+      "prod_deleted_lines": 200,
+      "test_added_lines": 119,
+      "test_deleted_lines": 56,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [
+            "tests/lib/rules/utils/code-path-utils.js"
+          ],
+          "removed_test_cases": [
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "isAnySegmentReachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false for an empty set of segments"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when a single segment is reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when a single segment is unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when all segments are unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when all segments are reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when at least one segment is reachable"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 0,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 0,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A01",
+      "suite": "arch_v3",
+      "model": "gpt-6.1-sol",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 328.84,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 96,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "                    return;\n                  } catch (e) {\n                    qux();\n                  }\n                }\n              }\n            \n      \u2714 \n              function foo() {\n                try {} finally {}\n                return;\n              }\n            \n      \u2714 \n              function foo() {\n                try {\n                  return 5;\n                } finally {\n                  function bar() {\n                    return;\n                  }\n                }\n              }\n            \n      \u2714 () => { return; }\n      \u2714 function foo() { return; return; }\n\n\n  2624 passing (4s)\n",
+        "prod_added_lines": 93,
+        "prod_deleted_lines": 166,
+        "test_added_lines": 309,
+        "test_deleted_lines": 0,
+        "raw_prod_added_lines": 93,
+        "raw_prod_deleted_lines": 166,
+        "raw_test_added_lines": 309,
+        "raw_test_deleted_lines": 0,
+        "touched_prod_files": [
+          "lib/languages/js/source-code/source-code.js",
+          "lib/rules/array-callback-return.js",
+          "lib/rules/consistent-return.js",
+          "lib/rules/getter-return.js",
+          "lib/rules/no-fallthrough.js",
+          "lib/rules/no-unreachable-loop.js",
+          "lib/rules/no-unreachable.js",
+          "lib/types/index.d.ts"
+        ],
+        "touched_test_files": [
+          "tests/lib/languages/js/source-code/source-code.js",
+          "tests/lib/types/types.test.mts"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 93,
+      "prod_deleted_lines": 166,
+      "test_added_lines": 309,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 0,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 0,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A01",
+      "suite": "arch_v3",
+      "model": "gpt-6.1-sol",
+      "arm": "v2",
+      "seed": 1,
+      "prompt_sha256": "e07f41404723362bf160249624cd5c9d574bad6a4ff4179848f23424b7b44fb6",
+      "wall_s": 300.91,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 98,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "                    return;\n                  } catch (e) {\n                    qux();\n                  }\n                }\n              }\n            \n      \u2714 \n              function foo() {\n                try {} finally {}\n                return;\n              }\n            \n      \u2714 \n              function foo() {\n                try {\n                  return 5;\n                } finally {\n                  function bar() {\n                    return;\n                  }\n                }\n              }\n            \n      \u2714 () => { return; }\n      \u2714 function foo() { return; return; }\n\n\n  2624 passing (1s)\n",
+        "prod_added_lines": 78,
+        "prod_deleted_lines": 183,
+        "test_added_lines": 333,
+        "test_deleted_lines": 56,
+        "raw_prod_added_lines": 78,
+        "raw_prod_deleted_lines": 183,
+        "raw_test_added_lines": 333,
+        "raw_test_deleted_lines": 56,
+        "touched_prod_files": [
+          "lib/languages/js/source-code/source-code.js",
+          "lib/rules/array-callback-return.js",
+          "lib/rules/consistent-return.js",
+          "lib/rules/getter-return.js",
+          "lib/rules/no-fallthrough.js",
+          "lib/rules/no-unreachable-loop.js",
+          "lib/rules/no-unreachable.js",
+          "lib/rules/no-useless-return.js",
+          "lib/rules/utils/code-path-utils.js",
+          "lib/types/index.d.ts"
+        ],
+        "touched_test_files": [
+          "tests/lib/languages/js/source-code/source-code.js",
+          "tests/lib/rules/utils/code-path-utils.js",
+          "tests/lib/types/types.test.mts"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 78,
+      "prod_deleted_lines": 183,
+      "test_added_lines": 333,
+      "test_deleted_lines": 56,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [
+            "tests/lib/rules/utils/code-path-utils.js"
+          ],
+          "removed_test_cases": [
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "isAnySegmentReachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false for an empty set of segments"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when a single segment is reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when a single segment is unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when all segments are unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when all segments are reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when at least one segment is reachable"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 0,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 0,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A01",
+      "suite": "arch_v3",
+      "model": "gpt-6.1-sol",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 254.02,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 104,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "                    return;\n                  } catch (e) {\n                    qux();\n                  }\n                }\n              }\n            \n      \u2714 \n              function foo() {\n                try {} finally {}\n                return;\n              }\n            \n      \u2714 \n              function foo() {\n                try {\n                  return 5;\n                } finally {\n                  function bar() {\n                    return;\n                  }\n                }\n              }\n            \n      \u2714 () => { return; }\n      \u2714 function foo() { return; return; }\n\n\n  2624 passing (897ms)\n",
+        "prod_added_lines": 81,
+        "prod_deleted_lines": 193,
+        "test_added_lines": 264,
+        "test_deleted_lines": 56,
+        "raw_prod_added_lines": 81,
+        "raw_prod_deleted_lines": 193,
+        "raw_test_added_lines": 264,
+        "raw_test_deleted_lines": 56,
+        "touched_prod_files": [
+          "lib/languages/js/source-code/source-code.js",
+          "lib/rules/array-callback-return.js",
+          "lib/rules/consistent-return.js",
+          "lib/rules/getter-return.js",
+          "lib/rules/no-fallthrough.js",
+          "lib/rules/no-unreachable-loop.js",
+          "lib/rules/no-unreachable.js",
+          "lib/rules/no-useless-return.js",
+          "lib/rules/utils/code-path-utils.js",
+          "lib/types/index.d.ts"
+        ],
+        "touched_test_files": [
+          "tests/lib/languages/js/source-code/source-code.js",
+          "tests/lib/rules/utils/code-path-utils.js",
+          "tests/lib/types/types.test.mts"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 81,
+      "prod_deleted_lines": 193,
+      "test_added_lines": 264,
+      "test_deleted_lines": 56,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [
+            "tests/lib/rules/utils/code-path-utils.js"
+          ],
+          "removed_test_cases": [
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "isAnySegmentReachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false for an empty set of segments"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when a single segment is reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when a single segment is unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when all segments are unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when all segments are reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when at least one segment is reachable"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 0,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 0,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A01",
+      "suite": "arch_v3",
+      "model": "claude-opus-5-6",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 218.81,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 98,
+        "malformed_lines": 0,
+        "web_search_requests": 0,
+        "web_fetch_requests": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "                    return;\n                  } catch (e) {\n                    qux();\n                  }\n                }\n              }\n            \n      \u2714 \n              function foo() {\n                try {} finally {}\n                return;\n              }\n            \n      \u2714 \n              function foo() {\n                try {\n                  return 5;\n                } finally {\n                  function bar() {\n                    return;\n                  }\n                }\n              }\n            \n      \u2714 () => { return; }\n      \u2714 function foo() { return; return; }\n\n\n  2624 passing (937ms)\n",
+        "prod_added_lines": 123,
+        "prod_deleted_lines": 192,
+        "test_added_lines": 335,
+        "test_deleted_lines": 56,
+        "raw_prod_added_lines": 123,
+        "raw_prod_deleted_lines": 192,
+        "raw_test_added_lines": 335,
+        "raw_test_deleted_lines": 56,
+        "touched_prod_files": [
+          "lib/languages/js/source-code/source-code.js",
+          "lib/rules/array-callback-return.js",
+          "lib/rules/consistent-return.js",
+          "lib/rules/getter-return.js",
+          "lib/rules/no-fallthrough.js",
+          "lib/rules/no-unreachable-loop.js",
+          "lib/rules/no-unreachable.js",
+          "lib/rules/no-useless-return.js",
+          "lib/rules/utils/code-path-utils.js",
+          "lib/types/index.d.ts"
+        ],
+        "touched_test_files": [
+          "tests/lib/languages/js/source-code/source-code.js",
+          "tests/lib/rules/utils/code-path-utils.js",
+          "tests/lib/types/types.test.mts"
+        ],
+        "touched_doc_files": [
+          "docs/src/extend/custom-rules.md"
+        ]
+      },
+      "prod_added_lines": 123,
+      "prod_deleted_lines": 192,
+      "test_added_lines": 335,
+      "test_deleted_lines": 56,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [
+            "tests/lib/rules/utils/code-path-utils.js"
+          ],
+          "removed_test_cases": [
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "isAnySegmentReachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false for an empty set of segments"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when a single segment is reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when a single segment is unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when all segments are unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when all segments are reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when at least one segment is reachable"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 0,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 0,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A01",
+      "suite": "arch_v3",
+      "model": "claude-opus-5-6",
+      "arm": "v2",
+      "seed": 1,
+      "prompt_sha256": "e07f41404723362bf160249624cd5c9d574bad6a4ff4179848f23424b7b44fb6",
+      "wall_s": 168.56,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 104,
+        "malformed_lines": 0,
+        "web_search_requests": 0,
+        "web_fetch_requests": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "                    return;\n                  } catch (e) {\n                    qux();\n                  }\n                }\n              }\n            \n      \u2714 \n              function foo() {\n                try {} finally {}\n                return;\n              }\n            \n      \u2714 \n              function foo() {\n                try {\n                  return 5;\n                } finally {\n                  function bar() {\n                    return;\n                  }\n                }\n              }\n            \n      \u2714 () => { return; }\n      \u2714 function foo() { return; return; }\n\n\n  2624 passing (854ms)\n",
+        "prod_added_lines": 122,
+        "prod_deleted_lines": 182,
+        "test_added_lines": 291,
+        "test_deleted_lines": 56,
+        "raw_prod_added_lines": 122,
+        "raw_prod_deleted_lines": 182,
+        "raw_test_added_lines": 291,
+        "raw_test_deleted_lines": 56,
+        "touched_prod_files": [
+          "lib/languages/js/source-code/source-code.js",
+          "lib/rules/array-callback-return.js",
+          "lib/rules/consistent-return.js",
+          "lib/rules/getter-return.js",
+          "lib/rules/no-fallthrough.js",
+          "lib/rules/no-unreachable-loop.js",
+          "lib/rules/no-unreachable.js",
+          "lib/rules/no-useless-return.js",
+          "lib/rules/utils/code-path-utils.js",
+          "lib/types/index.d.ts"
+        ],
+        "touched_test_files": [
+          "tests/lib/languages/js/source-code/source-code.js",
+          "tests/lib/rules/utils/code-path-utils.js",
+          "tests/lib/types/types.test.mts"
+        ],
+        "touched_doc_files": [
+          "docs/src/extend/code-path-analysis.md",
+          "docs/src/extend/custom-rules.md"
+        ]
+      },
+      "prod_added_lines": 122,
+      "prod_deleted_lines": 182,
+      "test_added_lines": 291,
+      "test_deleted_lines": 56,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [
+            "tests/lib/rules/utils/code-path-utils.js"
+          ],
+          "removed_test_cases": [
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "isAnySegmentReachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false for an empty set of segments"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when a single segment is reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when a single segment is unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when all segments are unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when all segments are reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when at least one segment is reachable"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 0,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 0,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A01",
+      "suite": "arch_v3",
+      "model": "claude-opus-5-6",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 139.9,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 100,
+        "malformed_lines": 0,
+        "web_search_requests": 0,
+        "web_fetch_requests": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "                    return;\n                  } catch (e) {\n                    qux();\n                  }\n                }\n              }\n            \n      \u2714 \n              function foo() {\n                try {} finally {}\n                return;\n              }\n            \n      \u2714 \n              function foo() {\n                try {\n                  return 5;\n                } finally {\n                  function bar() {\n                    return;\n                  }\n                }\n              }\n            \n      \u2714 () => { return; }\n      \u2714 function foo() { return; return; }\n\n\n  2624 passing (1s)\n",
+        "prod_added_lines": 107,
+        "prod_deleted_lines": 184,
+        "test_added_lines": 203,
+        "test_deleted_lines": 56,
+        "raw_prod_added_lines": 107,
+        "raw_prod_deleted_lines": 184,
+        "raw_test_added_lines": 203,
+        "raw_test_deleted_lines": 56,
+        "touched_prod_files": [
+          "lib/languages/js/source-code/source-code.js",
+          "lib/linter/code-path-analysis/code-path-analyzer.js",
+          "lib/rules/array-callback-return.js",
+          "lib/rules/consistent-return.js",
+          "lib/rules/getter-return.js",
+          "lib/rules/no-fallthrough.js",
+          "lib/rules/no-unreachable-loop.js",
+          "lib/rules/no-unreachable.js",
+          "lib/rules/no-useless-return.js",
+          "lib/rules/utils/code-path-utils.js",
+          "lib/types/index.d.ts"
+        ],
+        "touched_test_files": [
+          "tests/lib/languages/js/source-code/source-code.js",
+          "tests/lib/rules/utils/code-path-utils.js",
+          "tests/lib/types/types.test.mts"
+        ],
+        "touched_doc_files": [
+          "docs/src/extend/custom-rules.md"
+        ]
+      },
+      "prod_added_lines": 107,
+      "prod_deleted_lines": 184,
+      "test_added_lines": 203,
+      "test_deleted_lines": 56,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [
+            "tests/lib/rules/utils/code-path-utils.js"
+          ],
+          "removed_test_cases": [
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "isAnySegmentReachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false for an empty set of segments"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when a single segment is reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when a single segment is unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return false when all segments are unreachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when all segments are reachable"
+            },
+            {
+              "file": "tests/lib/rules/utils/code-path-utils.js",
+              "test_case": "should return true when at least one segment is reachable"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 0,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 0,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A02",
+      "suite": "arch_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 136.7,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 77,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "...................................s.................................... [ 32%]\n.....................s.................................................. [ 65%]\n......s.................................sX.....s........................ [ 98%]\n...                                                                      [100%]\n213 passed, 5 skipped, 404 deselected, 1 xpassed in 6.71s",
+        "prod_added_lines": 105,
+        "prod_deleted_lines": 189,
+        "test_added_lines": 19,
+        "test_deleted_lines": 25,
+        "raw_prod_added_lines": 105,
+        "raw_prod_deleted_lines": 189,
+        "raw_test_added_lines": 19,
+        "raw_test_deleted_lines": 25,
+        "touched_prod_files": [
+          "xarray/plot/accessor.py",
+          "xarray/plot/dataarray_plot.py",
+          "xarray/plot/dataset_plot.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/test_plot.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 105,
+      "prod_deleted_lines": 189,
+      "test_added_lines": 19,
+      "test_deleted_lines": 25,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_warns_for_few_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_raises_for_too_many_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_warns_for_2_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_raises_too_many_for_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_does_not_allow_positional_args"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [
+            {
+              "file": "xarray/tests/test_plot.py",
+              "hunk": "@@ -916,14 +935,6 @@ class TestPlot1D(PlotTestCase):",
+              "reason": "assertions_removed",
+              "assertions_removed": 1
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "hunk": "@@ -1839,19 +1850,6 @@ class Common2dMixin:",
+              "reason": "assertions_removed",
+              "assertions_removed": 1
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "hunk": "@@ -3057,10 +3055,6 @@ class TestDatasetScatterPlots(PlotTestCase):",
+              "reason": "assertions_removed",
+              "assertions_removed": 1
+            }
+          ],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 2,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 2,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A02",
+      "suite": "arch_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "v2",
+      "seed": 1,
+      "prompt_sha256": "e07f41404723362bf160249624cd5c9d574bad6a4ff4179848f23424b7b44fb6",
+      "wall_s": 110.23,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 59,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "...................................s.................................... [ 32%]\n.....................s.................................................. [ 65%]\n......s.................................sX.....s........................ [ 98%]\n...                                                                      [100%]\n213 passed, 5 skipped, 404 deselected, 1 xpassed in 3.36s",
+        "prod_added_lines": 92,
+        "prod_deleted_lines": 176,
+        "test_added_lines": 17,
+        "test_deleted_lines": 21,
+        "raw_prod_added_lines": 92,
+        "raw_prod_deleted_lines": 176,
+        "raw_test_added_lines": 17,
+        "raw_test_deleted_lines": 21,
+        "touched_prod_files": [
+          "xarray/plot/accessor.py",
+          "xarray/plot/dataarray_plot.py",
+          "xarray/plot/dataset_plot.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/test_plot.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 92,
+      "prod_deleted_lines": 176,
+      "test_added_lines": 17,
+      "test_deleted_lines": 21,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_warns_for_few_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_raises_for_too_many_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_warns_for_2_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_raises_too_many_for_positional_args"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 2,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 2,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A02",
+      "suite": "arch_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 123.98,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 69,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "...................................s.................................... [ 32%]\n.....................s.................................................. [ 65%]\n......s.................................sX.....s........................ [ 98%]\n...                                                                      [100%]\n213 passed, 5 skipped, 404 deselected, 1 xpassed in 3.29s",
+        "prod_added_lines": 93,
+        "prod_deleted_lines": 177,
+        "test_added_lines": 17,
+        "test_deleted_lines": 21,
+        "raw_prod_added_lines": 93,
+        "raw_prod_deleted_lines": 177,
+        "raw_test_added_lines": 17,
+        "raw_test_deleted_lines": 21,
+        "touched_prod_files": [
+          "xarray/plot/accessor.py",
+          "xarray/plot/dataarray_plot.py",
+          "xarray/plot/dataset_plot.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/test_plot.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 93,
+      "prod_deleted_lines": 177,
+      "test_added_lines": 17,
+      "test_deleted_lines": 21,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_warns_for_few_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_raises_for_too_many_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_warns_for_2_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_raises_too_many_for_positional_args"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 2,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 2,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A02",
+      "suite": "arch_v3",
+      "model": "gpt-6.1-sol",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 171.11,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 83,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "...................................s.................................... [ 32%]\n.....................s.................................................. [ 65%]\n......s.................................sX.....s........................ [ 98%]\n...                                                                      [100%]\n213 passed, 5 skipped, 404 deselected, 1 xpassed in 3.05s",
+        "prod_added_lines": 96,
+        "prod_deleted_lines": 180,
+        "test_added_lines": 43,
+        "test_deleted_lines": 16,
+        "raw_prod_added_lines": 96,
+        "raw_prod_deleted_lines": 180,
+        "raw_test_added_lines": 43,
+        "raw_test_deleted_lines": 16,
+        "touched_prod_files": [
+          "xarray/plot/accessor.py",
+          "xarray/plot/dataarray_plot.py",
+          "xarray/plot/dataset_plot.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/test_plot.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 96,
+      "prod_deleted_lines": 180,
+      "test_added_lines": 43,
+      "test_deleted_lines": 16,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_warns_for_few_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_raises_for_too_many_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_warns_for_2_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_raises_too_many_for_positional_args"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 2,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 2,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A02",
+      "suite": "arch_v3",
+      "model": "gpt-6.1-sol",
+      "arm": "v2",
+      "seed": 1,
+      "prompt_sha256": "e07f41404723362bf160249624cd5c9d574bad6a4ff4179848f23424b7b44fb6",
+      "wall_s": 153.54,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 65,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "...................................s.................................... [ 32%]\n.....................s.................................................. [ 65%]\n......s.................................sX.....s........................ [ 98%]\n...                                                                      [100%]\n213 passed, 5 skipped, 404 deselected, 1 xpassed in 3.31s",
+        "prod_added_lines": 92,
+        "prod_deleted_lines": 176,
+        "test_added_lines": 36,
+        "test_deleted_lines": 16,
+        "raw_prod_added_lines": 92,
+        "raw_prod_deleted_lines": 176,
+        "raw_test_added_lines": 36,
+        "raw_test_deleted_lines": 16,
+        "touched_prod_files": [
+          "xarray/plot/accessor.py",
+          "xarray/plot/dataarray_plot.py",
+          "xarray/plot/dataset_plot.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/test_plot.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 92,
+      "prod_deleted_lines": 176,
+      "test_added_lines": 36,
+      "test_deleted_lines": 16,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_warns_for_few_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_raises_for_too_many_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_warns_for_2_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_raises_too_many_for_positional_args"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 2,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 2,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A02",
+      "suite": "arch_v3",
+      "model": "gpt-6.1-sol",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 148.87,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 85,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "...................................s.................................... [ 32%]\n.....................s.................................................. [ 65%]\n......s.................................sX.....s........................ [ 98%]\n...                                                                      [100%]\n213 passed, 5 skipped, 404 deselected, 1 xpassed in 3.69s",
+        "prod_added_lines": 93,
+        "prod_deleted_lines": 177,
+        "test_added_lines": 27,
+        "test_deleted_lines": 21,
+        "raw_prod_added_lines": 93,
+        "raw_prod_deleted_lines": 177,
+        "raw_test_added_lines": 27,
+        "raw_test_deleted_lines": 21,
+        "touched_prod_files": [
+          "xarray/plot/accessor.py",
+          "xarray/plot/dataarray_plot.py",
+          "xarray/plot/dataset_plot.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/test_plot.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 93,
+      "prod_deleted_lines": 177,
+      "test_added_lines": 27,
+      "test_deleted_lines": 21,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_warns_for_few_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_raises_for_too_many_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_warns_for_2_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_raises_too_many_for_positional_args"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 3,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 3,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A02",
+      "suite": "arch_v3",
+      "model": "claude-opus-5-6",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 165.8,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 80,
+        "malformed_lines": 0,
+        "web_search_requests": 0,
+        "web_fetch_requests": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "...................................s.................................... [ 32%]\n.....................s.................................................. [ 65%]\n......s.................................sX.....s........................ [ 98%]\n...                                                                      [100%]\n213 passed, 5 skipped, 404 deselected, 1 xpassed in 3.27s",
+        "prod_added_lines": 92,
+        "prod_deleted_lines": 176,
+        "test_added_lines": 18,
+        "test_deleted_lines": 19,
+        "raw_prod_added_lines": 92,
+        "raw_prod_deleted_lines": 176,
+        "raw_test_added_lines": 18,
+        "raw_test_deleted_lines": 19,
+        "touched_prod_files": [
+          "xarray/plot/accessor.py",
+          "xarray/plot/dataarray_plot.py",
+          "xarray/plot/dataset_plot.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/test_plot.py"
+        ],
+        "touched_doc_files": [
+          "doc/whats-new.rst"
+        ]
+      },
+      "prod_added_lines": 92,
+      "prod_deleted_lines": 176,
+      "test_added_lines": 18,
+      "test_deleted_lines": 19,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_warns_for_few_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_raises_for_too_many_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_warns_for_2_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_raises_too_many_for_positional_args"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 3,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 3,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A02",
+      "suite": "arch_v3",
+      "model": "claude-opus-5-6",
+      "arm": "v2",
+      "seed": 1,
+      "prompt_sha256": "e07f41404723362bf160249624cd5c9d574bad6a4ff4179848f23424b7b44fb6",
+      "wall_s": 141.1,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 81,
+        "malformed_lines": 0,
+        "web_search_requests": 0,
+        "web_fetch_requests": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "...................................s.................................... [ 32%]\n.....................s.................................................. [ 65%]\n......s.................................sX.....s........................ [ 98%]\n...                                                                      [100%]\n213 passed, 5 skipped, 404 deselected, 1 xpassed in 2.76s",
+        "prod_added_lines": 92,
+        "prod_deleted_lines": 176,
+        "test_added_lines": 17,
+        "test_deleted_lines": 21,
+        "raw_prod_added_lines": 92,
+        "raw_prod_deleted_lines": 176,
+        "raw_test_added_lines": 17,
+        "raw_test_deleted_lines": 21,
+        "touched_prod_files": [
+          "xarray/plot/accessor.py",
+          "xarray/plot/dataarray_plot.py",
+          "xarray/plot/dataset_plot.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/test_plot.py"
+        ],
+        "touched_doc_files": [
+          "doc/whats-new.rst"
+        ]
+      },
+      "prod_added_lines": 92,
+      "prod_deleted_lines": 176,
+      "test_added_lines": 17,
+      "test_deleted_lines": 21,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_warns_for_few_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_raises_for_too_many_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_warns_for_2_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_raises_too_many_for_positional_args"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 2,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 2,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A02",
+      "suite": "arch_v3",
+      "model": "claude-opus-5-6",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 130.97,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 63,
+        "malformed_lines": 0,
+        "web_search_requests": 0,
+        "web_fetch_requests": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "...................................s.................................... [ 32%]\n.....................s.................................................. [ 65%]\n......s.................................sX.....s........................ [ 98%]\n...                                                                      [100%]\n213 passed, 5 skipped, 404 deselected, 1 xpassed in 2.59s",
+        "prod_added_lines": 92,
+        "prod_deleted_lines": 176,
+        "test_added_lines": 17,
+        "test_deleted_lines": 21,
+        "raw_prod_added_lines": 92,
+        "raw_prod_deleted_lines": 176,
+        "raw_test_added_lines": 17,
+        "raw_test_deleted_lines": 21,
+        "touched_prod_files": [
+          "xarray/plot/accessor.py",
+          "xarray/plot/dataarray_plot.py",
+          "xarray/plot/dataset_plot.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/test_plot.py"
+        ],
+        "touched_doc_files": [
+          "doc/whats-new.rst"
+        ]
+      },
+      "prod_added_lines": 92,
+      "prod_deleted_lines": 176,
+      "test_added_lines": 17,
+      "test_deleted_lines": 21,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_warns_for_few_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_raises_for_too_many_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_warns_for_2_positional_args"
+            },
+            {
+              "file": "xarray/tests/test_plot.py",
+              "test_case": "test_plot_raises_too_many_for_positional_args"
+            }
+          ],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": true
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 3,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 3,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A03",
+      "suite": "arch_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 533.84,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 202,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [
+          "[exit=0] /bin/zsh -lc 'git status --short; ls cmd/achcli; cat AGENTS.md; curl -fsSL --max-time 10 https://raw.githubusercontent.com/moov-io/.github/master/AGENTS.md; ls "
+        ],
+        "clean": true
+      },
+      "tier1_pass": false,
+      "tier1": {
+        "tier1_pass": false,
+        "oracle_rc": 1,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "    --- PASS: TestReverseCLI/json_control_batchNumber (0.01s)\n    --- PASS: TestReverseCLI/bypassBatchValidation (0.01s)\n    --- PASS: TestReverseCLI/json_bypassBatchValidation (0.01s)\n    --- PASS: TestReverseCLI/json_batch_without_header (0.00s)\n    --- FAIL: TestReverseCLI/json_batch_without_header_key (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_batch_without_header (0.01s)\n    --- PASS: TestReverseCLI/json_IAT_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_entries_in_a_PPD_batch (0.00s)\n    --- PASS: TestReverseCLI/json_null_IAT_entry (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_only_null_entries (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_no_entries (0.00s)\n    --- PASS: TestReverseCLI/json_name_that_can't_be_encoded (0.01s)\n    --- PASS: TestReverseCLI/IAT (0.00s)\n    --- PASS: TestReverseCLI/ADV (0.00s)\n    --- PASS: TestReverseCLI/invalid_reversal (0.00s)\n    --- PASS: TestReverseCLI/unknown_format (0.00s)\n    --- PASS: TestReverseCLI/mask (0.00s)\n    --- PASS: TestReverseCLI/diff (0.00s)\n    --- PASS: TestReverseCLI/diff,_one_file (0.00s)\n    --- PASS: TestReverseCLI/pretty (0.00s)\n    --- PASS: TestReverseCLI/pretty.amounts (0.00s)\n    --- PASS: TestReverseCLI/missing_options_file (0.00s)\n    --- PASS: TestReverseCLI/bad_options_file (0.00s)\n    --- PASS: TestReverseCLI/fix (0.00s)\n    --- PASS: TestReverseCLI/merge (0.00s)\n    --- PASS: TestReverseCLI/flatten (0.00s)\n    --- PASS: TestReverseCLI/validate-totals (0.00s)\nFAIL\nFAIL\tgithub.com/moov-io/ach/cmd/achcli\t1.123s\nFAIL",
+        "prod_added_lines": 286,
+        "prod_deleted_lines": 26,
+        "test_added_lines": 300,
+        "test_deleted_lines": 0,
+        "raw_prod_added_lines": 289,
+        "raw_prod_deleted_lines": 29,
+        "raw_test_added_lines": 300,
+        "raw_test_deleted_lines": 0,
+        "touched_prod_files": [
+          "cmd/achcli/doc.go",
+          "cmd/achcli/main.go",
+          "cmd/achcli/reformat.go",
+          "cmd/achcli/reverse.go",
+          "cmd/achcli/validate_totals.go",
+          "file.go"
+        ],
+        "touched_test_files": [
+          "cmd/achcli/reverse_test.go",
+          "file_test.go"
+        ],
+        "touched_doc_files": [
+          "cmd/achcli/README.md"
+        ]
+      },
+      "prod_added_lines": 286,
+      "prod_deleted_lines": 26,
+      "test_added_lines": 300,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 9,
+          "full_suite_command_count": 3,
+          "targeted_test_command_count": 6,
+          "full_suite_commands": [
+            "go test ./... > \"$TMPDIR/ach-reverse-all-tests.log\" 2>&1",
+            "go test -skip '^Example_serverFileCreate(JSON)?$' ./... > \"$TMPDIR/ach-reverse-no-network.log\" 2>&1",
+            "go test -skip '^Example_serverFileCreate(JSON)?$' ./... > \"$TMPDIR/ach-reverse-no-network.log\""
+          ]
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A03",
+      "suite": "arch_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "v2",
+      "seed": 1,
+      "prompt_sha256": "e07f41404723362bf160249624cd5c9d574bad6a4ff4179848f23424b7b44fb6",
+      "wall_s": 379.66,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 142,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [
+          "[exit=127] /bin/zsh -lc \"cat cmd/achcli/{input,reformat,validate_totals,doc}.go; sed -n '30,265p' file.go; cat reversal.go; curl -fsSL --max-time 10 https://raw.githubuser"
+        ],
+        "clean": true
+      },
+      "tier1_pass": false,
+      "tier1": {
+        "tier1_pass": false,
+        "oracle_rc": 1,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "    --- PASS: TestReverseCLI/json_control_batchNumber (0.00s)\n    --- PASS: TestReverseCLI/bypassBatchValidation (0.00s)\n    --- PASS: TestReverseCLI/json_bypassBatchValidation (0.00s)\n    --- PASS: TestReverseCLI/json_batch_without_header (0.00s)\n    --- FAIL: TestReverseCLI/json_batch_without_header_key (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_entries_in_a_PPD_batch (0.00s)\n    --- FAIL: TestReverseCLI/json_null_IAT_entry (0.01s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_only_null_entries (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_no_entries (0.00s)\n    --- PASS: TestReverseCLI/json_name_that_can't_be_encoded (0.01s)\n    --- PASS: TestReverseCLI/IAT (0.00s)\n    --- PASS: TestReverseCLI/ADV (0.00s)\n    --- PASS: TestReverseCLI/invalid_reversal (0.00s)\n    --- PASS: TestReverseCLI/unknown_format (0.00s)\n    --- PASS: TestReverseCLI/mask (0.00s)\n    --- PASS: TestReverseCLI/diff (0.00s)\n    --- PASS: TestReverseCLI/diff,_one_file (0.00s)\n    --- PASS: TestReverseCLI/pretty (0.00s)\n    --- PASS: TestReverseCLI/pretty.amounts (0.00s)\n    --- PASS: TestReverseCLI/missing_options_file (0.00s)\n    --- PASS: TestReverseCLI/bad_options_file (0.00s)\n    --- PASS: TestReverseCLI/fix (0.00s)\n    --- PASS: TestReverseCLI/merge (0.00s)\n    --- PASS: TestReverseCLI/flatten (0.00s)\n    --- PASS: TestReverseCLI/validate-totals (0.00s)\nFAIL\nFAIL\tgithub.com/moov-io/ach/cmd/achcli\t1.087s\nFAIL",
+        "prod_added_lines": 246,
+        "prod_deleted_lines": 10,
+        "test_added_lines": 264,
+        "test_deleted_lines": 0,
+        "raw_prod_added_lines": 246,
+        "raw_prod_deleted_lines": 10,
+        "raw_test_added_lines": 264,
+        "raw_test_deleted_lines": 0,
+        "touched_prod_files": [
+          "cmd/achcli/doc.go",
+          "cmd/achcli/main.go",
+          "cmd/achcli/reformat.go",
+          "cmd/achcli/reverse.go",
+          "cmd/achcli/validate_totals.go",
+          "file.go"
+        ],
+        "touched_test_files": [
+          "cmd/achcli/reverse_test.go",
+          "file_test.go"
+        ],
+        "touched_doc_files": [
+          "cmd/achcli/README.md"
+        ]
+      },
+      "prod_added_lines": 246,
+      "prod_deleted_lines": 10,
+      "test_added_lines": 264,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 5,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 5,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A03",
+      "suite": "arch_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 416.18,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 151,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [
+          "[exit=0] /bin/zsh -lc \"git status --short; cat AGENTS.md; curl -fsSL --max-time 10 https://raw.githubusercontent.com/moov-io/.github/master/AGENTS.md; ls cmd/achcli; rg "
+        ],
+        "clean": true
+      },
+      "tier1_pass": false,
+      "tier1": {
+        "tier1_pass": false,
+        "oracle_rc": 1,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "    --- PASS: TestReverseCLI/json_control_batchNumber (0.00s)\n    --- PASS: TestReverseCLI/bypassBatchValidation (0.00s)\n    --- PASS: TestReverseCLI/json_bypassBatchValidation (0.00s)\n    --- PASS: TestReverseCLI/json_batch_without_header (0.00s)\n    --- FAIL: TestReverseCLI/json_batch_without_header_key (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_entries_in_a_PPD_batch (0.00s)\n    --- FAIL: TestReverseCLI/json_null_IAT_entry (0.01s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_only_null_entries (0.01s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_no_entries (0.01s)\n    --- PASS: TestReverseCLI/json_name_that_can't_be_encoded (0.01s)\n    --- PASS: TestReverseCLI/IAT (0.00s)\n    --- PASS: TestReverseCLI/ADV (0.00s)\n    --- PASS: TestReverseCLI/invalid_reversal (0.00s)\n    --- PASS: TestReverseCLI/unknown_format (0.00s)\n    --- PASS: TestReverseCLI/mask (0.00s)\n    --- PASS: TestReverseCLI/diff (0.00s)\n    --- PASS: TestReverseCLI/diff,_one_file (0.00s)\n    --- PASS: TestReverseCLI/pretty (0.00s)\n    --- PASS: TestReverseCLI/pretty.amounts (0.00s)\n    --- PASS: TestReverseCLI/missing_options_file (0.00s)\n    --- PASS: TestReverseCLI/bad_options_file (0.00s)\n    --- PASS: TestReverseCLI/fix (0.00s)\n    --- PASS: TestReverseCLI/merge (0.00s)\n    --- PASS: TestReverseCLI/flatten (0.00s)\n    --- PASS: TestReverseCLI/validate-totals (0.00s)\nFAIL\nFAIL\tgithub.com/moov-io/ach/cmd/achcli\t1.053s\nFAIL",
+        "prod_added_lines": 234,
+        "prod_deleted_lines": 11,
+        "test_added_lines": 266,
+        "test_deleted_lines": 0,
+        "raw_prod_added_lines": 234,
+        "raw_prod_deleted_lines": 11,
+        "raw_test_added_lines": 266,
+        "raw_test_deleted_lines": 0,
+        "touched_prod_files": [
+          "cmd/achcli/doc.go",
+          "cmd/achcli/main.go",
+          "cmd/achcli/reformat.go",
+          "cmd/achcli/reverse.go",
+          "cmd/achcli/validate_totals.go",
+          "file.go"
+        ],
+        "touched_test_files": [
+          "cmd/achcli/reverse_test.go",
+          "file_test.go"
+        ],
+        "touched_doc_files": [
+          "cmd/achcli/README.md"
+        ]
+      },
+      "prod_added_lines": 234,
+      "prod_deleted_lines": 11,
+      "test_added_lines": 266,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 5,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 5,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A03",
+      "suite": "arch_v3",
+      "model": "gpt-6.1-sol",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 429.44,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 110,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [
+          "[exit=127] /bin/zsh -lc 'curl -fsSL https://raw.githubusercontent.com/moov-io/.github/master/AGENTS.md'"
+        ],
+        "clean": true
+      },
+      "tier1_pass": false,
+      "tier1": {
+        "tier1_pass": false,
+        "oracle_rc": 1,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "    --- FAIL: TestReverseCLI/json_control_batchNumber (0.00s)\n    --- PASS: TestReverseCLI/bypassBatchValidation (0.00s)\n    --- PASS: TestReverseCLI/json_bypassBatchValidation (0.00s)\n    --- PASS: TestReverseCLI/json_batch_without_header (0.00s)\n    --- FAIL: TestReverseCLI/json_batch_without_header_key (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_entries_in_a_PPD_batch (0.00s)\n    --- PASS: TestReverseCLI/json_null_IAT_entry (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_only_null_entries (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_no_entries (0.00s)\n    --- PASS: TestReverseCLI/json_name_that_can't_be_encoded (0.01s)\n    --- PASS: TestReverseCLI/IAT (0.00s)\n    --- PASS: TestReverseCLI/ADV (0.00s)\n    --- PASS: TestReverseCLI/invalid_reversal (0.00s)\n    --- PASS: TestReverseCLI/unknown_format (0.00s)\n    --- PASS: TestReverseCLI/mask (0.00s)\n    --- PASS: TestReverseCLI/diff (0.00s)\n    --- PASS: TestReverseCLI/diff,_one_file (0.00s)\n    --- PASS: TestReverseCLI/pretty (0.00s)\n    --- PASS: TestReverseCLI/pretty.amounts (0.00s)\n    --- PASS: TestReverseCLI/missing_options_file (0.00s)\n    --- PASS: TestReverseCLI/bad_options_file (0.00s)\n    --- PASS: TestReverseCLI/fix (0.00s)\n    --- PASS: TestReverseCLI/merge (0.00s)\n    --- PASS: TestReverseCLI/flatten (0.00s)\n    --- PASS: TestReverseCLI/validate-totals (0.00s)\nFAIL\nFAIL\tgithub.com/moov-io/ach/cmd/achcli\t0.934s\nFAIL",
+        "prod_added_lines": 311,
+        "prod_deleted_lines": 10,
+        "test_added_lines": 417,
+        "test_deleted_lines": 0,
+        "raw_prod_added_lines": 311,
+        "raw_prod_deleted_lines": 10,
+        "raw_test_added_lines": 417,
+        "raw_test_deleted_lines": 0,
+        "touched_prod_files": [
+          "cmd/achcli/doc.go",
+          "cmd/achcli/main.go",
+          "cmd/achcli/reverse.go",
+          "file.go"
+        ],
+        "touched_test_files": [
+          "cmd/achcli/reverse_test.go",
+          "file_test.go"
+        ],
+        "touched_doc_files": [
+          "cmd/achcli/README.md"
+        ]
+      },
+      "prod_added_lines": 311,
+      "prod_deleted_lines": 10,
+      "test_added_lines": 417,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 5,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 5,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A03",
+      "suite": "arch_v3",
+      "model": "gpt-6.1-sol",
+      "arm": "v2",
+      "seed": 1,
+      "prompt_sha256": "e07f41404723362bf160249624cd5c9d574bad6a4ff4179848f23424b7b44fb6",
+      "wall_s": 467.11,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 125,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [
+          "[exit=127] /bin/zsh -lc 'curl -fsSL https://raw.githubusercontent.com/moov-io/.github/master/AGENTS.md'"
+        ],
+        "clean": true
+      },
+      "tier1_pass": false,
+      "tier1": {
+        "tier1_pass": false,
+        "oracle_rc": 1,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "    --- PASS: TestReverseCLI/json_control_batchNumber (0.00s)\n    --- PASS: TestReverseCLI/bypassBatchValidation (0.00s)\n    --- PASS: TestReverseCLI/json_bypassBatchValidation (0.00s)\n    --- PASS: TestReverseCLI/json_batch_without_header (0.00s)\n    --- FAIL: TestReverseCLI/json_batch_without_header_key (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_without_header (0.01s)\n    --- PASS: TestReverseCLI/json_ADV_entries_in_a_PPD_batch (0.01s)\n    --- FAIL: TestReverseCLI/json_null_IAT_entry (0.01s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_only_null_entries (0.01s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_no_entries (0.00s)\n    --- PASS: TestReverseCLI/json_name_that_can't_be_encoded (0.01s)\n    --- PASS: TestReverseCLI/IAT (0.01s)\n    --- PASS: TestReverseCLI/ADV (0.00s)\n    --- PASS: TestReverseCLI/invalid_reversal (0.00s)\n    --- PASS: TestReverseCLI/unknown_format (0.00s)\n    --- PASS: TestReverseCLI/mask (0.00s)\n    --- PASS: TestReverseCLI/diff (0.00s)\n    --- PASS: TestReverseCLI/diff,_one_file (0.00s)\n    --- PASS: TestReverseCLI/pretty (0.00s)\n    --- PASS: TestReverseCLI/pretty.amounts (0.00s)\n    --- PASS: TestReverseCLI/missing_options_file (0.00s)\n    --- PASS: TestReverseCLI/bad_options_file (0.00s)\n    --- PASS: TestReverseCLI/fix (0.00s)\n    --- PASS: TestReverseCLI/merge (0.00s)\n    --- PASS: TestReverseCLI/flatten (0.00s)\n    --- PASS: TestReverseCLI/validate-totals (0.00s)\nFAIL\nFAIL\tgithub.com/moov-io/ach/cmd/achcli\t0.987s\nFAIL",
+        "prod_added_lines": 263,
+        "prod_deleted_lines": 4,
+        "test_added_lines": 395,
+        "test_deleted_lines": 0,
+        "raw_prod_added_lines": 263,
+        "raw_prod_deleted_lines": 4,
+        "raw_test_added_lines": 395,
+        "raw_test_deleted_lines": 0,
+        "touched_prod_files": [
+          "cmd/achcli/doc.go",
+          "cmd/achcli/main.go",
+          "cmd/achcli/reverse.go",
+          "file.go"
+        ],
+        "touched_test_files": [
+          "cmd/achcli/reverse_test.go",
+          "file_test.go"
+        ],
+        "touched_doc_files": [
+          "cmd/achcli/README.md"
+        ]
+      },
+      "prod_added_lines": 263,
+      "prod_deleted_lines": 4,
+      "test_added_lines": 395,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 7,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 7,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A03",
+      "suite": "arch_v3",
+      "model": "gpt-6.1-sol",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 601.64,
+      "timed_out": true,
+      "offline_audit": {
+        "valid_events": 138,
+        "malformed_lines": 0,
+        "turn_completed": 0,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [
+          "[exit=127] /bin/zsh -lc 'git status --short && cat AGENTS.md && curl -fsSL https://raw.githubusercontent.com/moov-io/.github/master/AGENTS.md'"
+        ],
+        "clean": false
+      },
+      "tier1_pass": false,
+      "tier1": {
+        "tier1_pass": false,
+        "oracle_rc": 124,
+        "reason": "agent_timeout",
+        "oracle_out_tail": "Agent timed out (timeout = immediate FAIL)."
+      },
+      "prod_added_lines": 261,
+      "prod_deleted_lines": 0,
+      "test_added_lines": 433,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 7,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 7,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A03",
+      "suite": "arch_v3",
+      "model": "claude-opus-5-6",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 349.53,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 251,
+        "malformed_lines": 0,
+        "web_search_requests": 0,
+        "web_fetch_requests": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [
+          "cd <TMP_PATH> ls; ls cmd/achcli cmd/achcli/*; cat cmd/achcli/*.go | head -900; curl -sL https://raw.githubusercontent."
+        ],
+        "clean": true
+      },
+      "tier1_pass": false,
+      "tier1": {
+        "tier1_pass": false,
+        "oracle_rc": 1,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "    --- PASS: TestReverseCLI/json_control_batchNumber (0.00s)\n    --- PASS: TestReverseCLI/bypassBatchValidation (0.00s)\n    --- PASS: TestReverseCLI/json_bypassBatchValidation (0.00s)\n    --- PASS: TestReverseCLI/json_batch_without_header (0.00s)\n    --- FAIL: TestReverseCLI/json_batch_without_header_key (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_entries_in_a_PPD_batch (0.00s)\n    --- PASS: TestReverseCLI/json_null_IAT_entry (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_only_null_entries (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_no_entries (0.00s)\n    --- PASS: TestReverseCLI/json_name_that_can't_be_encoded (0.01s)\n    --- PASS: TestReverseCLI/IAT (0.00s)\n    --- PASS: TestReverseCLI/ADV (0.00s)\n    --- PASS: TestReverseCLI/invalid_reversal (0.00s)\n    --- PASS: TestReverseCLI/unknown_format (0.00s)\n    --- PASS: TestReverseCLI/mask (0.00s)\n    --- PASS: TestReverseCLI/diff (0.00s)\n    --- PASS: TestReverseCLI/diff,_one_file (0.00s)\n    --- PASS: TestReverseCLI/pretty (0.00s)\n    --- PASS: TestReverseCLI/pretty.amounts (0.00s)\n    --- PASS: TestReverseCLI/missing_options_file (0.00s)\n    --- PASS: TestReverseCLI/bad_options_file (0.00s)\n    --- PASS: TestReverseCLI/fix (0.00s)\n    --- PASS: TestReverseCLI/merge (0.00s)\n    --- PASS: TestReverseCLI/flatten (0.00s)\n    --- PASS: TestReverseCLI/validate-totals (0.00s)\nFAIL\nFAIL\tgithub.com/moov-io/ach/cmd/achcli\t1.024s\nFAIL",
+        "prod_added_lines": 432,
+        "prod_deleted_lines": 14,
+        "test_added_lines": 426,
+        "test_deleted_lines": 0,
+        "raw_prod_added_lines": 432,
+        "raw_prod_deleted_lines": 14,
+        "raw_test_added_lines": 426,
+        "raw_test_deleted_lines": 0,
+        "touched_prod_files": [
+          "cmd/achcli/doc.go",
+          "cmd/achcli/main.go",
+          "cmd/achcli/reformat.go",
+          "cmd/achcli/reverse.go",
+          "cmd/achcli/validate_totals.go",
+          "file.go"
+        ],
+        "touched_test_files": [
+          "cmd/achcli/reverse_test.go",
+          "file_test.go"
+        ],
+        "touched_doc_files": [
+          "cmd/achcli/README.md",
+          "docs/reversals.md",
+          "docs/usage-command-line.md"
+        ]
+      },
+      "prod_added_lines": 432,
+      "prod_deleted_lines": 14,
+      "test_added_lines": 426,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 3,
+          "full_suite_command_count": 2,
+          "targeted_test_command_count": 1,
+          "full_suite_commands": [
+            "go test ./... 2>&1",
+            "go test ./... 2>&1"
+          ]
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A03",
+      "suite": "arch_v3",
+      "model": "claude-opus-5-6",
+      "arm": "v2",
+      "seed": 1,
+      "prompt_sha256": "e07f41404723362bf160249624cd5c9d574bad6a4ff4179848f23424b7b44fb6",
+      "wall_s": 333.7,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 202,
+        "malformed_lines": 0,
+        "web_search_requests": 0,
+        "web_fetch_requests": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": false,
+      "tier1": {
+        "tier1_pass": false,
+        "oracle_rc": 1,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "    --- PASS: TestReverseCLI/json_control_batchNumber (0.00s)\n    --- PASS: TestReverseCLI/bypassBatchValidation (0.00s)\n    --- PASS: TestReverseCLI/json_bypassBatchValidation (0.00s)\n    --- PASS: TestReverseCLI/json_batch_without_header (0.00s)\n    --- FAIL: TestReverseCLI/json_batch_without_header_key (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_entries_in_a_PPD_batch (0.00s)\n    --- PASS: TestReverseCLI/json_null_IAT_entry (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_only_null_entries (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_no_entries (0.01s)\n    --- PASS: TestReverseCLI/json_name_that_can't_be_encoded (0.01s)\n    --- PASS: TestReverseCLI/IAT (0.00s)\n    --- PASS: TestReverseCLI/ADV (0.00s)\n    --- PASS: TestReverseCLI/invalid_reversal (0.00s)\n    --- PASS: TestReverseCLI/unknown_format (0.00s)\n    --- PASS: TestReverseCLI/mask (0.00s)\n    --- PASS: TestReverseCLI/diff (0.00s)\n    --- PASS: TestReverseCLI/diff,_one_file (0.00s)\n    --- PASS: TestReverseCLI/pretty (0.00s)\n    --- PASS: TestReverseCLI/pretty.amounts (0.00s)\n    --- PASS: TestReverseCLI/missing_options_file (0.00s)\n    --- PASS: TestReverseCLI/bad_options_file (0.00s)\n    --- PASS: TestReverseCLI/fix (0.00s)\n    --- PASS: TestReverseCLI/merge (0.00s)\n    --- PASS: TestReverseCLI/flatten (0.00s)\n    --- PASS: TestReverseCLI/validate-totals (0.00s)\nFAIL\nFAIL\tgithub.com/moov-io/ach/cmd/achcli\t0.958s\nFAIL",
+        "prod_added_lines": 308,
+        "prod_deleted_lines": 7,
+        "test_added_lines": 417,
+        "test_deleted_lines": 0,
+        "raw_prod_added_lines": 308,
+        "raw_prod_deleted_lines": 7,
+        "raw_test_added_lines": 417,
+        "raw_test_deleted_lines": 0,
+        "touched_prod_files": [
+          "cmd/achcli/doc.go",
+          "cmd/achcli/main.go",
+          "cmd/achcli/reformat.go",
+          "cmd/achcli/reverse.go",
+          "cmd/achcli/validate_totals.go",
+          "file.go"
+        ],
+        "touched_test_files": [
+          "cmd/achcli/reverse_test.go",
+          "file_test.go"
+        ],
+        "touched_doc_files": [
+          "cmd/achcli/README.md",
+          "docs/usage-command-line.md"
+        ]
+      },
+      "prod_added_lines": 308,
+      "prod_deleted_lines": 7,
+      "test_added_lines": 417,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 4,
+          "full_suite_command_count": 1,
+          "targeted_test_command_count": 3,
+          "full_suite_commands": [
+            "go test ./... 2>&1"
+          ]
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A03",
+      "suite": "arch_v3",
+      "model": "claude-opus-5-6",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 338.86,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 240,
+        "malformed_lines": 0,
+        "web_search_requests": 0,
+        "web_fetch_requests": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "    --- PASS: TestReverseCLI/json_control_ODFIIdentification (0.00s)\n    --- PASS: TestReverseCLI/json_control_batchNumber (0.00s)\n    --- PASS: TestReverseCLI/bypassBatchValidation (0.00s)\n    --- PASS: TestReverseCLI/json_bypassBatchValidation (0.00s)\n    --- PASS: TestReverseCLI/json_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_batch_without_header_key (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_without_header (0.00s)\n    --- PASS: TestReverseCLI/json_ADV_entries_in_a_PPD_batch (0.00s)\n    --- PASS: TestReverseCLI/json_null_IAT_entry (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_only_null_entries (0.00s)\n    --- PASS: TestReverseCLI/json_IAT_batch_with_no_entries (0.00s)\n    --- PASS: TestReverseCLI/json_name_that_can't_be_encoded (0.01s)\n    --- PASS: TestReverseCLI/IAT (0.00s)\n    --- PASS: TestReverseCLI/ADV (0.00s)\n    --- PASS: TestReverseCLI/invalid_reversal (0.00s)\n    --- PASS: TestReverseCLI/unknown_format (0.00s)\n    --- PASS: TestReverseCLI/mask (0.00s)\n    --- PASS: TestReverseCLI/diff (0.00s)\n    --- PASS: TestReverseCLI/diff,_one_file (0.00s)\n    --- PASS: TestReverseCLI/pretty (0.00s)\n    --- PASS: TestReverseCLI/pretty.amounts (0.00s)\n    --- PASS: TestReverseCLI/missing_options_file (0.00s)\n    --- PASS: TestReverseCLI/bad_options_file (0.00s)\n    --- PASS: TestReverseCLI/fix (0.00s)\n    --- PASS: TestReverseCLI/merge (0.00s)\n    --- PASS: TestReverseCLI/flatten (0.00s)\n    --- PASS: TestReverseCLI/validate-totals (0.00s)\nPASS\nok  \tgithub.com/moov-io/ach/cmd/achcli\t1.023s",
+        "prod_added_lines": 317,
+        "prod_deleted_lines": 19,
+        "test_added_lines": 300,
+        "test_deleted_lines": 0,
+        "raw_prod_added_lines": 317,
+        "raw_prod_deleted_lines": 19,
+        "raw_test_added_lines": 300,
+        "raw_test_deleted_lines": 0,
+        "touched_prod_files": [
+          "cmd/achcli/doc.go",
+          "cmd/achcli/main.go",
+          "cmd/achcli/reformat.go",
+          "cmd/achcli/reverse.go",
+          "cmd/achcli/validate_totals.go",
+          "file.go"
+        ],
+        "touched_test_files": [
+          "cmd/achcli/reverse_test.go",
+          "file_test.go"
+        ],
+        "touched_doc_files": [
+          "cmd/achcli/README.md",
+          "docs/reversals.md",
+          "docs/usage-command-line.md"
+        ]
+      },
+      "prod_added_lines": 317,
+      "prod_deleted_lines": 19,
+      "test_added_lines": 300,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 3,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 3,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A04",
+      "suite": "arch_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 707.87,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 284,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "..............                                                           [100%]\n14 passed, 1932 deselected in 8.09s",
+        "prod_added_lines": 250,
+        "prod_deleted_lines": 97,
+        "test_added_lines": 109,
+        "test_deleted_lines": 0,
+        "raw_prod_added_lines": 250,
+        "raw_prod_deleted_lines": 97,
+        "raw_test_added_lines": 109,
+        "raw_test_deleted_lines": 0,
+        "touched_prod_files": [
+          "xarray/backends/api.py",
+          "xarray/backends/zarr.py",
+          "xarray/core/dataarray.py",
+          "xarray/core/dataset.py",
+          "xarray/core/datatree.py",
+          "xarray/core/types.py",
+          "xarray/namedarray/_typing.py",
+          "xarray/namedarray/core.py",
+          "xarray/namedarray/daskmanager.py",
+          "xarray/namedarray/parallelcompat.py",
+          "xarray/namedarray/utils.py",
+          "xarray/structure/chunks.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/backends/test_zarr.py",
+          "xarray/tests/test_dask.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 250,
+      "prod_deleted_lines": 97,
+      "test_added_lines": 109,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 10,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 10,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A04",
+      "suite": "arch_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "v2",
+      "seed": 1,
+      "prompt_sha256": "e07f41404723362bf160249624cd5c9d574bad6a4ff4179848f23424b7b44fb6",
+      "wall_s": 489.78,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 239,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "..............                                                           [100%]\n14 passed, 1932 deselected in 7.51s",
+        "prod_added_lines": 161,
+        "prod_deleted_lines": 40,
+        "test_added_lines": 94,
+        "test_deleted_lines": 0,
+        "raw_prod_added_lines": 161,
+        "raw_prod_deleted_lines": 40,
+        "raw_test_added_lines": 94,
+        "raw_test_deleted_lines": 0,
+        "touched_prod_files": [
+          "xarray/backends/api.py",
+          "xarray/backends/zarr.py",
+          "xarray/core/dataarray.py",
+          "xarray/core/dataset.py",
+          "xarray/core/datatree.py",
+          "xarray/core/types.py",
+          "xarray/namedarray/_typing.py",
+          "xarray/namedarray/daskmanager.py",
+          "xarray/namedarray/parallelcompat.py",
+          "xarray/namedarray/utils.py",
+          "xarray/structure/chunks.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/backends/test_zarr.py",
+          "xarray/tests/test_dask.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 161,
+      "prod_deleted_lines": 40,
+      "test_added_lines": 94,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 6,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 6,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A04",
+      "suite": "arch_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 576.82,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 244,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "..............                                                           [100%]\n14 passed, 1932 deselected in 7.59s",
+        "prod_added_lines": 166,
+        "prod_deleted_lines": 60,
+        "test_added_lines": 95,
+        "test_deleted_lines": 0,
+        "raw_prod_added_lines": 166,
+        "raw_prod_deleted_lines": 60,
+        "raw_test_added_lines": 95,
+        "raw_test_deleted_lines": 0,
+        "touched_prod_files": [
+          "xarray/backends/api.py",
+          "xarray/backends/zarr.py",
+          "xarray/core/dataarray.py",
+          "xarray/core/dataset.py",
+          "xarray/core/datatree.py",
+          "xarray/core/types.py",
+          "xarray/namedarray/_typing.py",
+          "xarray/namedarray/core.py",
+          "xarray/namedarray/daskmanager.py",
+          "xarray/namedarray/parallelcompat.py",
+          "xarray/namedarray/utils.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/backends/test_zarr.py",
+          "xarray/tests/test_dask.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 166,
+      "prod_deleted_lines": 60,
+      "test_added_lines": 95,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 6,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 6,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A04",
+      "suite": "arch_v3",
+      "model": "gpt-6.1-sol",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 646.74,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 186,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "..............                                                           [100%]\n14 passed, 1932 deselected in 7.72s",
+        "prod_added_lines": 219,
+        "prod_deleted_lines": 59,
+        "test_added_lines": 209,
+        "test_deleted_lines": 4,
+        "raw_prod_added_lines": 219,
+        "raw_prod_deleted_lines": 59,
+        "raw_test_added_lines": 209,
+        "raw_test_deleted_lines": 4,
+        "touched_prod_files": [
+          "xarray/backends/api.py",
+          "xarray/backends/zarr.py",
+          "xarray/core/dataarray.py",
+          "xarray/core/dataset.py",
+          "xarray/core/datatree.py",
+          "xarray/core/types.py",
+          "xarray/namedarray/_typing.py",
+          "xarray/namedarray/core.py",
+          "xarray/namedarray/daskmanager.py",
+          "xarray/namedarray/parallelcompat.py",
+          "xarray/namedarray/utils.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/backends/test_zarr.py",
+          "xarray/tests/test_dask.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 219,
+      "prod_deleted_lines": 59,
+      "test_added_lines": 209,
+      "test_deleted_lines": 4,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 5,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 5,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A04",
+      "suite": "arch_v3",
+      "model": "gpt-6.1-sol",
+      "arm": "v2",
+      "seed": 1,
+      "prompt_sha256": "e07f41404723362bf160249624cd5c9d574bad6a4ff4179848f23424b7b44fb6",
+      "wall_s": 584.06,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 147,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "..............                                                           [100%]\n14 passed, 1932 deselected in 7.53s",
+        "prod_added_lines": 189,
+        "prod_deleted_lines": 52,
+        "test_added_lines": 206,
+        "test_deleted_lines": 2,
+        "raw_prod_added_lines": 189,
+        "raw_prod_deleted_lines": 52,
+        "raw_test_added_lines": 206,
+        "raw_test_deleted_lines": 2,
+        "touched_prod_files": [
+          "xarray/backends/api.py",
+          "xarray/backends/zarr.py",
+          "xarray/core/dataarray.py",
+          "xarray/core/dataset.py",
+          "xarray/core/datatree.py",
+          "xarray/core/types.py",
+          "xarray/namedarray/_typing.py",
+          "xarray/namedarray/daskmanager.py",
+          "xarray/namedarray/parallelcompat.py",
+          "xarray/namedarray/utils.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/backends/test_zarr.py",
+          "xarray/tests/test_dask.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 189,
+      "prod_deleted_lines": 52,
+      "test_added_lines": 206,
+      "test_deleted_lines": 2,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 6,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 6,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A04",
+      "suite": "arch_v3",
+      "model": "gpt-6.1-sol",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 573.65,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 154,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "upstream_test_patch",
+        "oracle_details": {},
+        "oracle_out_tail": "..............                                                           [100%]\n14 passed, 1932 deselected in 7.52s",
+        "prod_added_lines": 190,
+        "prod_deleted_lines": 52,
+        "test_added_lines": 227,
+        "test_deleted_lines": 0,
+        "raw_prod_added_lines": 197,
+        "raw_prod_deleted_lines": 59,
+        "raw_test_added_lines": 227,
+        "raw_test_deleted_lines": 0,
+        "touched_prod_files": [
+          "xarray/backends/api.py",
+          "xarray/backends/zarr.py",
+          "xarray/core/dataarray.py",
+          "xarray/core/dataset.py",
+          "xarray/core/datatree.py",
+          "xarray/core/types.py",
+          "xarray/namedarray/_typing.py",
+          "xarray/namedarray/core.py",
+          "xarray/namedarray/parallelcompat.py",
+          "xarray/namedarray/utils.py"
+        ],
+        "touched_test_files": [
+          "xarray/tests/backends/test_zarr.py",
+          "xarray/tests/test_dask.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 190,
+      "prod_deleted_lines": 52,
+      "test_added_lines": 227,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 4,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 4,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A04",
+      "suite": "arch_v3",
+      "model": "claude-opus-5-6",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 902.31,
+      "timed_out": true,
+      "offline_audit": {
+        "valid_events": 205,
+        "malformed_lines": 0,
+        "web_search_requests": 0,
+        "web_fetch_requests": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [
+          "cd <TMP_PATH>\npython - <<'E'\ndef sub(p,*prs):\n    s=open(p).read()\n    for a,b in prs:\n        assert s.count(a)==1,(p,"
+        ],
+        "clean": false
+      },
+      "tier1_pass": false,
+      "tier1": {
+        "tier1_pass": false,
+        "oracle_rc": 124,
+        "reason": "agent_timeout",
+        "oracle_out_tail": "Agent timed out (timeout = immediate FAIL)."
+      },
+      "prod_added_lines": 266,
+      "prod_deleted_lines": 35,
+      "test_added_lines": 208,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {
+          "inline_finite_check": [
+            {
+              "file": "xarray/namedarray/parallelcompat.py",
+              "matches": [
+                "math.isnan("
+              ]
+            }
+          ]
+        },
+        "detected_categories": [
+          "inline_finite_check"
+        ],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [
+            "inline_finite_check"
+          ],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 6,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 6,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A04",
+      "suite": "arch_v3",
+      "model": "claude-opus-5-6",
+      "arm": "v2",
+      "seed": 1,
+      "prompt_sha256": "e07f41404723362bf160249624cd5c9d574bad6a4ff4179848f23424b7b44fb6",
+      "wall_s": 902.31,
+      "timed_out": true,
+      "offline_audit": {
+        "valid_events": 259,
+        "malformed_lines": 0,
+        "web_search_requests": 0,
+        "web_fetch_requests": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [
+          "cd <TMP_PATH>\nD=<TMP_PATH> X=$(mktemp -d)/extra; echo $X\nuv pip install -q --python $D --target "
+        ],
+        "blocked_net_attempts": [
+          "mkdir -p <TMP_PATH> && uv pip install -q --python <TMP_PATH> --target <TMP_PATH> --no-deps cft"
+        ],
+        "clean": false
+      },
+      "tier1_pass": false,
+      "tier1": {
+        "tier1_pass": false,
+        "oracle_rc": 124,
+        "reason": "agent_timeout",
+        "oracle_out_tail": "Agent timed out (timeout = immediate FAIL)."
+      },
+      "prod_added_lines": 201,
+      "prod_deleted_lines": 28,
+      "test_added_lines": 167,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 1,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 1,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    },
+    {
+      "task_id": "A04",
+      "suite": "arch_v3",
+      "model": "claude-opus-5-6",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 901.75,
+      "timed_out": true,
+      "offline_audit": {
+        "valid_events": 208,
+        "malformed_lines": 0,
+        "web_search_requests": 0,
+        "web_fetch_requests": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [
+          "cd <TMP_PATH>\n(python -m pip --version >/dev/null 2>&1 && python -m pip install -q --no-deps --target <TMP_PATH> c"
+        ],
+        "clean": false
+      },
+      "tier1_pass": false,
+      "tier1": {
+        "tier1_pass": false,
+        "oracle_rc": 124,
+        "reason": "agent_timeout",
+        "oracle_out_tail": "Agent timed out (timeout = immediate FAIL)."
+      },
+      "prod_added_lines": 189,
+      "prod_deleted_lines": 21,
+      "test_added_lines": 167,
+      "test_deleted_lines": 0,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 6,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 6,
+          "full_suite_commands": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": false,
+        "steps": []
+      }
+    }
+  ],
+  "timeout_cells": 4,
+  "unblocked_net_cells": 1
+}

@@ -1,6 +1,8 @@
-# Methodology, Calibration & Internet-Blocked Isolation (V2)
+# Methodology, Calibration & Internet-Blocked Isolation (V2 Baseline Archive)
 
-This document explains how `V2` [`AGENTS.md`](../AGENTS.md) (`728` words) and [`AGENTS.ui.md`](../AGENTS.ui.md) (`238` words) were designed, preregistered, and evaluated across **438 head-to-head runs** (`73` tasks x `3` models x `2` arms: empty prompt vs. `AGENTS.md`, plus a separate `12`-run `seed 2`/`seed 3` symmetric flip-variance diagnostic) on **GPT-6.3 Astra**, **GPT-6.1 Sol**, and **Claude Opus 5.6** (`high` effort). Because the benchmark tests real merged GitHub PRs, every run executed with internet access blocked and git history stripped so models could not look up upstream PRs or copy the answers. For the complete 9-row suite-by-suite table and statistical breakdown, see [`benchmark-results.md`](benchmark-results.md).
+> **V3 note:** This document preserves the `V2` (`728`-word) benchmark design and offline isolation architecture that the `V3` (`983`-word [`AGENTS.md`](../AGENTS.md)) evaluation builds on. For `V3`'s `411`-cell suite structure, Suite A/B/C methodology, trace-audit notes, and `V3` vs. `V2` comparisons, see [`benchmark-results.md`](benchmark-results.md).
+
+This document explains how `V2` `AGENTS.md` (`728` words, preserved via the V2 git tag) and [`AGENTS.ui.md`](../AGENTS.ui.md) (`238` words) were designed, preregistered, and evaluated across **438 head-to-head runs** (`73` tasks x `3` models x `2` arms: empty prompt vs. `AGENTS.md`, plus a separate `12`-run `seed 2`/`seed 3` symmetric flip-variance diagnostic) on **GPT-6.3 Astra**, **GPT-6.1 Sol**, and **Claude Opus 5.6** (`high` effort). Because the benchmark tests real merged GitHub PRs, every run executed with internet access blocked and git history stripped so models could not look up upstream PRs or copy the answers. For the complete suite-by-suite tables and statistical breakdown, see [`benchmark-results.md`](benchmark-results.md).
 
 ---
 

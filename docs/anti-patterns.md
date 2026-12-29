@@ -1,5 +1,7 @@
 # Over-Defense Patterns in Real Open-Source PRs
 
+> **V3 note:** The detailed diff walkthroughs below preserve the archived `V2` (`728`-word) paired diffs in [`benchmarks/results/diffs/`](../benchmarks/results/diffs/). For `V3` (`983`-word [`AGENTS.md`](../AGENTS.md)) PR examples, trade-offs, and `411`-cell suite totals, see [`README.md`](../README.md) and [`benchmark-results.md`](benchmark-results.md).
+
 Coding agents rarely break unit tests with obvious crashes. Instead, they add defensive code that compiles cleanly and passes happy-path tests while slowing down hot loops, widening blast radius across files, duplicating deep clones, or over-engineering simple locking fixes.
 
 Sections 1 to 7 below come directly from fresh interleaved `V2` internet-blocked `Control` vs. `With AGENTS.md` (`728` words, plus `238`-word `AGENTS.ui.md` on UI PRs) runs across **GPT-6.3 Astra**, **GPT-6.1 Sol**, and **Claude Opus 5.6** (`high` effort, native `CODEX_HOME/AGENTS.md` and workspace `CLAUDE.md`) on merged open-source PRs; Section 8 covers targeted local workflow & safety probes (`24` interleaved `Control`/`AGENTS.md` runs). Full paired diffs live in [`benchmarks/results/diffs/`](../benchmarks/results/diffs/). All line counts below use whitespace-insensitive semantic churn (`git diff -w`) unless raw churn is noted explicitly.

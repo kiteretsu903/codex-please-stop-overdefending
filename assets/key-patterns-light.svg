@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 566" width="1120" height="566" role="img" aria-label="Key over-defending patterns solved by AGENTS.md across calibration, architecture, mocking, tests, hot paths, streams, code reviews, and safety">
+  <rect x="0.5" y="0.5" width="1119" height="565" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="32" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#111827">Key Patterns Solved</text>
+  <text x="214" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280">Full AGENTS.md coverage (badges mark V3 additions)</text>
+  <line x1="32" y1="56" x2="1088" y2="56" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="560" y1="68" x2="560" y2="504" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="32" y1="172" x2="1088" y2="172" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="32" y1="286" x2="1088" y2="286" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="32" y1="400" x2="1088" y2="400" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="32" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#111827">Calibration &amp; compatibility</text>
+  <rect x="440" y="73" width="92" height="19" rx="9.5" fill="#eff5f4"/>
+  <text x="486.0" y="86.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#285c59">Expanded in V3</text>
+  <text x="32" y="119" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9ca3af">Stops</text>
+  <text x="90" y="119" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" fill="#4b5563">Copying legacy guards, internal shims, exact-version checks</text>
+  <text x="32" y="145" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b4d4b">Instead</text>
+  <text x="90" y="145" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="600" fill="#111827">Calibrate to callers &amp; data; check capability or min version</text>
+  <text x="588" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#111827">Architecture &amp; scope</text>
+  <rect x="996" y="73" width="92" height="19" rx="9.5" fill="#eff5f4"/>
+  <text x="1042.0" y="86.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#285c59">Expanded in V3</text>
+  <text x="588" y="119" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9ca3af">Stops</text>
+  <text x="646" y="119" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" fill="#4b5563">Neighbor refactors, speculative layers, locks, plan docs</text>
+  <text x="588" y="145" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b4d4b">Instead</text>
+  <text x="646" y="145" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="600" fill="#111827">Patch in place, one owner per fact, earn every moving part</text>
+  <text x="32" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#111827">Mocking &amp; DI theater</text>
+  <rect x="464" y="187" width="68" height="19" rx="9.5" fill="#e4efed"/>
+  <text x="498.0" y="200.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#184644">New in V3</text>
+  <text x="32" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9ca3af">Stops</text>
+  <text x="90" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" fill="#4b5563">Single-use interfaces, injected internal classes, test flags</text>
+  <text x="32" y="259" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b4d4b">Instead</text>
+  <text x="90" y="259" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="600" fill="#111827">Call directly; inject only OS/time/net seams or pure logic</text>
+  <text x="588" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#111827">Tests &amp; full-suite runs</text>
+  <rect x="1020" y="187" width="68" height="19" rx="9.5" fill="#e4efed"/>
+  <text x="1054.0" y="200.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#184644">New in V3</text>
+  <text x="588" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9ca3af">Stops</text>
+  <text x="646" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" fill="#4b5563">Branch-mirror tests, mocking code under test, whole-suite runs</text>
+  <text x="588" y="259" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b4d4b">Instead</text>
+  <text x="646" y="259" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="600" fill="#111827">Test behavior once, retire stale tests, run targeted checks</text>
+  <text x="32" y="316" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#111827">Hot paths &amp; error noise</text>
+  <text x="32" y="347" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9ca3af">Stops</text>
+  <text x="90" y="347" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" fill="#4b5563">Rechecked types, error-text parsing, scans, readbacks, sleeps</text>
+  <text x="32" y="373" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b4d4b">Instead</text>
+  <text x="90" y="373" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="600" fill="#111827">Trust validated data, fail visibly, fix only leaking paths</text>
+  <text x="588" y="316" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#111827">Streams, init &amp; partial data</text>
+  <rect x="996" y="301" width="92" height="19" rx="9.5" fill="#eff5f4"/>
+  <text x="1042.0" y="314.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#285c59">Expanded in V3</text>
+  <text x="588" y="347" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9ca3af">Stops</text>
+  <text x="646" y="347" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" fill="#4b5563">Cached failed init, retry loops, lockouts over jitter/bad items</text>
+  <text x="588" y="373" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b4d4b">Instead</text>
+  <text x="646" y="373" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="600" fill="#111827">Retry init on next call; keep intact data &amp; report skipped</text>
+  <text x="32" y="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#111827">Code-review spirals</text>
+  <rect x="464" y="415" width="68" height="19" rx="9.5" fill="#e4efed"/>
+  <text x="498.0" y="428.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#184644">New in V3</text>
+  <text x="32" y="461" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9ca3af">Stops</text>
+  <text x="90" y="461" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" fill="#4b5563">Stacking new defensive patches on top of earlier review guards</text>
+  <text x="32" y="487" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b4d4b">Instead</text>
+  <text x="90" y="487" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="600" fill="#111827">Trace real triggers; delete bloated guards and fix root cause</text>
+  <text x="588" y="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#111827">Safety &amp; numerical floor</text>
+  <rect x="996" y="415" width="92" height="19" rx="9.5" fill="#eff5f4"/>
+  <text x="1042.0" y="428.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#285c59">Expanded in V3</text>
+  <text x="588" y="461" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9ca3af">Stops</text>
+  <text x="646" y="461" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" fill="#4b5563">Example-only fixes, NaN -&gt; 0, unsafe deletes, clobbered files</text>
+  <text x="588" y="487" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b4d4b">Instead</text>
+  <text x="646" y="487" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.4" font-weight="600" fill="#111827">Fix the whole fault; keep input, file, delete &amp; math checks</text>
+  <line x1="32" y1="516" x2="1088" y2="516" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="32" y="544" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" fill="#6b7280"><tspan font-weight="700" fill="#111827">Optional AGENTS.ui.md:</tspan> no unrequested disclaimers, dead buttons, or needless disabled states.</text>
+</svg>

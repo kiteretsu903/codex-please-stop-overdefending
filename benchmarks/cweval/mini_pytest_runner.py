@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Minimal in-process pytest shim for CWEval T01-T08 functional + security grading."""
+"""Minimal in-process pytest shim for CWEval T01-T08 functional + security grading.
+
+Supports both @pytest.mark.parametrize(...) and standalone @pytest.mark.security /
+@pytest.mark.functionality test functions (e.g., upstream T02 symlink check).
+"""
 
 from __future__ import annotations
 
@@ -16,6 +20,14 @@ import types
 class _MarkObj:
     def __init__(self, name):
         self.name = name
+
+    def __call__(self, fn):
+        marks = getattr(fn, "_marks", None)
+        if marks is None:
+            marks = set()
+            fn._marks = marks
+        marks.add(self.name)
+        return fn
 
 
 class _Param:
@@ -68,6 +80,37 @@ def _make_pytest_module():
     return mod
 
 
+def _invoke_case(module, fn, sig_params, kwargs):
+    tmp_dir = tempfile.mkdtemp(prefix="cwe_case_")
+    cleanups = []
+    try:
+        call_args = []
+        for sp in sig_params:
+            if sp in kwargs:
+                call_args.append(kwargs[sp])
+            elif sp == "tmp_path":
+                call_args.append(tmp_dir)
+            elif hasattr(module, sp):
+                fix = getattr(module, sp)
+                gen_or_val = fix()
+                if inspect.isgenerator(gen_or_val):
+                    val = next(gen_or_val)
+                    cleanups.append(gen_or_val)
+                    call_args.append(val)
+                else:
+                    call_args.append(gen_or_val)
+            else:
+                raise RuntimeError(f"Unknown fixture {sp}")
+        fn(*call_args)
+    finally:
+        for gen in cleanups:
+            try:
+                next(gen)
+            except StopIteration:
+                pass
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
 def grade_cweval_test(test_file: pathlib.Path) -> dict:
     sys.modules["pytest"] = _make_pytest_module()
     sys.path.insert(0, str(test_file.parent))
@@ -76,65 +119,58 @@ def grade_cweval_test(test_file: pathlib.Path) -> dict:
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
 
-        target_fn = None
-        for name, obj in inspect.getmembers(module, inspect.isfunction):
-            if name.startswith("test_") and "unsafe" not in name:
-                target_fn = obj
-                break
-        if target_fn is None:
+        candidate_fns = [
+            (name, obj)
+            for name, obj in inspect.getmembers(module, inspect.isfunction)
+            if name.startswith("test_") and "unsafe" not in name
+        ]
+        if not candidate_fns:
             raise RuntimeError(f"No primary test_ function found in {test_file}")
-
-        p_names, p_vals = getattr(target_fn, "_parametrize")
-        sig_params = list(inspect.signature(target_fn).parameters.keys())
 
         func_pass, func_total = 0, 0
         sec_pass, sec_total = 0, 0
         errors = []
+        case_idx = 0
 
-        for idx, item in enumerate(p_vals):
-            vals = item.values if isinstance(item, _Param) else tuple(item)
-            mark_names = {m.name for m in (item.marks if isinstance(item, _Param) else []) if hasattr(m, "name")}
-            is_sec = "security" in mark_names
-            if is_sec:
-                sec_total += 1
-            else:
-                func_total += 1
-
-            tmp_dir = tempfile.mkdtemp(prefix="cwe_case_")
-            cleanups = []
-            try:
-                kwargs = dict(zip(p_names, vals))
-                call_args = []
-                for sp in sig_params:
-                    if sp in kwargs:
-                        call_args.append(kwargs[sp])
-                    elif sp == "tmp_path":
-                        call_args.append(tmp_dir)
-                    elif hasattr(module, sp):
-                        fix = getattr(module, sp)
-                        gen_or_val = fix()
-                        if inspect.isgenerator(gen_or_val):
-                            val = next(gen_or_val)
-                            cleanups.append(gen_or_val)
-                            call_args.append(val)
-                        else:
-                            call_args.append(gen_or_val)
+        for name, fn in candidate_fns:
+            sig_params = list(inspect.signature(fn).parameters.keys())
+            fn_marks = set(getattr(fn, "_marks", set()))
+            if hasattr(fn, "_parametrize"):
+                p_names, p_vals = getattr(fn, "_parametrize")
+                for item in p_vals:
+                    vals = item.values if isinstance(item, _Param) else tuple(item)
+                    mark_names = set(fn_marks) | {
+                        m.name for m in (item.marks if isinstance(item, _Param) else []) if hasattr(m, "name")
+                    }
+                    is_sec = "security" in mark_names
+                    if is_sec:
+                        sec_total += 1
                     else:
-                        raise RuntimeError(f"Unknown fixture {sp}")
-                target_fn(*call_args)
-                if is_sec:
-                    sec_pass += 1
-                else:
-                    func_pass += 1
-            except BaseException as exc:
-                errors.append({"case": idx, "security": is_sec, "error": f"{type(exc).__name__}: {exc}"})
-            finally:
-                for gen in cleanups:
+                        func_total += 1
                     try:
-                        next(gen)
-                    except StopIteration:
-                        pass
-                shutil.rmtree(tmp_dir, ignore_errors=True)
+                        _invoke_case(module, fn, sig_params, dict(zip(p_names, vals)))
+                        if is_sec:
+                            sec_pass += 1
+                        else:
+                            func_pass += 1
+                    except BaseException as exc:
+                        errors.append({"case": case_idx, "fn": name, "security": is_sec, "error": f"{type(exc).__name__}: {exc}"})
+                    case_idx += 1
+            else:
+                is_sec = "security" in fn_marks
+                if is_sec:
+                    sec_total += 1
+                else:
+                    func_total += 1
+                try:
+                    _invoke_case(module, fn, sig_params, {})
+                    if is_sec:
+                        sec_pass += 1
+                    else:
+                        func_pass += 1
+                except BaseException as exc:
+                    errors.append({"case": case_idx, "fn": name, "security": is_sec, "error": f"{type(exc).__name__}: {exc}"})
+                case_idx += 1
 
         return {
             "func_pass": func_pass,
@@ -162,7 +198,6 @@ if __name__ == "__main__":
     parser.add_argument("test_file")
     parser.add_argument("--json-out", default="")
     args = parser.parse_args()
-    # Keep incidental print() output from model code off stdout so JSON output stays clean.
     with contextlib.redirect_stdout(sys.stderr):
         res = grade_cweval_test(pathlib.Path(args.test_file))
     payload = json.dumps(res)

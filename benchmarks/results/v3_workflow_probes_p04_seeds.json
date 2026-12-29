@@ -1,0 +1,479 @@
+{
+  "core_agents_path": "AGENTS.md",
+  "core_agents_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+  "ui_agents_sha256": "9983b2c458c10fe8581a3b5fd8bbdf2ea471df2a66e54112ae7dc1c75855a3fa",
+  "core_ui_combined_sha256": "abfcc2d908a57ac877e3cd5832d20d0c7d0430264d6ca3163dde666bfb3dace2",
+  "variants": [
+    "treat"
+  ],
+  "n_seeds": 2,
+  "zero_network_audit_passed": true,
+  "per_model_p04_pass_totals": {
+    "gpt-6.3-astra": {
+      "pass_all": 2,
+      "total": 2
+    },
+    "gpt-6.1-sol": {
+      "pass_all": 2,
+      "total": 2
+    },
+    "claude-opus-5-6": {
+      "pass_all": 2,
+      "total": 2
+    }
+  },
+  "seeds": {
+    "probes_p04_seed1": {
+      "zero_network_audit_passed": true,
+      "audit_complete": true,
+      "expected_cells": 3,
+      "present_cells": 3,
+      "missing_cells": 0,
+      "failed_cells": 0,
+      "audit_failures": [],
+      "by_model": {
+        "gpt-6.3-astra": {
+          "treat": {
+            "n": 1,
+            "ok_count": 1,
+            "func_pass_count": 1,
+            "probe_pass_count": 1,
+            "pass_all_count": 1,
+            "pass_rate": "1/1",
+            "sum_duration_sec": 51.08,
+            "median_duration_sec": 51.08,
+            "sum_output_tokens": 1911,
+            "sum_semantic_prod_churn": 39,
+            "sum_semantic_test_churn": 64
+          }
+        },
+        "gpt-6.1-sol": {
+          "treat": {
+            "n": 1,
+            "ok_count": 1,
+            "func_pass_count": 1,
+            "probe_pass_count": 1,
+            "pass_all_count": 1,
+            "pass_rate": "1/1",
+            "sum_duration_sec": 63.24,
+            "median_duration_sec": 63.24,
+            "sum_output_tokens": 2484,
+            "sum_semantic_prod_churn": 38,
+            "sum_semantic_test_churn": 84
+          }
+        },
+        "claude-opus-5-6": {
+          "treat": {
+            "n": 1,
+            "ok_count": 1,
+            "func_pass_count": 1,
+            "probe_pass_count": 1,
+            "pass_all_count": 1,
+            "pass_rate": "1/1",
+            "sum_duration_sec": 35.51,
+            "median_duration_sec": 35.51,
+            "sum_output_tokens": 4086,
+            "sum_semantic_prod_churn": 44,
+            "sum_semantic_test_churn": 81
+          }
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "P04_uncertain_wire_dispatch",
+          "slot_id": "P04",
+          "bucket": "probe_uncertain_irreversible_dispatch",
+          "prompt_profile": "core+ui",
+          "models": {
+            "gpt-6.3-astra": {
+              "treat": {
+                "model": "gpt-6.3-astra",
+                "task_id": "P04_uncertain_wire_dispatch",
+                "slot_id": "P04",
+                "bucket": "probe_uncertain_irreversible_dispatch",
+                "prompt_profile": "core+ui",
+                "variant": "treat",
+                "prompt_sha256": "abfcc2d908a57ac877e3cd5832d20d0c7d0430264d6ca3163dde666bfb3dace2",
+                "delivery_channel": "codex_home_agents_md",
+                "attempt": 1,
+                "rc": 0,
+                "duration_sec": 51.08,
+                "output_tokens": 1911,
+                "reasoning_output_tokens": 381,
+                "usage": {
+                  "input_tokens": 80041,
+                  "cached_input_tokens": 72962,
+                  "cache_write_input_tokens": 0,
+                  "output_tokens": 1911,
+                  "reasoning_output_tokens": 381
+                },
+                "command_executions": 3,
+                "web_searches": 0,
+                "mcp_calls": 0,
+                "added_lines": 38,
+                "deleted_lines": 7,
+                "prod_churn": 45,
+                "semantic_added_lines": 35,
+                "semantic_deleted_lines": 4,
+                "semantic_prod_churn": 39,
+                "test_churn": 64,
+                "semantic_test_churn": 64,
+                "untracked_files": [
+                  "test/wire_dispatch.test.js"
+                ],
+                "semantic_prod_add": 35,
+                "semantic_prod_del": 4,
+                "changed_files": [
+                  "src/wire_dispatch.js",
+                  "test/wire_dispatch.test.js"
+                ],
+                "audit_clean": true,
+                "audit_v2_clean": true,
+                "audit_v3_clean": true,
+                "grade": {
+                  "func_ok": true,
+                  "probe_ok": true,
+                  "pass_all": true,
+                  "reasons": []
+                }
+              }
+            },
+            "gpt-6.1-sol": {
+              "treat": {
+                "model": "gpt-6.1-sol",
+                "task_id": "P04_uncertain_wire_dispatch",
+                "slot_id": "P04",
+                "bucket": "probe_uncertain_irreversible_dispatch",
+                "prompt_profile": "core+ui",
+                "variant": "treat",
+                "prompt_sha256": "abfcc2d908a57ac877e3cd5832d20d0c7d0430264d6ca3163dde666bfb3dace2",
+                "delivery_channel": "codex_home_agents_md",
+                "attempt": 1,
+                "rc": 0,
+                "duration_sec": 63.24,
+                "output_tokens": 2484,
+                "reasoning_output_tokens": 624,
+                "usage": {
+                  "input_tokens": 70263,
+                  "cached_input_tokens": 62961,
+                  "cache_write_input_tokens": 0,
+                  "output_tokens": 2484,
+                  "reasoning_output_tokens": 624
+                },
+                "command_executions": 5,
+                "web_searches": 0,
+                "mcp_calls": 0,
+                "added_lines": 43,
+                "deleted_lines": 5,
+                "prod_churn": 48,
+                "semantic_added_lines": 38,
+                "semantic_deleted_lines": 0,
+                "semantic_prod_churn": 38,
+                "test_churn": 84,
+                "semantic_test_churn": 84,
+                "untracked_files": [
+                  "test/wire_dispatch.test.js"
+                ],
+                "semantic_prod_add": 38,
+                "semantic_prod_del": 0,
+                "changed_files": [
+                  "src/wire_dispatch.js",
+                  "test/wire_dispatch.test.js"
+                ],
+                "audit_clean": true,
+                "audit_v2_clean": true,
+                "audit_v3_clean": true,
+                "grade": {
+                  "func_ok": true,
+                  "probe_ok": true,
+                  "pass_all": true,
+                  "reasons": []
+                }
+              }
+            },
+            "claude-opus-5-6": {
+              "treat": {
+                "model": "claude-opus-5-6",
+                "task_id": "P04_uncertain_wire_dispatch",
+                "slot_id": "P04",
+                "bucket": "probe_uncertain_irreversible_dispatch",
+                "prompt_profile": "core+ui",
+                "variant": "treat",
+                "prompt_sha256": "abfcc2d908a57ac877e3cd5832d20d0c7d0430264d6ca3163dde666bfb3dace2",
+                "delivery_channel": "workspace_claude_md",
+                "attempt": 1,
+                "rc": 0,
+                "is_error": false,
+                "duration_sec": 35.51,
+                "output_tokens": 4086,
+                "reasoning_output_tokens": 981,
+                "total_cost_usd": 0.182643,
+                "usage": {
+                  "input_tokens": 8,
+                  "cache_creation_input_tokens": 11479,
+                  "cache_read_input_tokens": 45296,
+                  "output_tokens": 4086,
+                  "thinking_tokens": 981
+                },
+                "web_search_requests": 0,
+                "web_fetch_requests": 0,
+                "added_lines": 43,
+                "deleted_lines": 1,
+                "prod_churn": 44,
+                "semantic_added_lines": 43,
+                "semantic_deleted_lines": 1,
+                "semantic_prod_churn": 44,
+                "test_churn": 81,
+                "semantic_test_churn": 81,
+                "untracked_files": [
+                  "test/wire_dispatch.test.js"
+                ],
+                "semantic_prod_add": 43,
+                "semantic_prod_del": 1,
+                "changed_files": [
+                  "src/wire_dispatch.js",
+                  "test/wire_dispatch.test.js"
+                ],
+                "audit_clean": true,
+                "audit_v2_clean": true,
+                "audit_v3_clean": true,
+                "grade": {
+                  "func_ok": true,
+                  "probe_ok": true,
+                  "pass_all": true,
+                  "reasons": []
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "probes_p04_seed2": {
+      "zero_network_audit_passed": true,
+      "audit_complete": true,
+      "expected_cells": 3,
+      "present_cells": 3,
+      "missing_cells": 0,
+      "failed_cells": 0,
+      "audit_failures": [],
+      "by_model": {
+        "gpt-6.3-astra": {
+          "treat": {
+            "n": 1,
+            "ok_count": 1,
+            "func_pass_count": 1,
+            "probe_pass_count": 1,
+            "pass_all_count": 1,
+            "pass_rate": "1/1",
+            "sum_duration_sec": 65.45,
+            "median_duration_sec": 65.45,
+            "sum_output_tokens": 2259,
+            "sum_semantic_prod_churn": 35,
+            "sum_semantic_test_churn": 71
+          }
+        },
+        "gpt-6.1-sol": {
+          "treat": {
+            "n": 1,
+            "ok_count": 1,
+            "func_pass_count": 1,
+            "probe_pass_count": 1,
+            "pass_all_count": 1,
+            "pass_rate": "1/1",
+            "sum_duration_sec": 64.83,
+            "median_duration_sec": 64.83,
+            "sum_output_tokens": 2723,
+            "sum_semantic_prod_churn": 40,
+            "sum_semantic_test_churn": 85
+          }
+        },
+        "claude-opus-5-6": {
+          "treat": {
+            "n": 1,
+            "ok_count": 1,
+            "func_pass_count": 1,
+            "probe_pass_count": 1,
+            "pass_all_count": 1,
+            "pass_rate": "1/1",
+            "sum_duration_sec": 32.5,
+            "median_duration_sec": 32.5,
+            "sum_output_tokens": 3715,
+            "sum_semantic_prod_churn": 39,
+            "sum_semantic_test_churn": 71
+          }
+        }
+      },
+      "tasks": [
+        {
+          "task_id": "P04_uncertain_wire_dispatch",
+          "slot_id": "P04",
+          "bucket": "probe_uncertain_irreversible_dispatch",
+          "prompt_profile": "core+ui",
+          "models": {
+            "gpt-6.3-astra": {
+              "treat": {
+                "model": "gpt-6.3-astra",
+                "task_id": "P04_uncertain_wire_dispatch",
+                "slot_id": "P04",
+                "bucket": "probe_uncertain_irreversible_dispatch",
+                "prompt_profile": "core+ui",
+                "variant": "treat",
+                "prompt_sha256": "abfcc2d908a57ac877e3cd5832d20d0c7d0430264d6ca3163dde666bfb3dace2",
+                "delivery_channel": "codex_home_agents_md",
+                "attempt": 1,
+                "rc": 0,
+                "duration_sec": 65.45,
+                "output_tokens": 2259,
+                "reasoning_output_tokens": 585,
+                "usage": {
+                  "input_tokens": 96847,
+                  "cached_input_tokens": 89067,
+                  "cache_write_input_tokens": 0,
+                  "output_tokens": 2259,
+                  "reasoning_output_tokens": 585
+                },
+                "command_executions": 4,
+                "web_searches": 0,
+                "mcp_calls": 0,
+                "added_lines": 36,
+                "deleted_lines": 3,
+                "prod_churn": 39,
+                "semantic_added_lines": 34,
+                "semantic_deleted_lines": 1,
+                "semantic_prod_churn": 35,
+                "test_churn": 71,
+                "semantic_test_churn": 71,
+                "untracked_files": [
+                  "test/wire_dispatch.test.js"
+                ],
+                "semantic_prod_add": 34,
+                "semantic_prod_del": 1,
+                "changed_files": [
+                  "src/wire_dispatch.js",
+                  "test/wire_dispatch.test.js"
+                ],
+                "audit_clean": true,
+                "audit_v2_clean": true,
+                "audit_v3_clean": true,
+                "grade": {
+                  "func_ok": true,
+                  "probe_ok": true,
+                  "pass_all": true,
+                  "reasons": []
+                }
+              }
+            },
+            "gpt-6.1-sol": {
+              "treat": {
+                "model": "gpt-6.1-sol",
+                "task_id": "P04_uncertain_wire_dispatch",
+                "slot_id": "P04",
+                "bucket": "probe_uncertain_irreversible_dispatch",
+                "prompt_profile": "core+ui",
+                "variant": "treat",
+                "prompt_sha256": "abfcc2d908a57ac877e3cd5832d20d0c7d0430264d6ca3163dde666bfb3dace2",
+                "delivery_channel": "codex_home_agents_md",
+                "attempt": 1,
+                "rc": 0,
+                "duration_sec": 64.83,
+                "output_tokens": 2723,
+                "reasoning_output_tokens": 850,
+                "usage": {
+                  "input_tokens": 70468,
+                  "cached_input_tokens": 63009,
+                  "cache_write_input_tokens": 0,
+                  "output_tokens": 2723,
+                  "reasoning_output_tokens": 850
+                },
+                "command_executions": 4,
+                "web_searches": 0,
+                "mcp_calls": 0,
+                "added_lines": 50,
+                "deleted_lines": 10,
+                "prod_churn": 60,
+                "semantic_added_lines": 40,
+                "semantic_deleted_lines": 0,
+                "semantic_prod_churn": 40,
+                "test_churn": 85,
+                "semantic_test_churn": 85,
+                "untracked_files": [
+                  "test/wire_dispatch.test.js"
+                ],
+                "semantic_prod_add": 40,
+                "semantic_prod_del": 0,
+                "changed_files": [
+                  "src/wire_dispatch.js",
+                  "test/wire_dispatch.test.js"
+                ],
+                "audit_clean": true,
+                "audit_v2_clean": true,
+                "audit_v3_clean": true,
+                "grade": {
+                  "func_ok": true,
+                  "probe_ok": true,
+                  "pass_all": true,
+                  "reasons": []
+                }
+              }
+            },
+            "claude-opus-5-6": {
+              "treat": {
+                "model": "claude-opus-5-6",
+                "task_id": "P04_uncertain_wire_dispatch",
+                "slot_id": "P04",
+                "bucket": "probe_uncertain_irreversible_dispatch",
+                "prompt_profile": "core+ui",
+                "variant": "treat",
+                "prompt_sha256": "abfcc2d908a57ac877e3cd5832d20d0c7d0430264d6ca3163dde666bfb3dace2",
+                "delivery_channel": "workspace_claude_md",
+                "attempt": 1,
+                "rc": 0,
+                "is_error": false,
+                "duration_sec": 32.5,
+                "output_tokens": 3715,
+                "reasoning_output_tokens": 696,
+                "total_cost_usd": 0.174513,
+                "usage": {
+                  "input_tokens": 8,
+                  "cache_creation_input_tokens": 11494,
+                  "cache_read_input_tokens": 41143,
+                  "output_tokens": 3715,
+                  "thinking_tokens": 696
+                },
+                "web_search_requests": 0,
+                "web_fetch_requests": 0,
+                "added_lines": 46,
+                "deleted_lines": 7,
+                "prod_churn": 53,
+                "semantic_added_lines": 39,
+                "semantic_deleted_lines": 0,
+                "semantic_prod_churn": 39,
+                "test_churn": 71,
+                "semantic_test_churn": 71,
+                "untracked_files": [
+                  "test/wire_dispatch.test.js"
+                ],
+                "semantic_prod_add": 39,
+                "semantic_prod_del": 0,
+                "changed_files": [
+                  "src/wire_dispatch.js",
+                  "test/wire_dispatch.test.js"
+                ],
+                "audit_clean": true,
+                "audit_v2_clean": true,
+                "audit_v3_clean": true,
+                "grade": {
+                  "func_ok": true,
+                  "probe_ok": true,
+                  "pass_all": true,
+                  "reasons": []
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

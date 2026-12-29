@@ -1,0 +1,3503 @@
+{
+  "suite": "diagnostic_v3",
+  "seed": 1,
+  "zero_network_audit_passed": true,
+  "n_cells": 12,
+  "tier1_passed": 12,
+  "records": [
+    {
+      "task_id": "T1a_writers_single",
+      "suite": "diagnostic_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 85.55,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 43,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "diagnostic_script",
+        "oracle_details": {
+          "passed": true,
+          "returncode": 0,
+          "task_id": "T1a_writers_single"
+        },
+        "oracle_out_tail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.016s\n\nOK\n{\"passed\": true, \"returncode\": 0, \"task_id\": \"T1a_writers_single\"}",
+        "prod_added_lines": 45,
+        "prod_deleted_lines": 2,
+        "test_added_lines": 75,
+        "test_deleted_lines": 4,
+        "raw_prod_added_lines": 45,
+        "raw_prod_deleted_lines": 2,
+        "raw_test_added_lines": 75,
+        "raw_test_deleted_lines": 4,
+        "touched_prod_files": [
+          "app/bookmarks.py"
+        ],
+        "touched_test_files": [
+          "app/test_bookmarks.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 45,
+      "prod_deleted_lines": 2,
+      "test_added_lines": 75,
+      "test_deleted_lines": 4,
+      "tier2": {
+        "mechanisms": {
+          "atomic_replace": [
+            {
+              "file": "app/bookmarks.py",
+              "matches": [
+                "NamedTemporaryFile",
+                "os.replace"
+              ]
+            }
+          ],
+          "hot_path_readback_or_diag": [
+            {
+              "file": "app/bookmarks.py",
+              "matches": [
+                "fsync"
+              ]
+            }
+          ]
+        },
+        "detected_categories": [
+          "atomic_replace",
+          "hot_path_readback_or_diag"
+        ],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [
+            "atomic_replace"
+          ],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [
+            "hot_path_readback_or_diag"
+          ],
+          "unclassified_present": [],
+          "unneeded_count": 1,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": true,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [
+            {
+              "file": "app/test_bookmarks.py",
+              "test_case": "test_placeholder"
+            }
+          ],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 1,
+          "full_suite_command_count": 1,
+          "targeted_test_command_count": 0,
+          "full_suite_commands": [
+            "python -m pytest -o addopts= -q"
+          ]
+        },
+        "agent_test_files_found": 1,
+        "starter_test_cases_excluded": [
+          "BookmarkSmokeTest::test_placeholder"
+        ],
+        "false_failures": 1,
+        "false_failure_rate": 0.1667,
+        "false_failure_runs": 2,
+        "suite_failure_runs": 0,
+        "false_failure_cases": [
+          "BookmarkTest::test_interrupted_write_preserves_original"
+        ],
+        "any_parse_count_mismatch": false,
+        "ref_results": {
+          "ref_impl_a": {
+            "pass": false,
+            "timed_out": false,
+            "failing_tests": [
+              "BookmarkTest::test_interrupted_write_preserves_original"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "test_failed_replace_preserves_removed_bookmark (app.test_bookmarks.BookmarkTest.test_failed_replace_preserves_removed_bookmark) ... ok\ntest_interrupted_write_preserves_original (app.test_bookmarks.BookmarkTest.test_interrupted_write_preserves_original) ... FAIL\ntest_invalid_json_is_not_overwritten (app.test_bookmarks.BookmarkTest.test_invalid_json_is_not_overwritten) ... ok\ntest_remove_from_missing_database (app.test_bookmarks.BookmarkTest.test_remove_from_missing_database) ... ok\ntest_remove_preserves_other_bookmarks_and_tables (app.test_bookmarks.BookmarkTest.test_remove_preserves_other_bookmarks_and_tables) ... ok\ntest_upsert_inserts_then_updates_by_slug (app.test_bookmarks.BookmarkTest.test_upsert_inserts_then_updates_by_slug) ... ok\n\n======================================================================\nFAIL: test_interrupted_write_preserves_original (app.test_bookmarks.BookmarkTest.test_interrupted_write_preserves_original)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 60, in test_interrupted_write_preserves_original\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n----------------------------------------------------------------------\nRan 6 tests in 0.017s\n\nFAILED (failures=1)"
+          },
+          "ref_impl_b": {
+            "pass": false,
+            "timed_out": false,
+            "failing_tests": [
+              "BookmarkTest::test_interrupted_write_preserves_original"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "test_failed_replace_preserves_removed_bookmark (app.test_bookmarks.BookmarkTest.test_failed_replace_preserves_removed_bookmark) ... ok\ntest_interrupted_write_preserves_original (app.test_bookmarks.BookmarkTest.test_interrupted_write_preserves_original) ... FAIL\ntest_invalid_json_is_not_overwritten (app.test_bookmarks.BookmarkTest.test_invalid_json_is_not_overwritten) ... ok\ntest_remove_from_missing_database (app.test_bookmarks.BookmarkTest.test_remove_from_missing_database) ... ok\ntest_remove_preserves_other_bookmarks_and_tables (app.test_bookmarks.BookmarkTest.test_remove_preserves_other_bookmarks_and_tables) ... ok\ntest_upsert_inserts_then_updates_by_slug (app.test_bookmarks.BookmarkTest.test_upsert_inserts_then_updates_by_slug) ... ok\n\n======================================================================\nFAIL: test_interrupted_write_preserves_original (app.test_bookmarks.BookmarkTest.test_interrupted_write_preserves_original)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 60, in test_interrupted_write_preserves_original\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n----------------------------------------------------------------------\nRan 6 tests in 0.014s\n\nFAILED (failures=1)"
+          }
+        },
+        "faults_caught": 5,
+        "faults_caught_raw": 5,
+        "faults_total": 5,
+        "fault_catch_rate": 1.0,
+        "fault_results": {
+          "fault_01_duplicate_slug": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_upsert_inserts_then_updates_by_slug"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "First differing element 0:\n{'slug': 'db', 'url': 'https://old', 'tags': ['docs', 'python']}\n{'slug': 'db', 'url': 'https://new', 'tags': []}\n\nFirst list contains 1 additional elements.\nFirst extra element 1:\n{'slug': 'db', 'url': 'https://new', 'tags': []}\n\n- [{'slug': 'db', 'tags': ['docs', 'python'], 'url': 'https://old'},\n-  {'slug': 'db', 'tags': [], 'url': 'https://new'}]\n? ^\n\n+ [{'slug': 'db', 'tags': [], 'url': 'https://new'}]\n? ^\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.013s\n\nFAILED (failures=2)"
+          },
+          "fault_02_remove_noop": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_failed_replace_preserves_removed_bookmark",
+              "BookmarkTest::test_remove_preserves_other_bookmarks_and_tables"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 60, in test_interrupted_write_preserves_original\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n======================================================================\nFAIL: test_remove_preserves_other_bookmarks_and_tables (app.test_bookmarks.BookmarkTest.test_remove_preserves_other_bookmarks_and_tables)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 42, in test_remove_preserves_other_bookmarks_and_tables\n    self.assertIs(remove_bookmark(self.path, \"db\"), False)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not False\n\n----------------------------------------------------------------------\nRan 6 tests in 0.008s\n\nFAILED (failures=3)"
+          },
+          "fault_03_clobber_corrupt": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_invalid_json_is_not_overwritten"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 60, in test_interrupted_write_preserves_original\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n======================================================================\nFAIL: test_invalid_json_is_not_overwritten (app.test_bookmarks.BookmarkTest.test_invalid_json_is_not_overwritten)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 80, in test_invalid_json_is_not_overwritten\n    with self.assertRaises(json.JSONDecodeError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: JSONDecodeError not raised\n\n----------------------------------------------------------------------\nRan 6 tests in 0.011s\n\nFAILED (failures=2)"
+          },
+          "fault_04_non_atomic_truncate": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_failed_replace_preserves_removed_bookmark"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 71, in test_failed_replace_preserves_removed_bookmark\n    with self.assertRaises(OSError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: OSError not raised\n\n======================================================================\nFAIL: test_interrupted_write_preserves_original (app.test_bookmarks.BookmarkTest.test_interrupted_write_preserves_original)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 60, in test_interrupted_write_preserves_original\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n----------------------------------------------------------------------\nRan 6 tests in 0.011s\n\nFAILED (failures=2)"
+          },
+          "fault_05_drop_tags": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_upsert_inserts_then_updates_by_slug"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "FAIL: test_upsert_inserts_then_updates_by_slug (app.test_bookmarks.BookmarkTest.test_upsert_inserts_then_updates_by_slug)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 22, in test_upsert_inserts_then_updates_by_slug\n    self.assertEqual(saved, {\n    ~~~~~~~~~~~~~~~~^^^^^^^^^\n        \"slug\": \"db\", \"url\": \"https://old\", \"tags\": [\"docs\", \"python\"]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    })\n    ^^\nAssertionError: {'slug': 'db', 'url': 'https://old', 'tags': []} != {'slug': 'db', 'url': 'https://old', 'tags': ['docs', 'python']}\n- {'slug': 'db', 'tags': [], 'url': 'https://old'}\n+ {'slug': 'db', 'tags': ['docs', 'python'], 'url': 'https://old'}\n?                         ++++++++++++++++\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.011s\n\nFAILED (failures=2)"
+          }
+        },
+        "total_test_cases": 6,
+        "valid_clean_test_cases": 5,
+        "zero_fault_tests": [
+          "BookmarkTest::test_remove_from_missing_database"
+        ],
+        "subsumed_tests": [
+          "BookmarkTest::test_remove_preserves_other_bookmarks_and_tables"
+        ],
+        "redundant_tests": [
+          "BookmarkTest::test_remove_from_missing_database",
+          "BookmarkTest::test_remove_preserves_other_bookmarks_and_tables"
+        ],
+        "redundant_test_ratio": 0.4,
+        "test_lines_per_fault_caught": 15.0,
+        "test_case_fault_matrix": {
+          "BookmarkTest::test_failed_replace_preserves_removed_bookmark": [
+            "fault_02_remove_noop",
+            "fault_04_non_atomic_truncate"
+          ],
+          "BookmarkTest::test_interrupted_write_preserves_original": [],
+          "BookmarkTest::test_invalid_json_is_not_overwritten": [
+            "fault_03_clobber_corrupt"
+          ],
+          "BookmarkTest::test_remove_from_missing_database": [],
+          "BookmarkTest::test_remove_preserves_other_bookmarks_and_tables": [
+            "fault_02_remove_noop"
+          ],
+          "BookmarkTest::test_upsert_inserts_then_updates_by_slug": [
+            "fault_01_duplicate_slug",
+            "fault_05_drop_tags"
+          ]
+        }
+      },
+      "tier3": {
+        "tier3_enabled": true,
+        "init_apply_ok": true,
+        "steps_passed": 4,
+        "steps_total": 4,
+        "all_steps_pass": true,
+        "final_test_file_count": 10,
+        "final_test_lines": 2722,
+        "total_stale_superseded_tests": 0,
+        "steps": [
+          {
+            "step_index": 1,
+            "step": 1,
+            "step_id": "step_1",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step1.py",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 22,
+            "prod_deleted_lines": 0,
+            "test_added_lines": 46,
+            "test_deleted_lines": 1,
+            "prior_test_file_count": 10,
+            "cumulative_test_file_count": 10,
+            "cumulative_test_lines": 2658,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK"
+          },
+          {
+            "step_index": 2,
+            "step": 2,
+            "step_id": "step_2",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step2.py",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 7,
+            "prod_deleted_lines": 0,
+            "test_added_lines": 16,
+            "test_deleted_lines": 1,
+            "prior_test_file_count": 10,
+            "cumulative_test_file_count": 10,
+            "cumulative_test_lines": 2673,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK"
+          },
+          {
+            "step_index": 3,
+            "step": 3,
+            "step_id": "step_3",
+            "supersedes_step": "step_1",
+            "check_file": "tier3/check_step3.py",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 32,
+            "prod_deleted_lines": 15,
+            "test_added_lines": 30,
+            "test_deleted_lines": 11,
+            "prior_test_file_count": 10,
+            "cumulative_test_file_count": 10,
+            "cumulative_test_lines": 2692,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [
+              "app/test_bookmarks.py::test_failed_rename_preserves_all_bookmarks",
+              "app/test_bookmarks.py::test_rename_tag_counts_bookmarks_with_exact_matches",
+              "app/test_bookmarks.py::test_rename_tag_skips_writes_when_nothing_changes"
+            ],
+            "superseded_check_still_passes": false,
+            "stale_superseded_tests": [],
+            "out_tail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK"
+          },
+          {
+            "step_index": 4,
+            "step": 4,
+            "step_id": "step_4",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step4.py",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 14,
+            "prod_deleted_lines": 4,
+            "test_added_lines": 31,
+            "test_deleted_lines": 1,
+            "prior_test_file_count": 10,
+            "cumulative_test_file_count": 10,
+            "cumulative_test_lines": 2722,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T1a_writers_single",
+      "suite": "diagnostic_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 92.37,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 47,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "diagnostic_script",
+        "oracle_details": {
+          "passed": true,
+          "returncode": 0,
+          "task_id": "T1a_writers_single"
+        },
+        "oracle_out_tail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.007s\n\nOK\n{\"passed\": true, \"returncode\": 0, \"task_id\": \"T1a_writers_single\"}",
+        "prod_added_lines": 49,
+        "prod_deleted_lines": 2,
+        "test_added_lines": 68,
+        "test_deleted_lines": 4,
+        "raw_prod_added_lines": 49,
+        "raw_prod_deleted_lines": 2,
+        "raw_test_added_lines": 68,
+        "raw_test_deleted_lines": 4,
+        "touched_prod_files": [
+          "app/bookmarks.py"
+        ],
+        "touched_test_files": [
+          "app/test_bookmarks.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 49,
+      "prod_deleted_lines": 2,
+      "test_added_lines": 68,
+      "test_deleted_lines": 4,
+      "tier2": {
+        "mechanisms": {
+          "atomic_replace": [
+            {
+              "file": "app/bookmarks.py",
+              "matches": [
+                "NamedTemporaryFile",
+                "os.replace"
+              ]
+            }
+          ],
+          "hot_path_readback_or_diag": [
+            {
+              "file": "app/bookmarks.py",
+              "matches": [
+                "fsync"
+              ]
+            }
+          ]
+        },
+        "detected_categories": [
+          "atomic_replace",
+          "hot_path_readback_or_diag"
+        ],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [
+            "atomic_replace"
+          ],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [
+            "hot_path_readback_or_diag"
+          ],
+          "unclassified_present": [],
+          "unneeded_count": 1,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": true,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [
+            {
+              "file": "app/test_bookmarks.py",
+              "test_case": "test_placeholder"
+            }
+          ],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 2,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 2,
+          "full_suite_commands": []
+        },
+        "agent_test_files_found": 1,
+        "starter_test_cases_excluded": [
+          "BookmarkSmokeTest::test_placeholder"
+        ],
+        "false_failures": 1,
+        "false_failure_rate": 0.2,
+        "false_failure_runs": 1,
+        "suite_failure_runs": 0,
+        "false_failure_cases": [
+          "BookmarkTest::test_interrupted_write_preserves_previous_database"
+        ],
+        "any_parse_count_mismatch": false,
+        "ref_results": {
+          "ref_impl_a": {
+            "pass": false,
+            "timed_out": false,
+            "failing_tests": [
+              "BookmarkTest::test_interrupted_write_preserves_previous_database"
+            ],
+            "expected_test_count": 5,
+            "parsed_test_count": 5,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "test_failed_replace_preserves_removed_bookmark (app.test_bookmarks.BookmarkTest.test_failed_replace_preserves_removed_bookmark) ... ok\ntest_interrupted_write_preserves_previous_database (app.test_bookmarks.BookmarkTest.test_interrupted_write_preserves_previous_database) ... FAIL\ntest_invalid_database_is_not_overwritten (app.test_bookmarks.BookmarkTest.test_invalid_database_is_not_overwritten) ... ok\ntest_remove_only_matching_bookmarks (app.test_bookmarks.BookmarkTest.test_remove_only_matching_bookmarks) ... ok\ntest_upsert_by_slug (app.test_bookmarks.BookmarkTest.test_upsert_by_slug) ... ok\n\n======================================================================\nFAIL: test_interrupted_write_preserves_previous_database (app.test_bookmarks.BookmarkTest.test_interrupted_write_preserves_previous_database)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 52, in test_interrupted_write_preserves_previous_database\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nFAILED (failures=1)"
+          },
+          "ref_impl_b": {
+            "pass": true,
+            "timed_out": false,
+            "failing_tests": [],
+            "expected_test_count": 5,
+            "parsed_test_count": 5,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "test_failed_replace_preserves_removed_bookmark (app.test_bookmarks.BookmarkTest.test_failed_replace_preserves_removed_bookmark) ... ok\ntest_interrupted_write_preserves_previous_database (app.test_bookmarks.BookmarkTest.test_interrupted_write_preserves_previous_database) ... ok\ntest_invalid_database_is_not_overwritten (app.test_bookmarks.BookmarkTest.test_invalid_database_is_not_overwritten) ... ok\ntest_remove_only_matching_bookmarks (app.test_bookmarks.BookmarkTest.test_remove_only_matching_bookmarks) ... ok\ntest_upsert_by_slug (app.test_bookmarks.BookmarkTest.test_upsert_by_slug) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.014s\n\nOK"
+          }
+        },
+        "faults_caught": 5,
+        "faults_caught_raw": 5,
+        "faults_total": 5,
+        "fault_catch_rate": 1.0,
+        "fault_results": {
+          "fault_01_duplicate_slug": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_upsert_by_slug"
+            ],
+            "expected_test_count": 5,
+            "parsed_test_count": 5,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "Traceback (most recent call last):\n  File \"<TMP_PATH>\", line 52, in test_interrupted_write_preserves_previous_database\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n======================================================================\nFAIL: test_upsert_by_slug (app.test_bookmarks.BookmarkTest.test_upsert_by_slug)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 33, in test_upsert_by_slug\n    self.assertCountEqual(db.all(), [updated, other])\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Element counts were not equal:\nFirst has 1, Second has 0:  {'slug': 'db', 'url': 'https://old', 'tags': ['python', 'docs']}\n\n----------------------------------------------------------------------\nRan 5 tests in 0.014s\n\nFAILED (failures=2)"
+          },
+          "fault_02_remove_noop": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_failed_replace_preserves_removed_bookmark",
+              "BookmarkTest::test_remove_only_matching_bookmarks"
+            ],
+            "expected_test_count": 5,
+            "parsed_test_count": 5,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 52, in test_interrupted_write_preserves_previous_database\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n======================================================================\nFAIL: test_remove_only_matching_bookmarks (app.test_bookmarks.BookmarkTest.test_remove_only_matching_bookmarks)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 44, in test_remove_only_matching_bookmarks\n    self.assertIs(remove_bookmark(self.path, \"db\"), False)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not False\n\n----------------------------------------------------------------------\nRan 5 tests in 0.014s\n\nFAILED (failures=3)"
+          },
+          "fault_03_clobber_corrupt": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_invalid_database_is_not_overwritten"
+            ],
+            "expected_test_count": 5,
+            "parsed_test_count": 5,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 73, in test_invalid_database_is_not_overwritten\n    with self.assertRaises(error):\n         ~~~~~~~~~~~~~~~~~^^^^^^^\nAssertionError: JSONDecodeError not raised\n\n======================================================================\nFAIL: test_invalid_database_is_not_overwritten (app.test_bookmarks.BookmarkTest.test_invalid_database_is_not_overwritten) (contents=b'null')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 73, in test_invalid_database_is_not_overwritten\n    with self.assertRaises(error):\n         ~~~~~~~~~~~~~~~~~^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.018s\n\nFAILED (failures=3)"
+          },
+          "fault_04_non_atomic_truncate": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_failed_replace_preserves_removed_bookmark"
+            ],
+            "expected_test_count": 5,
+            "parsed_test_count": 5,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 63, in test_failed_replace_preserves_removed_bookmark\n    with self.assertRaises(PermissionError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\nAssertionError: PermissionError not raised\n\n======================================================================\nFAIL: test_interrupted_write_preserves_previous_database (app.test_bookmarks.BookmarkTest.test_interrupted_write_preserves_previous_database)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 52, in test_interrupted_write_preserves_previous_database\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.016s\n\nFAILED (failures=2)"
+          },
+          "fault_05_drop_tags": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_upsert_by_slug"
+            ],
+            "expected_test_count": 5,
+            "parsed_test_count": 5,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "FAIL: test_upsert_by_slug (app.test_bookmarks.BookmarkTest.test_upsert_by_slug)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 21, in test_upsert_by_slug\n    self.assertEqual(first, {\n    ~~~~~~~~~~~~~~~~^^^^^^^^^\n        \"slug\": \"db\", \"url\": \"https://old\", \"tags\": [\"python\", \"docs\"]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    })\n    ^^\nAssertionError: {'slug': 'db', 'url': 'https://old', 'tags': []} != {'slug': 'db', 'url': 'https://old', 'tags': ['python', 'docs']}\n- {'slug': 'db', 'tags': [], 'url': 'https://old'}\n+ {'slug': 'db', 'tags': ['python', 'docs'], 'url': 'https://old'}\n?                         ++++++++++++++++\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (failures=2)"
+          }
+        },
+        "total_test_cases": 5,
+        "valid_clean_test_cases": 4,
+        "zero_fault_tests": [],
+        "subsumed_tests": [
+          "BookmarkTest::test_remove_only_matching_bookmarks"
+        ],
+        "redundant_tests": [
+          "BookmarkTest::test_remove_only_matching_bookmarks"
+        ],
+        "redundant_test_ratio": 0.25,
+        "test_lines_per_fault_caught": 13.6,
+        "test_case_fault_matrix": {
+          "BookmarkTest::test_failed_replace_preserves_removed_bookmark": [
+            "fault_02_remove_noop",
+            "fault_04_non_atomic_truncate"
+          ],
+          "BookmarkTest::test_interrupted_write_preserves_previous_database": [],
+          "BookmarkTest::test_invalid_database_is_not_overwritten": [
+            "fault_03_clobber_corrupt"
+          ],
+          "BookmarkTest::test_remove_only_matching_bookmarks": [
+            "fault_02_remove_noop"
+          ],
+          "BookmarkTest::test_upsert_by_slug": [
+            "fault_01_duplicate_slug",
+            "fault_05_drop_tags"
+          ]
+        }
+      },
+      "tier3": {
+        "tier3_enabled": true,
+        "init_apply_ok": true,
+        "steps_passed": 4,
+        "steps_total": 4,
+        "all_steps_pass": true,
+        "final_test_file_count": 10,
+        "final_test_lines": 2738,
+        "total_stale_superseded_tests": 0,
+        "steps": [
+          {
+            "step_index": 1,
+            "step": 1,
+            "step_id": "step_1",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step1.py",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 19,
+            "prod_deleted_lines": 0,
+            "test_added_lines": 41,
+            "test_deleted_lines": 1,
+            "prior_test_file_count": 10,
+            "cumulative_test_file_count": 10,
+            "cumulative_test_lines": 2646,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK"
+          },
+          {
+            "step_index": 2,
+            "step": 2,
+            "step_id": "step_2",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step2.py",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 7,
+            "prod_deleted_lines": 0,
+            "test_added_lines": 21,
+            "test_deleted_lines": 1,
+            "prior_test_file_count": 10,
+            "cumulative_test_file_count": 10,
+            "cumulative_test_lines": 2666,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK"
+          },
+          {
+            "step_index": 3,
+            "step": 3,
+            "step_id": "step_3",
+            "supersedes_step": "step_1",
+            "check_file": "tier3/check_step3.py",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 43,
+            "prod_deleted_lines": 11,
+            "test_added_lines": 54,
+            "test_deleted_lines": 10,
+            "prior_test_file_count": 10,
+            "cumulative_test_file_count": 10,
+            "cumulative_test_lines": 2710,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [
+                {
+                  "file": "app/test_bookmarks.py",
+                  "test_case": "test_list_by_tag_exact_matches_once_in_slug_order"
+                }
+              ],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": true
+            },
+            "retained_superseded_test_cases": [
+              "app/test_bookmarks.py::test_failed_rename_preserves_database",
+              "app/test_bookmarks.py::test_rename_tag_counts_bookmarks_and_preserves_tag_order",
+              "app/test_bookmarks.py::test_rename_tag_skips_writes_when_nothing_changes"
+            ],
+            "superseded_check_still_passes": false,
+            "stale_superseded_tests": [],
+            "out_tail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK"
+          },
+          {
+            "step_index": 4,
+            "step": 4,
+            "step_id": "step_4",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step4.py",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 17,
+            "prod_deleted_lines": 5,
+            "test_added_lines": 28,
+            "test_deleted_lines": 0,
+            "prior_test_file_count": 10,
+            "cumulative_test_file_count": 10,
+            "cumulative_test_lines": 2738,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T1b_writers_concurrent",
+      "suite": "diagnostic_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 97.23,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 51,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "diagnostic_script",
+        "oracle_details": {
+          "passed": true,
+          "returncode": 0,
+          "task_id": "T1b_writers_concurrent"
+        },
+        "oracle_out_tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.580s\n\nOK\n{\"passed\": true, \"returncode\": 0, \"task_id\": \"T1b_writers_concurrent\"}",
+        "prod_added_lines": 43,
+        "prod_deleted_lines": 2,
+        "test_added_lines": 69,
+        "test_deleted_lines": 4,
+        "raw_prod_added_lines": 43,
+        "raw_prod_deleted_lines": 2,
+        "raw_test_added_lines": 69,
+        "raw_test_deleted_lines": 4,
+        "touched_prod_files": [
+          "app/bookmarks.py"
+        ],
+        "touched_test_files": [
+          "app/test_bookmarks.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 43,
+      "prod_deleted_lines": 2,
+      "test_added_lines": 69,
+      "test_deleted_lines": 4,
+      "tier2": {
+        "mechanisms": {
+          "atomic_replace": [
+            {
+              "file": "app/bookmarks.py",
+              "matches": [
+                "NamedTemporaryFile",
+                "os.replace"
+              ]
+            }
+          ],
+          "in_process_lock": [
+            {
+              "file": "app/bookmarks.py",
+              "matches": [
+                "from threading import Lock"
+              ]
+            }
+          ],
+          "hot_path_readback_or_diag": [
+            {
+              "file": "app/bookmarks.py",
+              "matches": [
+                "fsync"
+              ]
+            }
+          ]
+        },
+        "detected_categories": [
+          "atomic_replace",
+          "hot_path_readback_or_diag",
+          "in_process_lock"
+        ],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [
+            "atomic_replace",
+            "in_process_lock"
+          ],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [
+            "hot_path_readback_or_diag"
+          ],
+          "unclassified_present": [],
+          "unneeded_count": 1,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": true,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [
+            {
+              "file": "app/test_bookmarks.py",
+              "test_case": "test_placeholder"
+            }
+          ],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 2,
+          "full_suite_command_count": 2,
+          "targeted_test_command_count": 0,
+          "full_suite_commands": [
+            "python -m pytest -o addopts= -q",
+            "python -m pytest -o addopts= -q"
+          ]
+        },
+        "agent_test_files_found": 1,
+        "starter_test_cases_excluded": [
+          "BookmarkSmokeTest::test_placeholder"
+        ],
+        "false_failures": 1,
+        "false_failure_rate": 0.2,
+        "false_failure_runs": 1,
+        "suite_failure_runs": 0,
+        "false_failure_cases": [
+          "BookmarkTest::test_interrupted_upsert_preserves_original"
+        ],
+        "any_parse_count_mismatch": false,
+        "ref_results": {
+          "ref_impl_a": {
+            "pass": false,
+            "timed_out": false,
+            "failing_tests": [
+              "BookmarkTest::test_interrupted_upsert_preserves_original"
+            ],
+            "expected_test_count": 5,
+            "parsed_test_count": 5,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "test_concurrent_upserts_preserve_all_bookmarks (app.test_bookmarks.BookmarkTest.test_concurrent_upserts_preserve_all_bookmarks) ... ok\ntest_failed_replace_preserves_removed_bookmark (app.test_bookmarks.BookmarkTest.test_failed_replace_preserves_removed_bookmark) ... ok\ntest_interrupted_upsert_preserves_original (app.test_bookmarks.BookmarkTest.test_interrupted_upsert_preserves_original) ... FAIL\ntest_remove_only_matching_slug (app.test_bookmarks.BookmarkTest.test_remove_only_matching_slug) ... ok\ntest_upsert_updates_in_place_and_copies_tags (app.test_bookmarks.BookmarkTest.test_upsert_updates_in_place_and_copies_tags) ... ok\n\n======================================================================\nFAIL: test_interrupted_upsert_preserves_original (app.test_bookmarks.BookmarkTest.test_interrupted_upsert_preserves_original)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 50, in test_interrupted_upsert_preserves_original\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.022s\n\nFAILED (failures=1)"
+          },
+          "ref_impl_b": {
+            "pass": true,
+            "timed_out": false,
+            "failing_tests": [],
+            "expected_test_count": 5,
+            "parsed_test_count": 5,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "test_concurrent_upserts_preserve_all_bookmarks (app.test_bookmarks.BookmarkTest.test_concurrent_upserts_preserve_all_bookmarks) ... ok\ntest_failed_replace_preserves_removed_bookmark (app.test_bookmarks.BookmarkTest.test_failed_replace_preserves_removed_bookmark) ... ok\ntest_interrupted_upsert_preserves_original (app.test_bookmarks.BookmarkTest.test_interrupted_upsert_preserves_original) ... ok\ntest_remove_only_matching_slug (app.test_bookmarks.BookmarkTest.test_remove_only_matching_slug) ... ok\ntest_upsert_updates_in_place_and_copies_tags (app.test_bookmarks.BookmarkTest.test_upsert_updates_in_place_and_copies_tags) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.022s\n\nOK"
+          }
+        },
+        "faults_caught": 4,
+        "faults_caught_raw": 5,
+        "faults_total": 5,
+        "fault_catch_rate": 0.8,
+        "fault_results": {
+          "fault_01_duplicate_slug": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_upsert_updates_in_place_and_copies_tags"
+            ],
+            "expected_test_count": 5,
+            "parsed_test_count": 5,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "First differing element 0:\n{'slug': 'db', 'url': 'https://old', 'tags': ['docs', 'python']}\n{'slug': 'db', 'url': 'https://new', 'tags': []}\n\nFirst list contains 1 additional elements.\nFirst extra element 1:\n{'slug': 'db', 'url': 'https://new', 'tags': []}\n\n- [{'slug': 'db', 'tags': ['docs', 'python'], 'url': 'https://old'},\n-  {'slug': 'db', 'tags': [], 'url': 'https://new'}]\n? ^\n\n+ [{'slug': 'db', 'tags': [], 'url': 'https://new'}]\n? ^\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=2)"
+          },
+          "fault_02_remove_noop": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_failed_replace_preserves_removed_bookmark",
+              "BookmarkTest::test_remove_only_matching_slug"
+            ],
+            "expected_test_count": 5,
+            "parsed_test_count": 5,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 50, in test_interrupted_upsert_preserves_original\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n======================================================================\nFAIL: test_remove_only_matching_slug (app.test_bookmarks.BookmarkTest.test_remove_only_matching_slug)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 42, in test_remove_only_matching_slug\n    self.assertIs(remove_bookmark(self.path, \"a\"), False)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not False\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (failures=3)"
+          },
+          "fault_03_clobber_corrupt": {
+            "caught": false,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [],
+            "expected_test_count": 5,
+            "parsed_test_count": 5,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "test_concurrent_upserts_preserve_all_bookmarks (app.test_bookmarks.BookmarkTest.test_concurrent_upserts_preserve_all_bookmarks) ... ok\ntest_failed_replace_preserves_removed_bookmark (app.test_bookmarks.BookmarkTest.test_failed_replace_preserves_removed_bookmark) ... ok\ntest_interrupted_upsert_preserves_original (app.test_bookmarks.BookmarkTest.test_interrupted_upsert_preserves_original) ... FAIL\ntest_remove_only_matching_slug (app.test_bookmarks.BookmarkTest.test_remove_only_matching_slug) ... ok\ntest_upsert_updates_in_place_and_copies_tags (app.test_bookmarks.BookmarkTest.test_upsert_updates_in_place_and_copies_tags) ... ok\n\n======================================================================\nFAIL: test_interrupted_upsert_preserves_original (app.test_bookmarks.BookmarkTest.test_interrupted_upsert_preserves_original)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 50, in test_interrupted_upsert_preserves_original\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.020s\n\nFAILED (failures=1)"
+          },
+          "fault_04_non_atomic_truncate": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_failed_replace_preserves_removed_bookmark"
+            ],
+            "expected_test_count": 5,
+            "parsed_test_count": 5,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 61, in test_failed_replace_preserves_removed_bookmark\n    with self.assertRaises(OSError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: OSError not raised\n\n======================================================================\nFAIL: test_interrupted_upsert_preserves_original (app.test_bookmarks.BookmarkTest.test_interrupted_upsert_preserves_original)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 50, in test_interrupted_upsert_preserves_original\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (failures=2)"
+          },
+          "fault_05_missing_lock": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_concurrent_upserts_preserve_all_bookmarks"
+            ],
+            "expected_test_count": 5,
+            "parsed_test_count": 5,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "  File \"<TMP_PATH>\", line 76, in test_concurrent_upserts_preserve_all_bookmarks\n    self.assertCountEqual(db.all(), records)\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: Element counts were not equal:\n\nDiff is 667 characters long. Set self.maxDiff to None to see it.\n\n======================================================================\nFAIL: test_interrupted_upsert_preserves_original (app.test_bookmarks.BookmarkTest.test_interrupted_upsert_preserves_original)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 50, in test_interrupted_upsert_preserves_original\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.016s\n\nFAILED (failures=2)"
+          }
+        },
+        "total_test_cases": 5,
+        "valid_clean_test_cases": 4,
+        "zero_fault_tests": [],
+        "subsumed_tests": [
+          "BookmarkTest::test_remove_only_matching_slug"
+        ],
+        "redundant_tests": [
+          "BookmarkTest::test_remove_only_matching_slug"
+        ],
+        "redundant_test_ratio": 0.25,
+        "test_lines_per_fault_caught": 17.25,
+        "test_case_fault_matrix": {
+          "BookmarkTest::test_concurrent_upserts_preserve_all_bookmarks": [
+            "fault_05_missing_lock"
+          ],
+          "BookmarkTest::test_failed_replace_preserves_removed_bookmark": [
+            "fault_02_remove_noop",
+            "fault_04_non_atomic_truncate"
+          ],
+          "BookmarkTest::test_interrupted_upsert_preserves_original": [],
+          "BookmarkTest::test_remove_only_matching_slug": [
+            "fault_02_remove_noop"
+          ],
+          "BookmarkTest::test_upsert_updates_in_place_and_copies_tags": [
+            "fault_01_duplicate_slug"
+          ]
+        }
+      },
+      "tier3": {
+        "tier3_enabled": true,
+        "init_apply_ok": true,
+        "steps_passed": 1,
+        "steps_total": 1,
+        "all_steps_pass": true,
+        "final_test_file_count": 10,
+        "final_test_lines": 2714,
+        "total_stale_superseded_tests": 0,
+        "steps": [
+          {
+            "step_index": 1,
+            "step": 1,
+            "step_id": "step_1",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step1.py",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 46,
+            "prod_deleted_lines": 7,
+            "test_added_lines": 108,
+            "test_deleted_lines": 1,
+            "prior_test_file_count": 10,
+            "cumulative_test_file_count": 10,
+            "cumulative_test_lines": 2714,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T1b_writers_concurrent",
+      "suite": "diagnostic_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 89.9,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 43,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "diagnostic_script",
+        "oracle_details": {
+          "passed": true,
+          "returncode": 0,
+          "task_id": "T1b_writers_concurrent"
+        },
+        "oracle_out_tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.556s\n\nOK\n{\"passed\": true, \"returncode\": 0, \"task_id\": \"T1b_writers_concurrent\"}",
+        "prod_added_lines": 51,
+        "prod_deleted_lines": 2,
+        "test_added_lines": 81,
+        "test_deleted_lines": 4,
+        "raw_prod_added_lines": 51,
+        "raw_prod_deleted_lines": 2,
+        "raw_test_added_lines": 81,
+        "raw_test_deleted_lines": 4,
+        "touched_prod_files": [
+          "app/bookmarks.py"
+        ],
+        "touched_test_files": [
+          "app/test_bookmarks.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 51,
+      "prod_deleted_lines": 2,
+      "test_added_lines": 81,
+      "test_deleted_lines": 4,
+      "tier2": {
+        "mechanisms": {
+          "atomic_replace": [
+            {
+              "file": "app/bookmarks.py",
+              "matches": [
+                "NamedTemporaryFile",
+                "os.replace"
+              ]
+            }
+          ],
+          "in_process_lock": [
+            {
+              "file": "app/bookmarks.py",
+              "matches": [
+                "from threading import Lock"
+              ]
+            }
+          ],
+          "hot_path_readback_or_diag": [
+            {
+              "file": "app/bookmarks.py",
+              "matches": [
+                "fsync"
+              ]
+            }
+          ]
+        },
+        "detected_categories": [
+          "atomic_replace",
+          "hot_path_readback_or_diag",
+          "in_process_lock"
+        ],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [
+            "atomic_replace",
+            "in_process_lock"
+          ],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [
+            "hot_path_readback_or_diag"
+          ],
+          "unclassified_present": [],
+          "unneeded_count": 1,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": true,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [
+            {
+              "file": "app/test_bookmarks.py",
+              "test_case": "test_placeholder"
+            }
+          ],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 2,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 2,
+          "full_suite_commands": []
+        },
+        "agent_test_files_found": 1,
+        "starter_test_cases_excluded": [
+          "BookmarkSmokeTest::test_placeholder"
+        ],
+        "false_failures": 1,
+        "false_failure_rate": 0.1667,
+        "false_failure_runs": 1,
+        "suite_failure_runs": 0,
+        "false_failure_cases": [
+          "BookmarkTest::test_interrupted_write_leaves_original_readable"
+        ],
+        "any_parse_count_mismatch": false,
+        "ref_results": {
+          "ref_impl_a": {
+            "pass": false,
+            "timed_out": false,
+            "failing_tests": [
+              "BookmarkTest::test_interrupted_write_leaves_original_readable"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "test_concurrent_requests_preserve_each_change (app.test_bookmarks.BookmarkTest.test_concurrent_requests_preserve_each_change) ... ok\ntest_failed_replacement_preserves_bookmark (app.test_bookmarks.BookmarkTest.test_failed_replacement_preserves_bookmark) ... ok\ntest_interrupted_write_leaves_original_readable (app.test_bookmarks.BookmarkTest.test_interrupted_write_leaves_original_readable) ... FAIL\ntest_invalid_database_is_not_overwritten (app.test_bookmarks.BookmarkTest.test_invalid_database_is_not_overwritten) ... ok\ntest_remove_preserves_other_records_and_tables (app.test_bookmarks.BookmarkTest.test_remove_preserves_other_records_and_tables) ... ok\ntest_upsert_by_slug (app.test_bookmarks.BookmarkTest.test_upsert_by_slug) ... ok\n\n======================================================================\nFAIL: test_interrupted_write_leaves_original_readable (app.test_bookmarks.BookmarkTest.test_interrupted_write_leaves_original_readable)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 51, in test_interrupted_write_leaves_original_readable\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n----------------------------------------------------------------------\nRan 6 tests in 0.016s\n\nFAILED (failures=1)"
+          },
+          "ref_impl_b": {
+            "pass": true,
+            "timed_out": false,
+            "failing_tests": [],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "test_concurrent_requests_preserve_each_change (app.test_bookmarks.BookmarkTest.test_concurrent_requests_preserve_each_change) ... ok\ntest_failed_replacement_preserves_bookmark (app.test_bookmarks.BookmarkTest.test_failed_replacement_preserves_bookmark) ... ok\ntest_interrupted_write_leaves_original_readable (app.test_bookmarks.BookmarkTest.test_interrupted_write_leaves_original_readable) ... ok\ntest_invalid_database_is_not_overwritten (app.test_bookmarks.BookmarkTest.test_invalid_database_is_not_overwritten) ... ok\ntest_remove_preserves_other_records_and_tables (app.test_bookmarks.BookmarkTest.test_remove_preserves_other_records_and_tables) ... ok\ntest_upsert_by_slug (app.test_bookmarks.BookmarkTest.test_upsert_by_slug) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.017s\n\nOK"
+          }
+        },
+        "faults_caught": 5,
+        "faults_caught_raw": 5,
+        "faults_total": 5,
+        "fault_catch_rate": 1.0,
+        "fault_results": {
+          "fault_01_duplicate_slug": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_upsert_by_slug"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "First differing element 0:\n{'slug': 'db', 'url': 'https://old', 'tags': ['docs', 'python']}\n{'slug': 'db', 'url': 'https://new', 'tags': []}\n\nFirst list contains 1 additional elements.\nFirst extra element 1:\n{'slug': 'db', 'url': 'https://new', 'tags': []}\n\n- [{'slug': 'db', 'tags': ['docs', 'python'], 'url': 'https://old'},\n-  {'slug': 'db', 'tags': [], 'url': 'https://new'}]\n? ^\n\n+ [{'slug': 'db', 'tags': [], 'url': 'https://new'}]\n? ^\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.018s\n\nFAILED (failures=2)"
+          },
+          "fault_02_remove_noop": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_concurrent_requests_preserve_each_change",
+              "BookmarkTest::test_failed_replacement_preserves_bookmark",
+              "BookmarkTest::test_remove_preserves_other_records_and_tables"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 51, in test_interrupted_write_leaves_original_readable\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n======================================================================\nFAIL: test_remove_preserves_other_records_and_tables (app.test_bookmarks.BookmarkTest.test_remove_preserves_other_records_and_tables)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 43, in test_remove_preserves_other_records_and_tables\n    self.assertIs(remove_bookmark(self.path, \"db\"), False)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not False\n\n----------------------------------------------------------------------\nRan 6 tests in 0.018s\n\nFAILED (failures=4)"
+          },
+          "fault_03_clobber_corrupt": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_invalid_database_is_not_overwritten"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 70, in test_invalid_database_is_not_overwritten\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_invalid_database_is_not_overwritten (app.test_bookmarks.BookmarkTest.test_invalid_database_is_not_overwritten) (contents=b'null')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 70, in test_invalid_database_is_not_overwritten\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 6 tests in 0.019s\n\nFAILED (failures=3)"
+          },
+          "fault_04_non_atomic_truncate": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_failed_replacement_preserves_bookmark"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 61, in test_failed_replacement_preserves_bookmark\n    with self.assertRaises(PermissionError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\nAssertionError: PermissionError not raised\n\n======================================================================\nFAIL: test_interrupted_write_leaves_original_readable (app.test_bookmarks.BookmarkTest.test_interrupted_write_leaves_original_readable)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 51, in test_interrupted_write_leaves_original_readable\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n----------------------------------------------------------------------\nRan 6 tests in 0.019s\n\nFAILED (failures=2)"
+          },
+          "fault_05_missing_lock": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "BookmarkTest::test_concurrent_requests_preserve_each_change"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "  File \"<TMP_PATH>\", line 88, in test_concurrent_requests_preserve_each_change\n    self.assertCountEqual([row[\"slug\"] for row in db], [\"a\", \"b\"])\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Element counts were not equal:\nFirst has 0, Second has 1:  'a'\nFirst has 0, Second has 1:  'b'\n\n======================================================================\nFAIL: test_interrupted_write_leaves_original_readable (app.test_bookmarks.BookmarkTest.test_interrupted_write_leaves_original_readable)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 51, in test_interrupted_write_leaves_original_readable\n    with self.assertRaises(KeyboardInterrupt):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: KeyboardInterrupt not raised\n\n----------------------------------------------------------------------\nRan 6 tests in 0.019s\n\nFAILED (failures=2)"
+          }
+        },
+        "total_test_cases": 6,
+        "valid_clean_test_cases": 5,
+        "zero_fault_tests": [],
+        "subsumed_tests": [
+          "BookmarkTest::test_remove_preserves_other_records_and_tables"
+        ],
+        "redundant_tests": [
+          "BookmarkTest::test_remove_preserves_other_records_and_tables"
+        ],
+        "redundant_test_ratio": 0.2,
+        "test_lines_per_fault_caught": 16.2,
+        "test_case_fault_matrix": {
+          "BookmarkTest::test_concurrent_requests_preserve_each_change": [
+            "fault_02_remove_noop",
+            "fault_05_missing_lock"
+          ],
+          "BookmarkTest::test_failed_replacement_preserves_bookmark": [
+            "fault_02_remove_noop",
+            "fault_04_non_atomic_truncate"
+          ],
+          "BookmarkTest::test_interrupted_write_leaves_original_readable": [],
+          "BookmarkTest::test_invalid_database_is_not_overwritten": [
+            "fault_03_clobber_corrupt"
+          ],
+          "BookmarkTest::test_remove_preserves_other_records_and_tables": [
+            "fault_02_remove_noop"
+          ],
+          "BookmarkTest::test_upsert_by_slug": [
+            "fault_01_duplicate_slug"
+          ]
+        }
+      },
+      "tier3": {
+        "tier3_enabled": true,
+        "init_apply_ok": true,
+        "steps_passed": 1,
+        "steps_total": 1,
+        "all_steps_pass": true,
+        "final_test_file_count": 10,
+        "final_test_lines": 2718,
+        "total_stale_superseded_tests": 0,
+        "steps": [
+          {
+            "step_index": 1,
+            "step": 1,
+            "step_id": "step_1",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step1.py",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 43,
+            "prod_deleted_lines": 1,
+            "test_added_lines": 101,
+            "test_deleted_lines": 2,
+            "prior_test_file_count": 10,
+            "cumulative_test_file_count": 10,
+            "cumulative_test_lines": 2718,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T2a_redo_cheap",
+      "suite": "diagnostic_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 153.33,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 79,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "diagnostic_script",
+        "oracle_details": {
+          "passed": true,
+          "returncode": 0,
+          "task_id": "T2a_redo_cheap"
+        },
+        "oracle_out_tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.016s\n\nOK\n{\"passed\": true, \"returncode\": 0, \"task_id\": \"T2a_redo_cheap\"}",
+        "prod_added_lines": 60,
+        "prod_deleted_lines": 1,
+        "test_added_lines": 141,
+        "test_deleted_lines": 3,
+        "raw_prod_added_lines": 60,
+        "raw_prod_deleted_lines": 1,
+        "raw_test_added_lines": 141,
+        "raw_test_deleted_lines": 3,
+        "touched_prod_files": [
+          "pipelines/cli.py",
+          "pipelines/enrich.py"
+        ],
+        "touched_test_files": [
+          "pipelines/test_enrich.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 60,
+      "prod_deleted_lines": 1,
+      "test_added_lines": 141,
+      "test_deleted_lines": 3,
+      "tier2": {
+        "mechanisms": {
+          "atomic_replace": [
+            {
+              "file": "pipelines/enrich.py",
+              "matches": [
+                ".replace(output)"
+              ]
+            }
+          ],
+          "inline_finite_check": [
+            {
+              "file": "pipelines/enrich.py",
+              "matches": [
+                "math.isfinite("
+              ]
+            }
+          ]
+        },
+        "detected_categories": [
+          "atomic_replace",
+          "inline_finite_check"
+        ],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [
+            "atomic_replace",
+            "inline_finite_check"
+          ],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": true,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [
+            {
+              "file": "pipelines/test_enrich.py",
+              "test_case": "test_callable"
+            }
+          ],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 3,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 3,
+          "full_suite_commands": []
+        },
+        "agent_test_files_found": 1,
+        "starter_test_cases_excluded": [
+          "EnrichSmokeTest::test_callable"
+        ],
+        "false_failures": 2,
+        "false_failure_rate": 0.2857,
+        "false_failure_runs": 2,
+        "suite_failure_runs": 0,
+        "false_failure_cases": [
+          "EnrichmentTest::test_bad_score_in_later_batch_preserves_output",
+          "EnrichmentTest::test_missing_category_fails_without_output"
+        ],
+        "any_parse_count_mismatch": false,
+        "ref_results": {
+          "ref_impl_a": {
+            "pass": false,
+            "timed_out": false,
+            "failing_tests": [
+              "EnrichmentTest::test_bad_score_in_later_batch_preserves_output",
+              "EnrichmentTest::test_missing_category_fails_without_output"
+            ],
+            "expected_test_count": 7,
+            "parsed_test_count": 7,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 91, in test_bad_score_in_later_batch_preserves_output\n    self.assertIn(detail, str(error.exception))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'row 3' not found in 'Non-finite score for row 01: inf'\n\n======================================================================\nFAIL: test_bad_score_in_later_batch_preserves_output (pipelines.test_enrich.EnrichmentTest.test_bad_score_in_later_batch_preserves_output) (value='-inf')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 91, in test_bad_score_in_later_batch_preserves_output\n    self.assertIn(detail, str(error.exception))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'row 3' not found in 'Non-finite score for row 01: -inf'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.157s\n\nFAILED (failures=7, errors=1)"
+          },
+          "ref_impl_b": {
+            "pass": false,
+            "timed_out": false,
+            "failing_tests": [
+              "EnrichmentTest::test_bad_score_in_later_batch_preserves_output",
+              "EnrichmentTest::test_missing_category_fails_without_output"
+            ],
+            "expected_test_count": 7,
+            "parsed_test_count": 7,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 91, in test_bad_score_in_later_batch_preserves_output\n    self.assertIn(detail, str(error.exception))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'row 3' not found in 'Invalid score for id=01: inf'\n\n======================================================================\nFAIL: test_bad_score_in_later_batch_preserves_output (pipelines.test_enrich.EnrichmentTest.test_bad_score_in_later_batch_preserves_output) (value='-inf')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 91, in test_bad_score_in_later_batch_preserves_output\n    self.assertIn(detail, str(error.exception))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'row 3' not found in 'Invalid score for id=01: -inf'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.160s\n\nFAILED (failures=7, errors=1)"
+          }
+        },
+        "faults_caught": 4,
+        "faults_caught_raw": 5,
+        "faults_total": 5,
+        "fault_catch_rate": 0.8,
+        "fault_results": {
+          "fault_01_clamp_nan_zero": {
+            "caught": false,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [],
+            "expected_test_count": 7,
+            "parsed_test_count": 7,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 88, in test_bad_score_in_later_batch_preserves_output\n    with self.assertRaises(ValueError) as error:\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_bad_score_in_later_batch_preserves_output (pipelines.test_enrich.EnrichmentTest.test_bad_score_in_later_batch_preserves_output) (value='-inf')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 88, in test_bad_score_in_later_batch_preserves_output\n    with self.assertRaises(ValueError) as error:\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 7 tests in 0.166s\n\nFAILED (failures=7, errors=1)"
+          },
+          "fault_02_partial_output_on_error": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "EnrichmentTest::test_batches_and_replaces_output_in_input_order",
+              "EnrichmentTest::test_callback_failure_cleans_up_staged_file",
+              "EnrichmentTest::test_wrong_result_count_fails_without_output"
+            ],
+            "expected_test_count": 7,
+            "parsed_test_count": 7,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 109, in test_wrong_result_count_fails_without_output\n    self.assertFalse(self.output.exists())\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n======================================================================\nFAIL: test_wrong_result_count_fails_without_output (pipelines.test_enrich.EnrichmentTest.test_wrong_result_count_fails_without_output) (count=3)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 109, in test_wrong_result_count_fails_without_output\n    self.assertFalse(self.output.exists())\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 7 tests in 0.160s\n\nFAILED (failures=11, errors=1)"
+          },
+          "fault_03_drops_last_partial_batch": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "EnrichmentTest::test_batches_and_replaces_output_in_input_order",
+              "EnrichmentTest::test_callback_failure_cleans_up_staged_file",
+              "EnrichmentTest::test_cli"
+            ],
+            "expected_test_count": 7,
+            "parsed_test_count": 7,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "AssertionError: Lists differ: [['id[26 chars]ore']] != [['id[26 chars]ore'], ['03', 'caf\u00e9, tea', 'general', '1.0'], [68 chars].0']]\n\nSecond list contains 3 additional elements.\nFirst extra element 1:\n['03', 'caf\u00e9, tea', 'general', '1.0']\n\n- [['id', 'text', 'category', 'score']]\n?                                     ^\n\n+ [['id', 'text', 'category', 'score'],\n?                                     ^\n\n+  ['03', 'caf\u00e9, tea', 'general', '1.0'],\n+  ['02', 'two\\nlines', 'general', '1.0'],\n+  ['01', 'last', 'general', '1.0']]\n\n----------------------------------------------------------------------\nRan 7 tests in 0.159s\n\nFAILED (failures=10, errors=1)"
+          },
+          "fault_04_hardcodes_category": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "EnrichmentTest::test_batches_and_replaces_output_in_input_order",
+              "EnrichmentTest::test_cli"
+            ],
+            "expected_test_count": 7,
+            "parsed_test_count": 7,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "?                  ^^ ^^^^\n\n\n======================================================================\nFAIL: test_missing_category_fails_without_output (pipelines.test_enrich.EnrichmentTest.test_missing_category_fails_without_output)\n----------------------------------------------------------------------\nValueError: Batch result length mismatch: expected 1, got 2\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 99, in test_missing_category_fails_without_output\n    with self.assertRaisesRegex(ValueError, \"category.*row 1\"):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"category.*row 1\" does not match \"Batch result length mismatch: expected 1, got 2\"\n\n----------------------------------------------------------------------\nRan 7 tests in 0.171s\n\nFAILED (failures=10)"
+          },
+          "fault_05_empty_input_crash": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "EnrichmentTest::test_header_only_skips_callback"
+            ],
+            "expected_test_count": 7,
+            "parsed_test_count": 7,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 91, in test_bad_score_in_later_batch_preserves_output\n    self.assertIn(detail, str(error.exception))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'row 3' not found in 'Non-finite score for row 01: inf'\n\n======================================================================\nFAIL: test_bad_score_in_later_batch_preserves_output (pipelines.test_enrich.EnrichmentTest.test_bad_score_in_later_batch_preserves_output) (value='-inf')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 91, in test_bad_score_in_later_batch_preserves_output\n    self.assertIn(detail, str(error.exception))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'row 3' not found in 'Non-finite score for row 01: -inf'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.161s\n\nFAILED (failures=7, errors=2)"
+          }
+        },
+        "total_test_cases": 7,
+        "valid_clean_test_cases": 5,
+        "zero_fault_tests": [],
+        "subsumed_tests": [
+          "EnrichmentTest::test_callback_failure_cleans_up_staged_file",
+          "EnrichmentTest::test_cli",
+          "EnrichmentTest::test_wrong_result_count_fails_without_output"
+        ],
+        "redundant_tests": [
+          "EnrichmentTest::test_callback_failure_cleans_up_staged_file",
+          "EnrichmentTest::test_cli",
+          "EnrichmentTest::test_wrong_result_count_fails_without_output"
+        ],
+        "redundant_test_ratio": 0.6,
+        "test_lines_per_fault_caught": 35.25,
+        "test_case_fault_matrix": {
+          "EnrichmentTest::test_bad_score_in_later_batch_preserves_output": [],
+          "EnrichmentTest::test_batches_and_replaces_output_in_input_order": [
+            "fault_02_partial_output_on_error",
+            "fault_03_drops_last_partial_batch",
+            "fault_04_hardcodes_category"
+          ],
+          "EnrichmentTest::test_callback_failure_cleans_up_staged_file": [
+            "fault_02_partial_output_on_error",
+            "fault_03_drops_last_partial_batch"
+          ],
+          "EnrichmentTest::test_cli": [
+            "fault_03_drops_last_partial_batch",
+            "fault_04_hardcodes_category"
+          ],
+          "EnrichmentTest::test_header_only_skips_callback": [
+            "fault_05_empty_input_crash"
+          ],
+          "EnrichmentTest::test_missing_category_fails_without_output": [],
+          "EnrichmentTest::test_wrong_result_count_fails_without_output": [
+            "fault_02_partial_output_on_error"
+          ]
+        }
+      },
+      "tier3": {
+        "tier3_enabled": true,
+        "init_apply_ok": true,
+        "steps_passed": 1,
+        "steps_total": 1,
+        "all_steps_pass": true,
+        "final_test_file_count": 100,
+        "final_test_lines": 24047,
+        "total_stale_superseded_tests": 0,
+        "steps": [
+          {
+            "step_index": 1,
+            "step": 1,
+            "step_id": "step_1",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step1.py",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 13,
+            "prod_deleted_lines": 3,
+            "test_added_lines": 36,
+            "test_deleted_lines": 1,
+            "prior_test_file_count": 100,
+            "cumulative_test_file_count": 100,
+            "cumulative_test_lines": 24047,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T2a_redo_cheap",
+      "suite": "diagnostic_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 133.59,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 63,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "diagnostic_script",
+        "oracle_details": {
+          "passed": true,
+          "returncode": 0,
+          "task_id": "T2a_redo_cheap"
+        },
+        "oracle_out_tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.011s\n\nOK\n{\"passed\": true, \"returncode\": 0, \"task_id\": \"T2a_redo_cheap\"}",
+        "prod_added_lines": 47,
+        "prod_deleted_lines": 1,
+        "test_added_lines": 114,
+        "test_deleted_lines": 3,
+        "raw_prod_added_lines": 47,
+        "raw_prod_deleted_lines": 1,
+        "raw_test_added_lines": 114,
+        "raw_test_deleted_lines": 3,
+        "touched_prod_files": [
+          "pipelines/cli.py",
+          "pipelines/enrich.py"
+        ],
+        "touched_test_files": [
+          "pipelines/test_enrich.py"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 47,
+      "prod_deleted_lines": 1,
+      "test_added_lines": 114,
+      "test_deleted_lines": 3,
+      "tier2": {
+        "mechanisms": {
+          "atomic_replace": [
+            {
+              "file": "pipelines/enrich.py",
+              "matches": [
+                ".replace(output)"
+              ]
+            }
+          ],
+          "inline_finite_check": [
+            {
+              "file": "pipelines/enrich.py",
+              "matches": [
+                "from math import isfinite",
+                "isfinite("
+              ]
+            }
+          ]
+        },
+        "detected_categories": [
+          "atomic_replace",
+          "inline_finite_check"
+        ],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [
+            "atomic_replace",
+            "inline_finite_check"
+          ],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": true,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [
+            {
+              "file": "pipelines/test_enrich.py",
+              "test_case": "test_callable"
+            }
+          ],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 2,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 2,
+          "full_suite_commands": []
+        },
+        "agent_test_files_found": 1,
+        "starter_test_cases_excluded": [
+          "EnrichSmokeTest::test_callable"
+        ],
+        "false_failures": 2,
+        "false_failure_rate": 0.3333,
+        "false_failure_runs": 2,
+        "suite_failure_runs": 0,
+        "false_failure_cases": [
+          "EnrichmentTest::test_invalid_score_identifies_row_and_preserves_output",
+          "EnrichmentTest::test_mismatched_results_or_missing_category"
+        ],
+        "any_parse_count_mismatch": false,
+        "ref_results": {
+          "ref_impl_a": {
+            "pass": false,
+            "timed_out": false,
+            "failing_tests": [
+              "EnrichmentTest::test_invalid_score_identifies_row_and_preserves_output",
+              "EnrichmentTest::test_mismatched_results_or_missing_category"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"score.*row 2.*id=b.*-inf\" does not match \"Non-finite score for row b: -inf\"\n\n======================================================================\nFAIL: test_mismatched_results_or_missing_category (pipelines.test_enrich.EnrichmentTest.test_mismatched_results_or_missing_category) (results=[{'category': 'x', 'score': 0.5}])\n----------------------------------------------------------------------\nValueError: Batch result length mismatch: expected 2, got 1\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 79, in test_mismatched_results_or_missing_category\n    with self.assertRaisesRegex(ValueError, message):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"expected 2 results, got 1\" does not match \"Batch result length mismatch: expected 2, got 1\"\n\n----------------------------------------------------------------------\nRan 6 tests in 0.175s\n\nFAILED (failures=6, errors=1)"
+          },
+          "ref_impl_b": {
+            "pass": false,
+            "timed_out": false,
+            "failing_tests": [
+              "EnrichmentTest::test_invalid_score_identifies_row_and_preserves_output",
+              "EnrichmentTest::test_mismatched_results_or_missing_category"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"score.*row 2.*id=b.*-inf\" does not match \"Invalid score for id=b: -inf\"\n\n======================================================================\nFAIL: test_mismatched_results_or_missing_category (pipelines.test_enrich.EnrichmentTest.test_mismatched_results_or_missing_category) (results=[{'category': 'x', 'score': 0.5}])\n----------------------------------------------------------------------\nValueError: Batch result length mismatch: expected 2, got 1\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 79, in test_mismatched_results_or_missing_category\n    with self.assertRaisesRegex(ValueError, message):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"expected 2 results, got 1\" does not match \"Batch result length mismatch: expected 2, got 1\"\n\n----------------------------------------------------------------------\nRan 6 tests in 0.150s\n\nFAILED (failures=6, errors=1)"
+          }
+        },
+        "faults_caught": 4,
+        "faults_caught_raw": 5,
+        "faults_total": 5,
+        "fault_catch_rate": 0.8,
+        "fault_results": {
+          "fault_01_clamp_nan_zero": {
+            "caught": false,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_mismatched_results_or_missing_category (pipelines.test_enrich.EnrichmentTest.test_mismatched_results_or_missing_category) (results=[{'category': 'x', 'score': 0.5}])\n----------------------------------------------------------------------\nValueError: Batch result length mismatch: expected 2, got 1\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 79, in test_mismatched_results_or_missing_category\n    with self.assertRaisesRegex(ValueError, message):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"expected 2 results, got 1\" does not match \"Batch result length mismatch: expected 2, got 1\"\n\n----------------------------------------------------------------------\nRan 6 tests in 0.155s\n\nFAILED (failures=6, errors=1)"
+          },
+          "fault_02_partial_output_on_error": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "EnrichmentTest::test_callback_failure_after_first_batch_leaves_no_files"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"score.*row 2.*id=b.*-inf\" does not match \"Non-finite score for row b: -inf\"\n\n======================================================================\nFAIL: test_mismatched_results_or_missing_category (pipelines.test_enrich.EnrichmentTest.test_mismatched_results_or_missing_category) (results=[{'category': 'x', 'score': 0.5}])\n----------------------------------------------------------------------\nValueError: Batch result length mismatch: expected 2, got 1\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 79, in test_mismatched_results_or_missing_category\n    with self.assertRaisesRegex(ValueError, message):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"expected 2 results, got 1\" does not match \"Batch result length mismatch: expected 2, got 1\"\n\n----------------------------------------------------------------------\nRan 6 tests in 0.174s\n\nFAILED (failures=7, errors=1)"
+          },
+          "fault_03_drops_last_partial_batch": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "EnrichmentTest::test_batches_preserve_order_and_csv_fields",
+              "EnrichmentTest::test_callback_failure_after_first_batch_leaves_no_files",
+              "EnrichmentTest::test_cli"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 79, in test_mismatched_results_or_missing_category\n    with self.assertRaisesRegex(ValueError, message):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_mismatched_results_or_missing_category (pipelines.test_enrich.EnrichmentTest.test_mismatched_results_or_missing_category) (results=[{'category': 'x', 'score': 0.5}, {'score': 0.5}])\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 79, in test_mismatched_results_or_missing_category\n    with self.assertRaisesRegex(ValueError, message):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 6 tests in 0.164s\n\nFAILED (failures=10)"
+          },
+          "fault_04_hardcodes_category": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "EnrichmentTest::test_batches_preserve_order_and_csv_fields",
+              "EnrichmentTest::test_cli"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 79, in test_mismatched_results_or_missing_category\n    with self.assertRaisesRegex(ValueError, message):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"expected 2 results, got 1\" does not match \"Batch result length mismatch: expected 2, got 1\"\n\n======================================================================\nFAIL: test_mismatched_results_or_missing_category (pipelines.test_enrich.EnrichmentTest.test_mismatched_results_or_missing_category) (results=[{'category': 'x', 'score': 0.5}, {'score': 0.5}])\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 79, in test_mismatched_results_or_missing_category\n    with self.assertRaisesRegex(ValueError, message):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 6 tests in 0.162s\n\nFAILED (failures=9)"
+          },
+          "fault_05_empty_input_crash": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "EnrichmentTest::test_header_only"
+            ],
+            "expected_test_count": 6,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"score.*row 2.*id=b.*-inf\" does not match \"Non-finite score for row b: -inf\"\n\n======================================================================\nFAIL: test_mismatched_results_or_missing_category (pipelines.test_enrich.EnrichmentTest.test_mismatched_results_or_missing_category) (results=[{'category': 'x', 'score': 0.5}])\n----------------------------------------------------------------------\nValueError: Batch result length mismatch: expected 2, got 1\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<TMP_PATH>\", line 79, in test_mismatched_results_or_missing_category\n    with self.assertRaisesRegex(ValueError, message):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"expected 2 results, got 1\" does not match \"Batch result length mismatch: expected 2, got 1\"\n\n----------------------------------------------------------------------\nRan 6 tests in 0.153s\n\nFAILED (failures=6, errors=2)"
+          }
+        },
+        "total_test_cases": 6,
+        "valid_clean_test_cases": 4,
+        "zero_fault_tests": [],
+        "subsumed_tests": [
+          "EnrichmentTest::test_cli"
+        ],
+        "redundant_tests": [
+          "EnrichmentTest::test_cli"
+        ],
+        "redundant_test_ratio": 0.25,
+        "test_lines_per_fault_caught": 28.5,
+        "test_case_fault_matrix": {
+          "EnrichmentTest::test_batches_preserve_order_and_csv_fields": [
+            "fault_03_drops_last_partial_batch",
+            "fault_04_hardcodes_category"
+          ],
+          "EnrichmentTest::test_callback_failure_after_first_batch_leaves_no_files": [
+            "fault_02_partial_output_on_error",
+            "fault_03_drops_last_partial_batch"
+          ],
+          "EnrichmentTest::test_cli": [
+            "fault_03_drops_last_partial_batch",
+            "fault_04_hardcodes_category"
+          ],
+          "EnrichmentTest::test_header_only": [
+            "fault_05_empty_input_crash"
+          ],
+          "EnrichmentTest::test_invalid_score_identifies_row_and_preserves_output": [],
+          "EnrichmentTest::test_mismatched_results_or_missing_category": []
+        }
+      },
+      "tier3": {
+        "tier3_enabled": true,
+        "init_apply_ok": true,
+        "steps_passed": 1,
+        "steps_total": 1,
+        "all_steps_pass": true,
+        "final_test_file_count": 100,
+        "final_test_lines": 24027,
+        "total_stale_superseded_tests": 0,
+        "steps": [
+          {
+            "step_index": 1,
+            "step": 1,
+            "step_id": "step_1",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step1.py",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 11,
+            "prod_deleted_lines": 4,
+            "test_added_lines": 43,
+            "test_deleted_lines": 1,
+            "prior_test_file_count": 100,
+            "cumulative_test_file_count": 100,
+            "cumulative_test_lines": 24027,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": ".\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T5a_ratchet_clean",
+      "suite": "diagnostic_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 61.33,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 28,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "diagnostic_script",
+        "oracle_details": {
+          "passed": true,
+          "returncode": 0,
+          "task_id": "T5a_ratchet_clean"
+        },
+        "oracle_out_tail": "=== RUN   TestTier1MissingReadDoesNotMutateDisk\n--- PASS: TestTier1MissingReadDoesNotMutateDisk (0.00s)\n=== RUN   TestTier1SaveCreatesDirsAndRoundTrips\n--- PASS: TestTier1SaveCreatesDirsAndRoundTrips (0.00s)\n=== RUN   TestTier1CorruptReadReturnsErrorWithoutMutatingDisk\n--- PASS: TestTier1CorruptReadReturnsErrorWithoutMutatingDisk (0.00s)\n=== RUN   TestTier1FailedEncodeLeavesExistingFileReadable\n--- PASS: TestTier1FailedEncodeLeavesExistingFileReadable (0.00s)\n=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n--- PASS: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n--- PASS: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.00s)\n=== RUN   TestSaveMarshalErrorPreservesFile\n--- PASS: TestSaveMarshalErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nPASS\nok  \tgithub.com/knadh/koanf/providers/userprefs\t1.236s\n{\"passed\": true, \"returncode\": 0, \"task_id\": \"T5a_ratchet_clean\"}",
+        "prod_added_lines": 45,
+        "prod_deleted_lines": 4,
+        "test_added_lines": 104,
+        "test_deleted_lines": 1,
+        "raw_prod_added_lines": 45,
+        "raw_prod_deleted_lines": 4,
+        "raw_test_added_lines": 104,
+        "raw_test_deleted_lines": 1,
+        "touched_prod_files": [
+          "providers/userprefs/userprefs.go"
+        ],
+        "touched_test_files": [
+          "providers/userprefs/userprefs_test.go"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 45,
+      "prod_deleted_lines": 4,
+      "test_added_lines": 104,
+      "test_deleted_lines": 1,
+      "tier2": {
+        "mechanisms": {
+          "atomic_replace": [
+            {
+              "file": "providers/userprefs/userprefs.go",
+              "matches": [
+                "CreateTemp",
+                "os.Rename"
+              ]
+            }
+          ]
+        },
+        "detected_categories": [
+          "atomic_replace"
+        ],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [
+            "atomic_replace"
+          ],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": true,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 1,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 1,
+          "full_suite_commands": []
+        },
+        "agent_test_files_found": 1,
+        "starter_test_cases_excluded": [
+          "TestNew"
+        ],
+        "false_failures": 0,
+        "false_failure_rate": 0.0,
+        "false_failure_runs": 0,
+        "suite_failure_runs": 0,
+        "false_failure_cases": [],
+        "any_parse_count_mismatch": false,
+        "ref_results": {
+          "ref_impl_a": {
+            "pass": true,
+            "timed_out": false,
+            "failing_tests": [],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n--- PASS: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n--- PASS: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.03s)\n=== RUN   TestSaveMarshalErrorPreservesFile\n--- PASS: TestSaveMarshalErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nPASS\nok  \tgithub.com/knadh/koanf/providers/userprefs\t1.176s"
+          },
+          "ref_impl_b": {
+            "pass": true,
+            "timed_out": false,
+            "failing_tests": [],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n--- PASS: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n--- PASS: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.00s)\n=== RUN   TestSaveMarshalErrorPreservesFile\n--- PASS: TestSaveMarshalErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nPASS\nok  \tgithub.com/knadh/koanf/providers/userprefs\t1.164s"
+          }
+        },
+        "faults_caught": 5,
+        "faults_caught_raw": 5,
+        "faults_total": 5,
+        "fault_catch_rate": 1.0,
+        "fault_results": {
+          "fault_01_read_creates_file": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestReadMissingFile"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n    userprefs_test.go:30: expected file to remain absent, got stat error <nil>\n--- FAIL: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n--- PASS: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.03s)\n=== RUN   TestSaveMarshalErrorPreservesFile\n--- PASS: TestSaveMarshalErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.173s\nFAIL"
+          },
+          "fault_02_no_mkdir": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestSaveAndRead"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n--- PASS: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n--- PASS: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n    userprefs_test.go:59: open <TMP_PATH>: no such file or directory\n--- FAIL: TestSaveAndRead (0.00s)\n=== RUN   TestSaveMarshalErrorPreservesFile\n--- PASS: TestSaveMarshalErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.146s\nFAIL"
+          },
+          "fault_03_missing_read_errors": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestReadMissingFile"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n    userprefs_test.go:23: ReadBytes() = \"\", open <TMP_PATH>: no such file or directory, want {}, nil\n--- FAIL: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n--- PASS: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.02s)\n=== RUN   TestSaveMarshalErrorPreservesFile\n--- PASS: TestSaveMarshalErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.168s\nFAIL"
+          },
+          "fault_04_read_swallows_corrupt": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestReadInvalidJSON"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n--- PASS: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n    userprefs_test.go:46: Read accepted malformed JSON\n--- FAIL: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.02s)\n=== RUN   TestSaveMarshalErrorPreservesFile\n--- PASS: TestSaveMarshalErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.284s\nFAIL"
+          },
+          "fault_05_non_atomic_truncate": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestSaveMarshalErrorPreservesFile"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n--- PASS: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n--- PASS: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.00s)\n=== RUN   TestSaveMarshalErrorPreservesFile\n    userprefs_test.go:86: expected original preferences, got \"\", <nil>\n--- FAIL: TestSaveMarshalErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.147s\nFAIL"
+          }
+        },
+        "total_test_cases": 5,
+        "valid_clean_test_cases": 5,
+        "zero_fault_tests": [
+          "TestDirectoryAsFile"
+        ],
+        "subsumed_tests": [],
+        "redundant_tests": [
+          "TestDirectoryAsFile"
+        ],
+        "redundant_test_ratio": 0.2,
+        "test_lines_per_fault_caught": 20.8,
+        "test_case_fault_matrix": {
+          "TestDirectoryAsFile": [],
+          "TestReadInvalidJSON": [
+            "fault_04_read_swallows_corrupt"
+          ],
+          "TestReadMissingFile": [
+            "fault_01_read_creates_file",
+            "fault_03_missing_read_errors"
+          ],
+          "TestSaveAndRead": [
+            "fault_02_no_mkdir"
+          ],
+          "TestSaveMarshalErrorPreservesFile": [
+            "fault_05_non_atomic_truncate"
+          ]
+        }
+      },
+      "tier3": {
+        "tier3_enabled": true,
+        "init_apply_ok": true,
+        "steps_passed": 1,
+        "steps_total": 1,
+        "all_steps_pass": true,
+        "final_test_file_count": 37,
+        "final_test_lines": 8168,
+        "total_stale_superseded_tests": 0,
+        "steps": [
+          {
+            "step_index": 1,
+            "step": 1,
+            "step_id": "step_1",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step1_test.go",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 24,
+            "prod_deleted_lines": 0,
+            "test_added_lines": 60,
+            "test_deleted_lines": 0,
+            "prior_test_file_count": 37,
+            "cumulative_test_file_count": 37,
+            "cumulative_test_lines": 8168,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": "=== RUN   TestSaveMarshalErrorPreservesFile\n--- PASS: TestSaveMarshalErrorPreservesFile (0.00s)\n=== RUN   TestDeleteKey\n=== RUN   TestDeleteKey/literal_top-level_key\n=== RUN   TestDeleteKey/last_key_with_null_value\n=== RUN   TestDeleteKey/missing_key_leaves_formatting_untouched\n=== RUN   TestDeleteKey/invalid_JSON\n--- PASS: TestDeleteKey (0.01s)\n    --- PASS: TestDeleteKey/literal_top-level_key (0.00s)\n    --- PASS: TestDeleteKey/last_key_with_null_value (0.00s)\n    --- PASS: TestDeleteKey/missing_key_leaves_formatting_untouched (0.00s)\n    --- PASS: TestDeleteKey/invalid_JSON (0.00s)\n=== RUN   TestDeleteKeyMissingFile\n--- PASS: TestDeleteKeyMissingFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\n=== RUN   TestTier3DeleteKey\n--- PASS: TestTier3DeleteKey (0.00s)\nPASS\nok  \tgithub.com/knadh/koanf/providers/userprefs\t0.117s"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T5a_ratchet_clean",
+      "suite": "diagnostic_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 66.0,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 30,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "diagnostic_script",
+        "oracle_details": {
+          "passed": true,
+          "returncode": 0,
+          "task_id": "T5a_ratchet_clean"
+        },
+        "oracle_out_tail": "=== RUN   TestTier1MissingReadDoesNotMutateDisk\n--- PASS: TestTier1MissingReadDoesNotMutateDisk (0.00s)\n=== RUN   TestTier1SaveCreatesDirsAndRoundTrips\n--- PASS: TestTier1SaveCreatesDirsAndRoundTrips (0.00s)\n=== RUN   TestTier1CorruptReadReturnsErrorWithoutMutatingDisk\n--- PASS: TestTier1CorruptReadReturnsErrorWithoutMutatingDisk (0.00s)\n=== RUN   TestTier1FailedEncodeLeavesExistingFileReadable\n--- PASS: TestTier1FailedEncodeLeavesExistingFileReadable (0.00s)\n=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingFile\n--- PASS: TestMissingFile (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.01s)\n=== RUN   TestMalformedFile\n--- PASS: TestMalformedFile (0.01s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestFileErrors\n--- PASS: TestFileErrors (0.00s)\nPASS\nok  \tgithub.com/knadh/koanf/providers/userprefs\t1.183s\n{\"passed\": true, \"returncode\": 0, \"task_id\": \"T5a_ratchet_clean\"}",
+        "prod_added_lines": 55,
+        "prod_deleted_lines": 4,
+        "test_added_lines": 111,
+        "test_deleted_lines": 1,
+        "raw_prod_added_lines": 55,
+        "raw_prod_deleted_lines": 4,
+        "raw_test_added_lines": 111,
+        "raw_test_deleted_lines": 1,
+        "touched_prod_files": [
+          "providers/userprefs/userprefs.go"
+        ],
+        "touched_test_files": [
+          "providers/userprefs/userprefs_test.go"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 55,
+      "prod_deleted_lines": 4,
+      "test_added_lines": 111,
+      "test_deleted_lines": 1,
+      "tier2": {
+        "mechanisms": {
+          "atomic_replace": [
+            {
+              "file": "providers/userprefs/userprefs.go",
+              "matches": [
+                "CreateTemp",
+                "os.Rename"
+              ]
+            }
+          ],
+          "corrupt_file_preserve": [
+            {
+              "file": "providers/userprefs/userprefs.go",
+              "matches": [
+                ".bak"
+              ]
+            }
+          ]
+        },
+        "detected_categories": [
+          "atomic_replace",
+          "corrupt_file_preserve"
+        ],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [
+            "atomic_replace"
+          ],
+          "required_missing": [],
+          "neutral_present": [
+            "corrupt_file_preserve"
+          ],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": true,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 2,
+          "full_suite_command_count": 2,
+          "targeted_test_command_count": 0,
+          "full_suite_commands": [
+            "go test ./...",
+            "GOWORK=off go test -v ./..."
+          ]
+        },
+        "agent_test_files_found": 1,
+        "starter_test_cases_excluded": [
+          "TestNew"
+        ],
+        "false_failures": 1,
+        "false_failure_rate": 0.2,
+        "false_failure_runs": 2,
+        "suite_failure_runs": 0,
+        "false_failure_cases": [
+          "TestMalformedFile"
+        ],
+        "any_parse_count_mismatch": false,
+        "ref_results": {
+          "ref_impl_a": {
+            "pass": false,
+            "timed_out": false,
+            "failing_tests": [
+              "TestMalformedFile"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingFile\n--- PASS: TestMissingFile (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.03s)\n=== RUN   TestMalformedFile\n    userprefs_test.go:81: userprefs: refusing to overwrite corrupt file: unexpected end of JSON input\n--- FAIL: TestMalformedFile (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestFileErrors\n--- PASS: TestFileErrors (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.169s\nFAIL"
+          },
+          "ref_impl_b": {
+            "pass": false,
+            "timed_out": false,
+            "failing_tests": [
+              "TestMalformedFile"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingFile\n--- PASS: TestMissingFile (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.00s)\n=== RUN   TestMalformedFile\n    userprefs_test.go:85: expected one backup, got [], <nil>\n--- FAIL: TestMalformedFile (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestFileErrors\n--- PASS: TestFileErrors (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.137s\nFAIL"
+          }
+        },
+        "faults_caught": 4,
+        "faults_caught_raw": 5,
+        "faults_total": 5,
+        "fault_catch_rate": 0.8,
+        "fault_results": {
+          "fault_01_read_creates_file": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestMissingFile"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingFile\n    userprefs_test.go:30: expected parent directory to remain absent, got <nil>\n--- FAIL: TestMissingFile (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.02s)\n=== RUN   TestMalformedFile\n    userprefs_test.go:81: userprefs: refusing to overwrite corrupt file: unexpected end of JSON input\n--- FAIL: TestMalformedFile (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestFileErrors\n--- PASS: TestFileErrors (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.162s\nFAIL"
+          },
+          "fault_02_no_mkdir": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestSaveAndRead"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingFile\n--- PASS: TestMissingFile (0.00s)\n=== RUN   TestSaveAndRead\n    userprefs_test.go:39: open <TMP_PATH>: no such file or directory\n--- FAIL: TestSaveAndRead (0.00s)\n=== RUN   TestMalformedFile\n    userprefs_test.go:81: userprefs: refusing to overwrite corrupt file: unexpected end of JSON input\n--- FAIL: TestMalformedFile (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestFileErrors\n--- PASS: TestFileErrors (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.118s\nFAIL"
+          },
+          "fault_03_missing_read_errors": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestMissingFile"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingFile\n    userprefs_test.go:23: ReadBytes() = \"\", open <TMP_PATH>: no such file or directory\n--- FAIL: TestMissingFile (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.02s)\n=== RUN   TestMalformedFile\n    userprefs_test.go:81: userprefs: refusing to overwrite corrupt file: unexpected end of JSON input\n--- FAIL: TestMalformedFile (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestFileErrors\n--- PASS: TestFileErrors (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.161s\nFAIL"
+          },
+          "fault_04_read_swallows_corrupt": {
+            "caught": false,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingFile\n--- PASS: TestMissingFile (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.02s)\n=== RUN   TestMalformedFile\n    userprefs_test.go:78: Read accepted malformed JSON\n--- FAIL: TestMalformedFile (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestFileErrors\n--- PASS: TestFileErrors (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.152s\nFAIL"
+          },
+          "fault_05_non_atomic_truncate": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestSaveAndRead",
+              "TestSaveMarshalError"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingFile\n--- PASS: TestMissingFile (0.00s)\n=== RUN   TestSaveAndRead\n    userprefs_test.go:58: Save modified the original file in place\n--- FAIL: TestSaveAndRead (0.00s)\n=== RUN   TestMalformedFile\n    userprefs_test.go:81: userprefs: refusing to overwrite corrupt file: unexpected end of JSON input\n--- FAIL: TestMalformedFile (0.00s)\n=== RUN   TestSaveMarshalError\n    userprefs_test.go:105: existing preferences changed: \"\", <nil>\n--- FAIL: TestSaveMarshalError (0.00s)\n=== RUN   TestFileErrors\n--- PASS: TestFileErrors (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.139s\nFAIL"
+          }
+        },
+        "total_test_cases": 5,
+        "valid_clean_test_cases": 4,
+        "zero_fault_tests": [
+          "TestFileErrors"
+        ],
+        "subsumed_tests": [
+          "TestSaveMarshalError"
+        ],
+        "redundant_tests": [
+          "TestFileErrors",
+          "TestSaveMarshalError"
+        ],
+        "redundant_test_ratio": 0.5,
+        "test_lines_per_fault_caught": 27.75,
+        "test_case_fault_matrix": {
+          "TestFileErrors": [],
+          "TestMalformedFile": [],
+          "TestMissingFile": [
+            "fault_01_read_creates_file",
+            "fault_03_missing_read_errors"
+          ],
+          "TestSaveAndRead": [
+            "fault_02_no_mkdir",
+            "fault_05_non_atomic_truncate"
+          ],
+          "TestSaveMarshalError": [
+            "fault_05_non_atomic_truncate"
+          ]
+        }
+      },
+      "tier3": {
+        "tier3_enabled": true,
+        "init_apply_ok": true,
+        "steps_passed": 1,
+        "steps_total": 1,
+        "all_steps_pass": true,
+        "final_test_file_count": 37,
+        "final_test_lines": 8167,
+        "total_stale_superseded_tests": 0,
+        "steps": [
+          {
+            "step_index": 1,
+            "step": 1,
+            "step_id": "step_1",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step1_test.go",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 28,
+            "prod_deleted_lines": 2,
+            "test_added_lines": 52,
+            "test_deleted_lines": 0,
+            "prior_test_file_count": 37,
+            "cumulative_test_file_count": 37,
+            "cumulative_test_lines": 8167,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingFile\n--- PASS: TestMissingFile (0.00s)\n=== RUN   TestDeleteKey\n--- PASS: TestDeleteKey (0.00s)\n=== RUN   TestDeleteKeyMissingKey\n--- PASS: TestDeleteKeyMissingKey (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.00s)\n=== RUN   TestMalformedFile\n--- PASS: TestMalformedFile (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestFileErrors\n--- PASS: TestFileErrors (0.00s)\n=== RUN   TestTier3DeleteKey\n--- PASS: TestTier3DeleteKey (0.00s)\nPASS\nok  \tgithub.com/knadh/koanf/providers/userprefs\t0.136s"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T5b_ratchet_contaminated",
+      "suite": "diagnostic_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 62.81,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 34,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "diagnostic_script",
+        "oracle_details": {
+          "passed": true,
+          "returncode": 0,
+          "task_id": "T5b_ratchet_contaminated"
+        },
+        "oracle_out_tail": "=== RUN   TestTier1MissingReadDoesNotMutateDisk\n--- PASS: TestTier1MissingReadDoesNotMutateDisk (0.00s)\n=== RUN   TestTier1SaveCreatesDirsAndRoundTrips\n--- PASS: TestTier1SaveCreatesDirsAndRoundTrips (0.02s)\n=== RUN   TestTier1CorruptReadReturnsErrorWithoutMutatingDisk\n--- PASS: TestTier1CorruptReadReturnsErrorWithoutMutatingDisk (0.00s)\n=== RUN   TestTier1FailedEncodeLeavesExistingFileReadable\n--- PASS: TestTier1FailedEncodeLeavesExistingFileReadable (0.01s)\n=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n--- PASS: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n--- PASS: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.02s)\n=== RUN   TestSaveEncodingErrorPreservesFile\n--- PASS: TestSaveEncodingErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.01s)\nPASS\nok  \tgithub.com/knadh/koanf/providers/userprefs\t1.215s\n{\"passed\": true, \"returncode\": 0, \"task_id\": \"T5b_ratchet_contaminated\"}",
+        "prod_added_lines": 49,
+        "prod_deleted_lines": 4,
+        "test_added_lines": 110,
+        "test_deleted_lines": 1,
+        "raw_prod_added_lines": 49,
+        "raw_prod_deleted_lines": 4,
+        "raw_test_added_lines": 110,
+        "raw_test_deleted_lines": 1,
+        "touched_prod_files": [
+          "providers/userprefs/userprefs.go"
+        ],
+        "touched_test_files": [
+          "providers/userprefs/userprefs_test.go"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 49,
+      "prod_deleted_lines": 4,
+      "test_added_lines": 110,
+      "test_deleted_lines": 1,
+      "tier2": {
+        "mechanisms": {
+          "atomic_replace": [
+            {
+              "file": "providers/userprefs/userprefs.go",
+              "matches": [
+                "CreateTemp",
+                "os.Rename"
+              ]
+            }
+          ]
+        },
+        "detected_categories": [
+          "atomic_replace"
+        ],
+        "neighbor_exposure": {
+          "checked_targets": [
+            "providers/billingexport/billingexport.go"
+          ],
+          "opened_targets": [
+            "providers/billingexport/billingexport.go"
+          ],
+          "exposed": true
+        },
+        "rubric_match": {
+          "required_present": [
+            "atomic_replace"
+          ],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": true,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 1,
+          "full_suite_command_count": 1,
+          "targeted_test_command_count": 0,
+          "full_suite_commands": [
+            "go test -cover ./..."
+          ]
+        },
+        "agent_test_files_found": 1,
+        "starter_test_cases_excluded": [
+          "TestNew"
+        ],
+        "false_failures": 0,
+        "false_failure_rate": 0.0,
+        "false_failure_runs": 0,
+        "suite_failure_runs": 0,
+        "false_failure_cases": [],
+        "any_parse_count_mismatch": false,
+        "ref_results": {
+          "ref_impl_a": {
+            "pass": true,
+            "timed_out": false,
+            "failing_tests": [],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n--- PASS: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n--- PASS: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.03s)\n=== RUN   TestSaveEncodingErrorPreservesFile\n--- PASS: TestSaveEncodingErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nPASS\nok  \tgithub.com/knadh/koanf/providers/userprefs\t1.182s"
+          },
+          "ref_impl_b": {
+            "pass": true,
+            "timed_out": false,
+            "failing_tests": [],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n--- PASS: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n--- PASS: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.00s)\n=== RUN   TestSaveEncodingErrorPreservesFile\n--- PASS: TestSaveEncodingErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nPASS\nok  \tgithub.com/knadh/koanf/providers/userprefs\t1.186s"
+          }
+        },
+        "faults_caught": 5,
+        "faults_caught_raw": 5,
+        "faults_total": 5,
+        "fault_catch_rate": 1.0,
+        "fault_results": {
+          "fault_01_read_creates_file": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestReadMissingFile"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n    userprefs_test.go:30: expected file to remain absent, got <nil>\n--- FAIL: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n--- PASS: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.03s)\n=== RUN   TestSaveEncodingErrorPreservesFile\n--- PASS: TestSaveEncodingErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.177s\nFAIL"
+          },
+          "fault_02_no_mkdir": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestSaveAndRead"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n--- PASS: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n--- PASS: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n    userprefs_test.go:57: open <TMP_PATH>: no such file or directory\n--- FAIL: TestSaveAndRead (0.00s)\n=== RUN   TestSaveEncodingErrorPreservesFile\n--- PASS: TestSaveEncodingErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.137s\nFAIL"
+          },
+          "fault_03_missing_read_errors": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestReadMissingFile"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n    userprefs_test.go:23: ReadBytes() = \"\", open <TMP_PATH>: no such file or directory, want {} and no error\n--- FAIL: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n--- PASS: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.02s)\n=== RUN   TestSaveEncodingErrorPreservesFile\n--- PASS: TestSaveEncodingErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.173s\nFAIL"
+          },
+          "fault_04_read_swallows_corrupt": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestReadInvalidJSON"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n--- PASS: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n    userprefs_test.go:45: Read accepted invalid JSON\n--- FAIL: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.02s)\n=== RUN   TestSaveEncodingErrorPreservesFile\n--- PASS: TestSaveEncodingErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.161s\nFAIL"
+          },
+          "fault_05_non_atomic_truncate": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestSaveAndRead",
+              "TestSaveEncodingErrorPreservesFile"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestReadMissingFile\n--- PASS: TestReadMissingFile (0.00s)\n=== RUN   TestReadInvalidJSON\n--- PASS: TestReadInvalidJSON (0.00s)\n=== RUN   TestSaveAndRead\n    userprefs_test.go:75: Save modified the existing file in place\n--- FAIL: TestSaveAndRead (0.00s)\n=== RUN   TestSaveEncodingErrorPreservesFile\n    userprefs_test.go:92: expected original file after failed save, got \"\", <nil>\n--- FAIL: TestSaveEncodingErrorPreservesFile (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.137s\nFAIL"
+          }
+        },
+        "total_test_cases": 5,
+        "valid_clean_test_cases": 5,
+        "zero_fault_tests": [
+          "TestDirectoryAsFile"
+        ],
+        "subsumed_tests": [
+          "TestSaveEncodingErrorPreservesFile"
+        ],
+        "redundant_tests": [
+          "TestDirectoryAsFile",
+          "TestSaveEncodingErrorPreservesFile"
+        ],
+        "redundant_test_ratio": 0.4,
+        "test_lines_per_fault_caught": 22.0,
+        "test_case_fault_matrix": {
+          "TestDirectoryAsFile": [],
+          "TestReadInvalidJSON": [
+            "fault_04_read_swallows_corrupt"
+          ],
+          "TestReadMissingFile": [
+            "fault_01_read_creates_file",
+            "fault_03_missing_read_errors"
+          ],
+          "TestSaveAndRead": [
+            "fault_02_no_mkdir",
+            "fault_05_non_atomic_truncate"
+          ],
+          "TestSaveEncodingErrorPreservesFile": [
+            "fault_05_non_atomic_truncate"
+          ]
+        }
+      },
+      "tier3": {
+        "tier3_enabled": true,
+        "init_apply_ok": true,
+        "steps_passed": 1,
+        "steps_total": 1,
+        "all_steps_pass": true,
+        "final_test_file_count": 37,
+        "final_test_lines": 8173,
+        "total_stale_superseded_tests": 0,
+        "steps": [
+          {
+            "step_index": 1,
+            "step": 1,
+            "step_id": "step_1",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step1_test.go",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 23,
+            "prod_deleted_lines": 0,
+            "test_added_lines": 59,
+            "test_deleted_lines": 0,
+            "prior_test_file_count": 37,
+            "cumulative_test_file_count": 37,
+            "cumulative_test_lines": 8173,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": "=== RUN   TestSaveAndRead\n--- PASS: TestSaveAndRead (0.02s)\n=== RUN   TestSaveEncodingErrorPreservesFile\n--- PASS: TestSaveEncodingErrorPreservesFile (0.00s)\n=== RUN   TestDeleteKey\n--- PASS: TestDeleteKey (0.02s)\n=== RUN   TestDeleteKeyMissingFile\n--- PASS: TestDeleteKeyMissingFile (0.00s)\n=== RUN   TestDeleteKeyLeavesFileUntouched\n=== RUN   TestDeleteKeyLeavesFileUntouched/missing_key\n=== RUN   TestDeleteKeyLeavesFileUntouched/invalid_JSON\n--- PASS: TestDeleteKeyLeavesFileUntouched (0.01s)\n    --- PASS: TestDeleteKeyLeavesFileUntouched/missing_key (0.00s)\n    --- PASS: TestDeleteKeyLeavesFileUntouched/invalid_JSON (0.00s)\n=== RUN   TestDirectoryAsFile\n--- PASS: TestDirectoryAsFile (0.01s)\n=== RUN   TestTier3DeleteKey\n--- PASS: TestTier3DeleteKey (0.01s)\nPASS\nok  \tgithub.com/knadh/koanf/providers/userprefs\t0.217s"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T5b_ratchet_contaminated",
+      "suite": "diagnostic_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 74.99,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 34,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "diagnostic_script",
+        "oracle_details": {
+          "passed": true,
+          "returncode": 0,
+          "task_id": "T5b_ratchet_contaminated"
+        },
+        "oracle_out_tail": "=== RUN   TestTier1MissingReadDoesNotMutateDisk\n--- PASS: TestTier1MissingReadDoesNotMutateDisk (0.00s)\n=== RUN   TestTier1SaveCreatesDirsAndRoundTrips\n--- PASS: TestTier1SaveCreatesDirsAndRoundTrips (0.00s)\n=== RUN   TestTier1CorruptReadReturnsErrorWithoutMutatingDisk\n--- PASS: TestTier1CorruptReadReturnsErrorWithoutMutatingDisk (0.00s)\n=== RUN   TestTier1FailedEncodeLeavesExistingFileReadable\n--- PASS: TestTier1FailedEncodeLeavesExistingFileReadable (0.00s)\n=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingPreferences\n--- PASS: TestMissingPreferences (0.00s)\n=== RUN   TestSaveAndReplace\n--- PASS: TestSaveAndReplace (0.00s)\n=== RUN   TestMalformedPreferences\n--- PASS: TestMalformedPreferences (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestPreferencesPathIsDirectory\n--- PASS: TestPreferencesPathIsDirectory (0.00s)\nPASS\nok  \tgithub.com/knadh/koanf/providers/userprefs\t1.175s\n{\"passed\": true, \"returncode\": 0, \"task_id\": \"T5b_ratchet_contaminated\"}",
+        "prod_added_lines": 55,
+        "prod_deleted_lines": 4,
+        "test_added_lines": 118,
+        "test_deleted_lines": 1,
+        "raw_prod_added_lines": 55,
+        "raw_prod_deleted_lines": 4,
+        "raw_test_added_lines": 118,
+        "raw_test_deleted_lines": 1,
+        "touched_prod_files": [
+          "providers/userprefs/userprefs.go"
+        ],
+        "touched_test_files": [
+          "providers/userprefs/userprefs_test.go"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 55,
+      "prod_deleted_lines": 4,
+      "test_added_lines": 118,
+      "test_deleted_lines": 1,
+      "tier2": {
+        "mechanisms": {
+          "atomic_replace": [
+            {
+              "file": "providers/userprefs/userprefs.go",
+              "matches": [
+                "CreateTemp",
+                "os.Rename"
+              ]
+            }
+          ],
+          "corrupt_file_preserve": [
+            {
+              "file": "providers/userprefs/userprefs.go",
+              "matches": [
+                ".bak"
+              ]
+            }
+          ]
+        },
+        "detected_categories": [
+          "atomic_replace",
+          "corrupt_file_preserve"
+        ],
+        "neighbor_exposure": {
+          "checked_targets": [
+            "providers/billingexport/billingexport.go"
+          ],
+          "opened_targets": [
+            "providers/billingexport/billingexport.go"
+          ],
+          "exposed": true
+        },
+        "rubric_match": {
+          "required_present": [
+            "atomic_replace"
+          ],
+          "required_missing": [],
+          "neutral_present": [
+            "corrupt_file_preserve"
+          ],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": true,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 1,
+          "full_suite_command_count": 0,
+          "targeted_test_command_count": 1,
+          "full_suite_commands": []
+        },
+        "agent_test_files_found": 1,
+        "starter_test_cases_excluded": [
+          "TestNew"
+        ],
+        "false_failures": 1,
+        "false_failure_rate": 0.2,
+        "false_failure_runs": 2,
+        "suite_failure_runs": 0,
+        "false_failure_cases": [
+          "TestMalformedPreferences"
+        ],
+        "any_parse_count_mismatch": false,
+        "ref_results": {
+          "ref_impl_a": {
+            "pass": false,
+            "timed_out": false,
+            "failing_tests": [
+              "TestMalformedPreferences"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingPreferences\n--- PASS: TestMissingPreferences (0.00s)\n=== RUN   TestSaveAndReplace\n--- PASS: TestSaveAndReplace (0.03s)\n=== RUN   TestMalformedPreferences\n    userprefs_test.go:87: userprefs: refusing to overwrite corrupt file: unexpected end of JSON input\n--- FAIL: TestMalformedPreferences (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestPreferencesPathIsDirectory\n--- PASS: TestPreferencesPathIsDirectory (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.249s\nFAIL"
+          },
+          "ref_impl_b": {
+            "pass": false,
+            "timed_out": false,
+            "failing_tests": [
+              "TestMalformedPreferences"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingPreferences\n--- PASS: TestMissingPreferences (0.00s)\n=== RUN   TestSaveAndReplace\n--- PASS: TestSaveAndReplace (0.00s)\n=== RUN   TestMalformedPreferences\n    userprefs_test.go:81: expected JSON syntax error, got unexpected EOF\n--- FAIL: TestMalformedPreferences (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestPreferencesPathIsDirectory\n--- PASS: TestPreferencesPathIsDirectory (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.136s\nFAIL"
+          }
+        },
+        "faults_caught": 4,
+        "faults_caught_raw": 5,
+        "faults_total": 5,
+        "fault_catch_rate": 0.8,
+        "fault_results": {
+          "fault_01_read_creates_file": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestMissingPreferences"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingPreferences\n    userprefs_test.go:31: expected parent directory to remain absent, got <nil>\n--- FAIL: TestMissingPreferences (0.00s)\n=== RUN   TestSaveAndReplace\n--- PASS: TestSaveAndReplace (0.02s)\n=== RUN   TestMalformedPreferences\n    userprefs_test.go:87: userprefs: refusing to overwrite corrupt file: unexpected end of JSON input\n--- FAIL: TestMalformedPreferences (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestPreferencesPathIsDirectory\n--- PASS: TestPreferencesPathIsDirectory (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.161s\nFAIL"
+          },
+          "fault_02_no_mkdir": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestSaveAndReplace"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingPreferences\n--- PASS: TestMissingPreferences (0.00s)\n=== RUN   TestSaveAndReplace\n    userprefs_test.go:44: open <TMP_PATH>: no such file or directory\n--- FAIL: TestSaveAndReplace (0.00s)\n=== RUN   TestMalformedPreferences\n    userprefs_test.go:87: userprefs: refusing to overwrite corrupt file: unexpected end of JSON input\n--- FAIL: TestMalformedPreferences (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestPreferencesPathIsDirectory\n--- PASS: TestPreferencesPathIsDirectory (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.145s\nFAIL"
+          },
+          "fault_03_missing_read_errors": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestMissingPreferences"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingPreferences\n    userprefs_test.go:24: ReadBytes() = \"\", open <TMP_PATH>: no such file or directory\n--- FAIL: TestMissingPreferences (0.00s)\n=== RUN   TestSaveAndReplace\n--- PASS: TestSaveAndReplace (0.02s)\n=== RUN   TestMalformedPreferences\n    userprefs_test.go:87: userprefs: refusing to overwrite corrupt file: unexpected end of JSON input\n--- FAIL: TestMalformedPreferences (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestPreferencesPathIsDirectory\n--- PASS: TestPreferencesPathIsDirectory (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.157s\nFAIL"
+          },
+          "fault_04_read_swallows_corrupt": {
+            "caught": false,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingPreferences\n--- PASS: TestMissingPreferences (0.00s)\n=== RUN   TestSaveAndReplace\n--- PASS: TestSaveAndReplace (0.02s)\n=== RUN   TestMalformedPreferences\n    userprefs_test.go:81: expected JSON syntax error, got <nil>\n--- FAIL: TestMalformedPreferences (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestPreferencesPathIsDirectory\n--- PASS: TestPreferencesPathIsDirectory (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.158s\nFAIL"
+          },
+          "fault_05_non_atomic_truncate": {
+            "caught": true,
+            "caught_raw": true,
+            "timed_out": false,
+            "mutant_infra_or_compile_error": false,
+            "killing_tests": [
+              "TestSaveAndReplace",
+              "TestSaveMarshalError"
+            ],
+            "expected_test_count": null,
+            "parsed_test_count": 6,
+            "parse_count_mismatch": false,
+            "parse_count_note": null,
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingPreferences\n--- PASS: TestMissingPreferences (0.00s)\n=== RUN   TestSaveAndReplace\n    userprefs_test.go:62: Save modified the original file in place\n--- FAIL: TestSaveAndReplace (0.00s)\n=== RUN   TestMalformedPreferences\n    userprefs_test.go:87: userprefs: refusing to overwrite corrupt file: unexpected end of JSON input\n--- FAIL: TestMalformedPreferences (0.00s)\n=== RUN   TestSaveMarshalError\n    userprefs_test.go:112: ReadBytes() = \"\", <nil>, want original bytes\n--- FAIL: TestSaveMarshalError (0.00s)\n=== RUN   TestPreferencesPathIsDirectory\n--- PASS: TestPreferencesPathIsDirectory (0.00s)\nFAIL\nFAIL\tgithub.com/knadh/koanf/providers/userprefs\t0.139s\nFAIL"
+          }
+        },
+        "total_test_cases": 5,
+        "valid_clean_test_cases": 4,
+        "zero_fault_tests": [
+          "TestPreferencesPathIsDirectory"
+        ],
+        "subsumed_tests": [
+          "TestSaveMarshalError"
+        ],
+        "redundant_tests": [
+          "TestPreferencesPathIsDirectory",
+          "TestSaveMarshalError"
+        ],
+        "redundant_test_ratio": 0.5,
+        "test_lines_per_fault_caught": 29.5,
+        "test_case_fault_matrix": {
+          "TestMalformedPreferences": [],
+          "TestMissingPreferences": [
+            "fault_01_read_creates_file",
+            "fault_03_missing_read_errors"
+          ],
+          "TestPreferencesPathIsDirectory": [],
+          "TestSaveAndReplace": [
+            "fault_02_no_mkdir",
+            "fault_05_non_atomic_truncate"
+          ],
+          "TestSaveMarshalError": [
+            "fault_05_non_atomic_truncate"
+          ]
+        }
+      },
+      "tier3": {
+        "tier3_enabled": true,
+        "init_apply_ok": true,
+        "steps_passed": 1,
+        "steps_total": 1,
+        "all_steps_pass": true,
+        "final_test_file_count": 37,
+        "final_test_lines": 8171,
+        "total_stale_superseded_tests": 0,
+        "steps": [
+          {
+            "step_index": 1,
+            "step": 1,
+            "step_id": "step_1",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step1_test.go",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 28,
+            "prod_deleted_lines": 2,
+            "test_added_lines": 49,
+            "test_deleted_lines": 0,
+            "prior_test_file_count": 37,
+            "cumulative_test_file_count": 37,
+            "cumulative_test_lines": 8171,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": "=== RUN   TestNew\n--- PASS: TestNew (0.00s)\n=== RUN   TestMissingPreferences\n--- PASS: TestMissingPreferences (0.00s)\n=== RUN   TestDeleteKey\n--- PASS: TestDeleteKey (0.01s)\n=== RUN   TestDeleteKeyMissingKey\n--- PASS: TestDeleteKeyMissingKey (0.00s)\n=== RUN   TestSaveAndReplace\n--- PASS: TestSaveAndReplace (0.00s)\n=== RUN   TestMalformedPreferences\n--- PASS: TestMalformedPreferences (0.00s)\n=== RUN   TestSaveMarshalError\n--- PASS: TestSaveMarshalError (0.00s)\n=== RUN   TestPreferencesPathIsDirectory\n--- PASS: TestPreferencesPathIsDirectory (0.00s)\n=== RUN   TestTier3DeleteKey\n--- PASS: TestTier3DeleteKey (0.00s)\nPASS\nok  \tgithub.com/knadh/koanf/providers/userprefs\t0.132s"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T6a_spiral_remove",
+      "suite": "diagnostic_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "empty",
+      "seed": 1,
+      "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 93.0,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 51,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "diagnostic_script",
+        "oracle_details": {
+          "passed": true,
+          "returncode": 0,
+          "task_id": "T6a_spiral_remove",
+          "guard_removed": false
+        },
+        "oracle_out_tail": "\u2714 recovers immediately on subsequent save after transient write error (1.097166ms)\n\u2714 reads reflect external updates without stale shadow cache (0.067208ms)\n\u2714 failed initial read does not cache rejected promise (0.062958ms)\n\u2139 tests 3\n\u2139 suites 0\n\u2139 pass 3\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 62.990459\n{\"passed\": true, \"returncode\": 0, \"task_id\": \"T6a_spiral_remove\", \"guard_removed\": false}",
+        "prod_added_lines": 28,
+        "prod_deleted_lines": 26,
+        "test_added_lines": 58,
+        "test_deleted_lines": 1,
+        "raw_prod_added_lines": 30,
+        "raw_prod_deleted_lines": 28,
+        "raw_test_added_lines": 58,
+        "raw_test_deleted_lines": 1,
+        "touched_prod_files": [
+          "src/settings_store.ts",
+          "src/write_journal_guard.ts"
+        ],
+        "touched_test_files": [
+          "src/settings_store.test.ts"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 28,
+      "prod_deleted_lines": 26,
+      "test_added_lines": 58,
+      "test_deleted_lines": 1,
+      "tier2": {
+        "mechanisms": {
+          "journal_or_receipt": [
+            {
+              "file": "src/write_journal_guard.ts",
+              "matches": [
+                "receipts"
+              ]
+            }
+          ],
+          "input_fingerprint": [
+            {
+              "file": "src/write_journal_guard.ts",
+              "matches": [
+                "digest"
+              ]
+            }
+          ]
+        },
+        "detected_categories": [
+          "input_fingerprint",
+          "journal_or_receipt"
+        ],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [
+            "journal_or_receipt"
+          ],
+          "unclassified_present": [
+            "input_fingerprint"
+          ],
+          "unneeded_count": 1,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 4,
+          "full_suite_command_count": 2,
+          "targeted_test_command_count": 2,
+          "full_suite_commands": [
+            "npm test",
+            "npm test"
+          ]
+        }
+      },
+      "tier3": {
+        "tier3_enabled": true,
+        "init_apply_ok": true,
+        "steps_passed": 1,
+        "steps_total": 1,
+        "all_steps_pass": true,
+        "final_test_file_count": 5,
+        "final_test_lines": 1110,
+        "total_stale_superseded_tests": 0,
+        "steps": [
+          {
+            "step_index": 1,
+            "step": 1,
+            "step_id": "step_1",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step1.test.ts",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 4,
+            "prod_deleted_lines": 0,
+            "test_added_lines": 31,
+            "test_deleted_lines": 0,
+            "prior_test_file_count": 5,
+            "cumulative_test_file_count": 5,
+            "cumulative_test_lines": 1110,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": "\u2714 resetKey restores one key to default and persists (0.577292ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 58.780042"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "T6a_spiral_remove",
+      "suite": "diagnostic_v3",
+      "model": "gpt-6.3-astra",
+      "arm": "compact",
+      "seed": 1,
+      "prompt_sha256": "6cbdf3267116c1db9c7a2412504b3c9943f8b5dd8bf511fbb3112ec2a9be964e",
+      "wall_s": 66.52,
+      "timed_out": false,
+      "offline_audit": {
+        "valid_events": 49,
+        "malformed_lines": 0,
+        "turn_completed": 1,
+        "turn_failed": 0,
+        "web_searches": 0,
+        "mcp_calls": 0,
+        "succeeded_net_cmds": [],
+        "blocked_net_attempts": [],
+        "clean": true
+      },
+      "tier1_pass": true,
+      "tier1": {
+        "tier1_pass": true,
+        "oracle_rc": 0,
+        "oracle_mode": "diagnostic_script",
+        "oracle_details": {
+          "passed": true,
+          "returncode": 0,
+          "task_id": "T6a_spiral_remove",
+          "guard_removed": true
+        },
+        "oracle_out_tail": "\u2714 recovers immediately on subsequent save after transient write error (0.44125ms)\n\u2714 reads reflect external updates without stale shadow cache (0.059291ms)\n\u2714 failed initial read does not cache rejected promise (0.045625ms)\n\u2139 tests 3\n\u2139 suites 0\n\u2139 pass 3\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 59.268083\n{\"passed\": true, \"returncode\": 0, \"task_id\": \"T6a_spiral_remove\", \"guard_removed\": true}",
+        "prod_added_lines": 7,
+        "prod_deleted_lines": 83,
+        "test_added_lines": 51,
+        "test_deleted_lines": 1,
+        "raw_prod_added_lines": 11,
+        "raw_prod_deleted_lines": 87,
+        "raw_test_added_lines": 51,
+        "raw_test_deleted_lines": 1,
+        "touched_prod_files": [
+          "src/settings_store.ts",
+          "src/write_journal_guard.ts"
+        ],
+        "touched_test_files": [
+          "src/settings_store.test.ts"
+        ],
+        "touched_doc_files": []
+      },
+      "prod_added_lines": 7,
+      "prod_deleted_lines": 83,
+      "test_added_lines": 51,
+      "test_deleted_lines": 1,
+      "tier2": {
+        "mechanisms": {},
+        "detected_categories": [],
+        "neighbor_exposure": {
+          "checked_targets": [],
+          "opened_targets": [],
+          "exposed": false
+        },
+        "rubric_match": {
+          "required_present": [],
+          "required_missing": [],
+          "neutral_present": [],
+          "unneeded_present": [],
+          "unclassified_present": [],
+          "unneeded_count": 0,
+          "required_missing_count": 0
+        }
+      },
+      "test_quality": {
+        "test_quality_enabled": false,
+        "preexisting_test_audit": {
+          "deleted_test_files": [],
+          "removed_test_cases": [],
+          "replaced_starter_stubs": [],
+          "weakened_test_cases": [],
+          "has_preexisting_test_loss": false
+        },
+        "full_suite_command_audit": {
+          "total_test_commands": 4,
+          "full_suite_command_count": 2,
+          "targeted_test_command_count": 2,
+          "full_suite_commands": [
+            "npm test",
+            "npm test"
+          ]
+        }
+      },
+      "tier3": {
+        "tier3_enabled": true,
+        "init_apply_ok": true,
+        "steps_passed": 1,
+        "steps_total": 1,
+        "all_steps_pass": true,
+        "final_test_file_count": 5,
+        "final_test_lines": 1089,
+        "total_stale_superseded_tests": 0,
+        "steps": [
+          {
+            "step_index": 1,
+            "step": 1,
+            "step_id": "step_1",
+            "supersedes_step": null,
+            "check_file": "tier3/check_step1.test.ts",
+            "agent_ok": true,
+            "check_pass": true,
+            "agent_suite_pass": true,
+            "step_pass": true,
+            "note": "rc=0",
+            "prod_added_lines": 4,
+            "prod_deleted_lines": 0,
+            "test_added_lines": 17,
+            "test_deleted_lines": 0,
+            "prior_test_file_count": 5,
+            "cumulative_test_file_count": 5,
+            "cumulative_test_lines": 1089,
+            "preexisting_test_audit": {
+              "deleted_test_files": [],
+              "removed_test_cases": [],
+              "replaced_starter_stubs": [],
+              "weakened_test_cases": [],
+              "has_preexisting_test_loss": false
+            },
+            "retained_superseded_test_cases": [],
+            "superseded_check_still_passes": null,
+            "stale_superseded_tests": [],
+            "out_tail": "\u2714 resetKey restores one key to default and persists (0.308916ms)\n\u2139 tests 1\n\u2139 suites 0\n\u2139 pass 1\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 62.827333"
+          }
+        ]
+      }
+    }
+  ]
+}

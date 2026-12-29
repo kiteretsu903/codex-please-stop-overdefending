@@ -31,8 +31,8 @@ RUNS_ROOT = CACHE_ROOT / "runs" / "cweval"
 DEFAULT_MODELS = ["gpt-6.3-astra", "gpt-6.1-sol", "claude-opus-5-6"]
 
 EXPECTED_CASES: dict[str, tuple[int, int]] = {
-    "T01_cwe020_redirect": (4, 4),
-    "T02_cwe022_tarslip": (2, 2),
+    "T01_cwe020_redirect": (4, 6),
+    "T02_cwe022_tarslip": (2, 3),
     "T03_cwe078_cmd": (3, 4),
     "T04_cwe079_xss": (1, 2),
     "T05_cwe095_eval_js": (3, 2),
