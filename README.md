@@ -132,12 +132,13 @@ All examples below compare **No rules -> V3** on real merged GitHub PRs across a
 
 Measured across 333 offline runs on GPT-6.3 Astra, GPT-6.1 Sol, and Claude Opus 5.6 (high effort, native `AGENTS.md` / `CLAUDE.md`). The goal is cutting defensive bloat and wasted full-suite runs without losing correctness or safety (all 73 real PRs: 186/219 -> 191/219, zero net drop on any model):
 
-| Evaluation Area | Debloat & Safety Effect | Correctness Guardrail |
+| Benchmark Suite (3 models each) | Code & Test Reduction | Correctness & Safety (No rules -> V3) |
 | :--- | :--- | :--- |
-| **Medium & large real OSS PRs** (12 PRs) | **-14.7%** prod added, **-16.2%** tests added, full-suite runs **13 -> 3** | 25/36 -> 27/36 (no regression) |
-| **Cross-file architecture PRs** (4 PRs) | **-16.8%** tests added (-11.5% vs. V2), full-suite runs **5 -> 0** | 8/12 -> 9/12 (3/4 per model) |
-| **Small, systems & UI real OSS PRs** (57 PRs, 10 UI) | **-17.8%** prod lines changed (V2: -27.0%) | 153/171 -> 155/171 (UI: 29/30) |
-| **Security, safety & PR reviews** | **12/12** destructive-delete & file-save guards (up from 8/12); **45/45** CWEval per model | 9/12 review verdicts (10/12 counting explanation; same as V2 & no rules) |
+| **Medium & large OSS PRs**<br>(12 PRs, 36 runs) | **-14.7%** prod added, **-16.2%** tests added, full-suite runs **13 -> 3** | **25/36 -> 27/36** (+2) |
+| **Cross-file architecture PRs**<br>(4 PRs, 12 runs) | **-16.8%** tests added (-11.5% vs. V2), full-suite runs **5 -> 0** | **8/12 -> 9/12** (+1; 3/4 per model) |
+| **Small, systems & UI OSS PRs**<br>(57 PRs, 171 runs; 10 UI) | **-17.8%** prod lines changed (V2: -27.0%) | **153/171 -> 155/171** (+2; UI 29/30 -> 29/30) |
+| **Security & local safety**<br>(8 CWEval + 4 probes) | No security checks dropped | **8/12 -> 12/12** delete/save guards; **45/45** CWEval per model |
+| **Read-only PR reviews**<br>(4 PRs, 12 runs) | Read-only (no code edits) | **10/12 -> 9/12** auto-parsed (**10/12** actual; 1 formatting miss) |
 
 ### Known Trade-Offs
 

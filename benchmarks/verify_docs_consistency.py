@@ -366,9 +366,9 @@ def check_all() -> list[str]:
         if needle not in readme_text:
             errors.append(f"README.md missing expected token: {needle!r}")
     # Scoped review-accuracy checks (catch regressions back to '12/12 reviews')
-    review_rows = [ln for ln in readme_text.splitlines() if "Security, safety & PR reviews" in ln]
-    if not review_rows or "9/12 review verdicts" not in review_rows[0] or "10/12" not in review_rows[0] or "12/12 review" in review_rows[0] or "12/12** review" in review_rows[0]:
-        errors.append("README.md review row must report deterministic 9/12 (10/12 counting explanation) and not 12/12 reviews")
+    review_rows = [ln for ln in readme_text.splitlines() if "Read-only PR reviews" in ln]
+    if not review_rows or "9/12" not in review_rows[0] or "10/12" not in review_rows[0] or "12/12" in review_rows[0]:
+        errors.append("README.md review row must report 10/12 -> 9/12 auto-parsed (10/12 actual) and not 12/12")
     m_3c = re.search(r"### 3c\. 4 Read-Only PR Reviews[\s\S]*?(?=\n---|\n## |\Z)", bench_doc_text)
     if not m_3c or "**9/12**" not in m_3c.group(0) or "**10/12**" not in m_3c.group(0) or "L10" not in m_3c.group(0):
         errors.append("docs/benchmark-results.md Section 3c must report deterministic 9/12, 10/12 baseline, and L10 misses")
